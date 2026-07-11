@@ -1101,10 +1101,10 @@
         <div class="card-tags">
           <span class="card-tag tag-python">Python · Flask</span>
           <span class="card-tag tag-sql">PostgreSQL</span>
-          <span class="card-tag tag-analytics">Leaflet · Chart.js</span>
+          <span class="card-tag tag-analytics">Leaflet</span>
         </div>
-        <h3 class="card-title">Board Analytics Dashboard</h3>
-        <p class="card-desc">Full-stack analytics platform that replaced a board-level Power BI reporting workflow — KPI cards with budget tracking, interactive world maps, and an admin panel for non-technical staff. Includes a live interactive demo.</p>
+        <h3 class="card-title">Global Certified Facility Map</h3>
+        <p class="card-desc">Interactive world map of certified production facilities — clustered pins colored by certification tenure, expiry warnings, live search and filters, and a sortable facility table. Built on a Flask + PostgreSQL API. Includes a live demo.</p>
       </div>
       <div class="card-footer">
         <span class="card-date">2025–2026</span>
@@ -1330,46 +1330,46 @@
       <div class="modal-tags">
         <span class="card-tag tag-python">Python · Flask</span>
         <span class="card-tag tag-sql">PostgreSQL</span>
-        <span class="card-tag tag-analytics">Leaflet · Chart.js</span>
+        <span class="card-tag tag-analytics">Leaflet</span>
         <span class="card-tag tag-auto">Azure</span>
       </div>
-      <h2 class="modal-title">Board Analytics Dashboard</h2>
-      <p class="modal-subtitle">A custom Flask + PostgreSQL analytics platform built to replace a board-level Power BI reporting workflow at a global certification organization — serving 9 board stakeholders with KPIs, interactive maps, and self-service data refresh.</p>
+      <h2 class="modal-title">Global Certified Facility Map</h2>
+      <p class="modal-subtitle">An interactive map of certified production facilities worldwide, built at a global certification organization so staff and stakeholders could explore the certified supplier network — status, tenure, and expirations — in one view.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
         <p style="margin-bottom:14px"><a href="facility-map-demo.html" target="_blank" class="btn-primary" style="display:inline-block">Launch Live Demo →</a></p>
-        <p style="font-size:13px;color:#888">The demo is the facility explorer module running entirely in your browser on synthetic data — every facility, firm, and number in it is fictional.</p>
+        <p style="font-size:13px;color:#888">The demo runs entirely in your browser on synthetic data — every facility, city pin, and certification date in it is fictional.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">The Problem</div>
-        <p>Quarterly board reporting ran through Power BI with manual data preparation each cycle. Board members needed a simpler way to see certification program health — registrations vs. budget, revenue and expenses vs. plan, and geographic distribution — without licenses, manual refreshes, or analyst time every quarter.</p>
+        <p>Certified facility data lived in database tables and spreadsheets. There was no way to see the certified network geographically, spot which facilities were approaching certification expiry, or answer simple questions like "what do we certify in this country?" without writing a query.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">What I Built</div>
         <ul>
-          <li><strong>Executive KPI dashboard:</strong> traffic-light KPI cards comparing actuals vs. budget and vs. same period last year, with automatic "last closed quarter" logic so the board always sees complete data</li>
-          <li><strong>Interactive world maps:</strong> Leaflet maps of registrations by country and a facility-level explorer with clustering, tenure-based pin coloring, and expiry warnings</li>
-          <li><strong>Trend analytics:</strong> Chart.js visuals for quarterly trends, regional breakdowns, top countries, and new-vs-renewal mix with cross-filtering</li>
-          <li><strong>Admin panel:</strong> drag-and-drop Excel upload that refreshes PostgreSQL directly, editable quarterly budgets, and viewer access management — so non-technical staff could refresh board data without touching the database</li>
+          <li><strong>Interactive world map:</strong> Leaflet with marker clustering that breaks apart smoothly from region to individual facility level</li>
+          <li><strong>Tenure-coded pins:</strong> marker colors mark 5, 10, and 20+ year certification milestones, with facilities expiring within 90 days flagged in red</li>
+          <li><strong>Live search and filters:</strong> facility ID, name, country/region, industry, and products — map and table stay in sync</li>
+          <li><strong>Sortable facility table:</strong> paginated table view with certification expiry dates for list-style workflows</li>
+          <li><strong>Flask + PostgreSQL API:</strong> a single endpoint serves both map and table, with a synthetic-data fallback so the page also runs fully static</li>
         </ul>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Stack</div>
         <ul>
-          <li>Flask REST API with session and Basic Auth layers</li>
+          <li>Flask REST API on Azure App Service</li>
           <li>PostgreSQL on Azure Database for PostgreSQL</li>
-          <li>Leaflet + CARTO basemaps, Chart.js</li>
+          <li>Leaflet + CARTO basemaps, vanilla JavaScript</li>
           <li>openpyxl Excel-to-database import pipeline</li>
-          <li>Deployed on Azure App Service (gunicorn)</li>
         </ul>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Outcome</div>
         <div class="impact-grid">
-          <div class="impact-item"><strong>9 board stakeholders</strong><span>Self-service access to program KPIs without BI licenses or analyst-prepared decks</span></div>
-          <div class="impact-item"><strong>Zero-touch quarters</strong><span>Closed-quarter logic and Excel self-upload removed the manual reporting cycle</span></div>
-          <div class="impact-item"><strong>One codebase, two audiences</strong><span>Password-protected board view plus a public facility explorer from the same API</span></div>
+          <div class="impact-item"><strong>Whole network, one view</strong><span>The certified supplier map went from database queries to a self-service visual tool</span></div>
+          <div class="impact-item"><strong>Tenure at a glance</strong><span>Pin colors surface 5 / 10 / 20-year certification milestones without opening a record</span></div>
+          <div class="impact-item"><strong>Expiry visibility</strong><span>Facilities within 90 days of certification expiry are flagged in red before they lapse</span></div>
         </div>
       </div>
     </div>
