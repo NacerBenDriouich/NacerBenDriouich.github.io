@@ -3,534 +3,333 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nacer Ben Driouich — Data & BI Portfolio</title>
-  <meta name="description" content="Portfolio of Nacer Ben Driouich, Data Systems Manager in the Washington, DC area. Python, SQL, Power BI, and Azure projects, including live interactive demos.">
-  <meta property="og:title" content="Nacer Ben Driouich — Data & BI Portfolio">
-  <meta property="og:description" content="Data Systems Manager building analytics systems and automation. Projects in Python, SQL, Power BI, and Azure, with live interactive demos.">
+  <title>Nacer Ben Driouich | Data & BI Portfolio</title>
+  <meta name="description" content="Nacer Ben Driouich, Data Systems Manager at WRAP, a global certification nonprofit. Power BI, SQL, Azure PostgreSQL, Python, and AI reporting automation, with case studies and a live demo.">
+  <meta property="og:title" content="Nacer Ben Driouich | Data & BI Portfolio">
+  <meta property="og:description" content="Data Systems Manager leading BI, reporting automation, and data pipelines for a global certification nonprofit. Case studies and a live demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nacerbendriouich.github.io/">
+  <meta name="theme-color" content="#0f1f3d">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0f1f3d;
       --navy-light: #1b2f5a;
+      --navy-deep: #0a1630;
       --gold: #c9a84c;
       --gold-light: #e8c97a;
       --cream: #f5f0e8;
       --white: #ffffff;
-      --gray: #8a8f9e;
+      --gray: #5f6577;
+      --muted: #8a8f9e;
       --dark-gray: #2d3142;
-      --card-bg: #ffffff;
       --border: #e2ddd4;
       --tag-bg: #eef1f7;
+      --pad-x: clamp(20px, 6vw, 80px);
+      --max: 1200px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
       background: var(--cream);
       color: var(--navy);
       overflow-x: hidden;
-      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .wrap { max-width: var(--max); margin: 0 auto; }
 
     /* ── NAV ── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(15, 31, 61, 0.97);
-      backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 48px; height: 64px;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(15, 31, 61, 0.96);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; height: 64px;
+      padding: 0 var(--pad-x);
+      display: flex; align-items: center; justify-content: space-between;
     }
     .nav-logo {
       font-family: 'Playfair Display', serif;
-      color: var(--gold);
-      font-size: 18px; letter-spacing: 0.5px;
+      color: var(--gold); font-size: 18px; letter-spacing: 0.5px;
       text-decoration: none;
     }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
     .nav-links a {
-      color: rgba(255,255,255,0.7);
+      color: rgba(255,255,255,0.72);
       text-decoration: none; font-size: 13px;
       letter-spacing: 1px; text-transform: uppercase;
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--gold); }
 
     /* ── HERO ── */
     .hero {
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(201,168,76,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(27,47,90,0.95) 0%, transparent 60%),
+        var(--navy);
+      padding: 128px var(--pad-x) 72px;
       min-height: 100vh;
-      background: var(--navy);
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: flex-start;
-      padding: 120px 80px 80px;
-      position: relative; overflow: hidden;
+      display: flex; align-items: center;
     }
-
-    .hero-content {
-      width: 100%;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; top: 0; right: 0;
-      width: 55%; height: 100%;
-      background: radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 65%),
-                  radial-gradient(ellipse at 90% 80%, rgba(27,47,90,0.9) 0%, transparent 60%);
-      z-index: 3;
+    .hero-inner {
+      width: 100%; max-width: var(--max); margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      column-gap: 64px; row-gap: 56px; align-items: center;
     }
     .hero-eyebrow {
       font-family: 'DM Mono', monospace;
       font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 24px;
+      color: var(--gold); margin-bottom: 22px;
     }
     .hero-name {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(48px, 7vw, 88px);
+      font-size: clamp(42px, 4.8vw, 68px);
       line-height: 1.05; color: var(--gold);
-      margin-bottom: 20px;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      outline: none !important;
-      padding: 0 !important;
-      margin: 0 0 20px 0 !important;
-    }
-    .hero-name span {
-      color: var(--gold);
-      background: transparent !important;
-      border: none !important;
-      outline: none !important;
-      padding: 0 !important;
-      display: inline !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
+      margin-bottom: 22px;
     }
     .hero-title {
-      font-size: 18px; font-weight: 300;
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 40px; max-width: 520px; line-height: 1.6;
+      font-size: 18px; font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 36px; max-width: 540px; line-height: 1.65;
     }
-    .hero-cta {
-      display: flex; gap: 16px; flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--gold); color: var(--navy);
-      padding: 14px 32px; border-radius: 2px;
+    .hero-title strong { color: var(--white); font-weight: 500; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      padding: 14px 28px; border-radius: 2px;
       font-size: 13px; font-weight: 500; letter-spacing: 1px;
       text-transform: uppercase; text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
     }
+    .btn-primary { background: var(--gold); color: var(--navy); }
     .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
-      padding: 14px 32px; border-radius: 2px;
-      font-size: 13px; letter-spacing: 1px;
-      text-transform: uppercase; text-decoration: none;
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
-    }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
-    .hero-stats {
-      display: flex; gap: 48px; margin-top: 80px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 40px; width: 100%; max-width: 600px;
+    /* Hero panel */
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(201,168,76,0.28);
+      border-radius: 6px;
+      padding: 28px 28px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      color: var(--white);
     }
-    .stat-item { }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px; margin-bottom: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .panel-label {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+    }
+    .panel-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.06); border-radius: 999px; padding: 5px 12px;
+    }
+    .panel-status i {
+      width: 7px; height: 7px; border-radius: 50%; background: #5fd08a;
+      box-shadow: 0 0 0 3px rgba(95,208,138,0.2);
+    }
+    .panel-row { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .panel-row:last-of-type { border-bottom: none; }
+    .row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .row-title { font-size: 14px; color: rgba(255,255,255,0.88); font-weight: 500; }
+    .row-val {
+      font-family: 'Playfair Display', serif; font-size: 26px;
+      color: var(--gold); white-space: nowrap; line-height: 1;
+    }
+    .row-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 6px; line-height: 1.5; }
+    .bars { margin-top: 12px; display: grid; gap: 8px; }
+    .bar { display: grid; grid-template-columns: 52px 1fr 64px; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-name { color: rgba(255,255,255,0.5); font-family: 'DM Mono', monospace; font-size: 11px; }
+    .bar-track { height: 8px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; border-radius: 4px; }
+    .bar-before .bar-fill { width: 100%; background: rgba(255,255,255,0.28); }
+    .bar-after .bar-fill { width: 3%; min-width: 6px; background: var(--gold); }
+    .bar-num { color: rgba(255,255,255,0.75); text-align: right; font-family: 'DM Mono', monospace; font-size: 11px; }
+    .panel-foot {
+      margin-top: 6px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .panel-foot span {
+      font-family: 'DM Mono', monospace; font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 2px;
+      padding: 3px 8px;
+    }
+
+    /* Hero stats */
+    .hero-stats {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 32px;
+    }
     .stat-number {
       font-family: 'Playfair Display', serif;
-      font-size: 36px; color: var(--gold);
+      font-size: 36px; color: var(--gold); line-height: 1.1;
     }
     .stat-label {
-      font-size: 12px; color: rgba(255,255,255,0.5);
-      letter-spacing: 1px; text-transform: uppercase; margin-top: 4px;
-    }
-
-    .scroll-indicator {
-      position: absolute; bottom: 40px; left: 80px;
-      display: flex; align-items: center; gap: 12px;
-      color: rgba(255,255,255,0.3); font-size: 11px;
-      letter-spacing: 2px; text-transform: uppercase;
-    }
-    .scroll-line {
-      width: 40px; height: 1px;
-      background: rgba(255,255,255,0.2);
-      position: relative; overflow: hidden;
-    }
-    .scroll-line::after {
-      content: '';
-      position: absolute; top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: var(--gold);
-    }
-
-    .nav-logo {
-      transition: color 0.3s ease, text-shadow 0.3s ease;
-    }
-
-    .nav-logo:hover {
-      text-shadow: 0 0 20px rgba(201,168,76,0.5);
-    }
-
-    .nav-links a {
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gold);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* ── HERO ENHANCEMENTS ── */
-
-    .hero-eyebrow {
-    }
-
-    .hero-name {
-      position: relative;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      outline: none !important;
-      padding: 0 !important;
-    }
-
-    .hero-name span {
-      background: transparent !important;
-      border: none !important;
-      outline: none !important;
-      padding: 0 !important;
-      display: inline !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-    }
-
-    .hero-title {
-    }
-
-    .hero-cta {
-    }
-
-    .btn-primary, .btn-outline {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-primary::before, .btn-outline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: rgba(255,255,255,0.2);
-      transition: left 0.3s ease;
-    }
-
-    .btn-primary:hover::before, .btn-outline:hover::before {
-      left: 100%;
-    }
-
-    .hero-stats {
-    }
-
-    .stat-item {
-    }
-
-    .stat-item:nth-child(1) { animation-delay: 0.6s; }
-    .stat-item:nth-child(2) { animation-delay: 0.7s; }
-    .stat-item:nth-child(3) { animation-delay: 0.8s; }
-    .stat-item:nth-child(4) { animation-delay: 0.9s; }
-
-    .stat-number {
-      transition: all 0.3s ease;
-    }
-
-    .stat-item:hover .stat-number {
-      color: var(--gold-light);
-      transform: scale(1.1);
-    }
-
-    .scroll-indicator {
-      opacity: 0.6;
-      transition: opacity 0.3s ease;
-    }
-
-    .scroll-indicator:hover {
-      opacity: 1;
+      font-size: 12px; color: rgba(255,255,255,0.55);
+      letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; line-height: 1.4;
     }
 
     /* ── SECTIONS ── */
-    section { padding: 100px 80px; }
-
+    section { padding: 96px var(--pad-x); }
     .section-label {
       font-family: 'DM Mono', monospace;
       font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 12px;
+      color: #9a7a2a; margin-bottom: 12px;
     }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(32px, 4vw, 48px);
+      font-size: clamp(30px, 4vw, 46px);
       color: var(--navy); margin-bottom: 16px; line-height: 1.2;
     }
     .section-sub {
       font-size: 16px; color: var(--gray);
-      max-width: 540px; line-height: 1.7; margin-bottom: 64px;
+      max-width: 620px; line-height: 1.7; margin-bottom: 56px;
     }
 
     /* ── ABOUT ── */
     #about { background: var(--white); }
     .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 80px; align-items: center;
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 72px; align-items: center;
     }
     .about-text p {
       font-size: 16px; line-height: 1.8;
-      color: var(--dark-gray); margin-bottom: 20px;
+      color: var(--dark-gray); margin-bottom: 18px;
     }
     .about-text strong { color: var(--navy); font-weight: 500; }
-    .about-skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
     .skill-tag {
       background: var(--tag-bg); color: var(--navy);
-      padding: 6px 14px; border-radius: 2px;
+      padding: 6px 12px; border-radius: 2px;
       font-family: 'DM Mono', monospace;
-      font-size: 12px; letter-spacing: 0.5px;
+      font-size: 12px; letter-spacing: 0.3px;
       border: 1px solid var(--border);
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      cursor: pointer;
     }
-
-    .skill-tag:nth-child(1) { animation-delay: 0.1s; }
-    .skill-tag:nth-child(2) { animation-delay: 0.15s; }
-    .skill-tag:nth-child(3) { animation-delay: 0.2s; }
-    .skill-tag:nth-child(4) { animation-delay: 0.25s; }
-    .skill-tag:nth-child(5) { animation-delay: 0.3s; }
-    .skill-tag:nth-child(6) { animation-delay: 0.35s; }
-    .skill-tag:nth-child(7) { animation-delay: 0.4s; }
-    .skill-tag:nth-child(8) { animation-delay: 0.45s; }
-    .skill-tag:nth-child(9) { animation-delay: 0.5s; }
-    .skill-tag:nth-child(10) { animation-delay: 0.55s; }
-    .skill-tag:nth-child(11) { animation-delay: 0.6s; }
-    .skill-tag:nth-child(12) { animation-delay: 0.65s; }
-
-    .skill-tag:hover {
-      background: var(--gold);
-      color: var(--navy);
-      border-color: var(--gold);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(201,168,76,0.2);
-    }
-    .about-highlights { display: flex; flex-direction: column; gap: 24px; }
+    .about-highlights { display: flex; flex-direction: column; gap: 18px; }
     .highlight-card {
-      background: var(--cream); padding: 28px 32px;
+      background: var(--cream); padding: 24px 28px;
       border-left: 3px solid var(--gold);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
     }
-
-    .highlight-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.1), transparent);
-      transition: left 0.5s ease;
-    }
-
-    .highlight-card:hover::before {
-      left: 100%;
-    }
-
-    .highlight-card:nth-child(1) { animation-delay: 0.2s; }
-    .highlight-card:nth-child(2) { animation-delay: 0.3s; }
-    .highlight-card:nth-child(3) { animation-delay: 0.4s; }
-
-    .highlight-card:hover {
-      transform: translateX(8px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
-      border-left-color: var(--gold-light);
-    }
-
     .highlight-num {
       font-family: 'Playfair Display', serif;
-      font-size: 40px; color: var(--gold); line-height: 1;
-      transition: all 0.3s ease;
+      font-size: 34px; color: var(--navy); line-height: 1.1;
     }
-
-    .highlight-card:hover .highlight-num {
-      color: var(--gold-light);
-      transform: scale(1.1);
-    }
-
-    .highlight-text {
-      font-size: 14px; color: var(--gray);
-      margin-top: 6px; line-height: 1.5;
-    }
+    .highlight-num em { font-style: normal; color: #9a7a2a; }
+    .highlight-text { font-size: 14px; color: var(--gray); margin-top: 6px; line-height: 1.55; }
 
     /* ── PORTFOLIO ── */
     #portfolio { background: var(--cream); }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 28px;
+    .group-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin: 0 0 22px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .project-card {
+    .group-title { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); }
+    .group-note { font-size: 13px; color: var(--gray); }
+
+    .work-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px;
+    }
+    .work-card {
+      grid-column: span 2;
       background: var(--white);
       border: 1px solid var(--border);
-      overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.3s ease;
-      cursor: pointer;
-      position: relative;
+      border-top: 3px solid var(--navy);
+      display: flex; flex-direction: column;
+      padding: 26px 26px 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
-    .project-card:nth-child(1) { animation-delay: 0.1s; }
-    .project-card:nth-child(2) { animation-delay: 0.15s; }
-    .project-card:nth-child(3) { animation-delay: 0.2s; }
-    .project-card:nth-child(4) { animation-delay: 0.25s; }
-    .project-card:nth-child(5) { animation-delay: 0.3s; }
-    .project-card:nth-child(6) { animation-delay: 0.35s; }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), transparent);
-      z-index: 10;
-      transition: left 0.6s ease;
-      pointer-events: none;
-    }
-
-    .project-card:hover::before {
-      left: 100%;
-    }
-
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 30px 80px rgba(15,31,61,0.18);
+    .work-card.lg { grid-column: span 3; border-top-color: var(--gold); }
+    .work-card[data-modal] { cursor: pointer; }
+    .work-card[data-modal]:hover, .work-card[data-modal]:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 44px rgba(15,31,61,0.12);
       border-color: var(--gold);
     }
-
-    .card-header {
-      height: 160px;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, var(--cream) 0%, var(--tag-bg) 100%);
+    .work-kicker {
+      font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #9a7a2a; margin-bottom: 10px;
     }
-
-    .card-header::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    .work-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.25;
+      color: var(--navy); margin-bottom: 10px;
     }
-
-
-    .card-icon {
-      font-size: 48px; opacity: 0.9;
-      position: relative; z-index: 2;
-      transition: all 0.3s ease;
+    .work-card.lg h3 { font-size: 26px; }
+    .work-card p { font-size: 14.5px; color: var(--gray); line-height: 1.65; margin-bottom: 16px; }
+    .work-metric {
+      display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      background: var(--cream); padding: 12px 14px; margin-bottom: 16px;
+      border-left: 3px solid var(--gold);
     }
-
-    .project-card:hover .card-icon {
-      transform: scale(1.15) rotate(5deg);
-      opacity: 1;
-    }
-    .card-body {
-      padding: 28px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .card-body h3 {
-      transition: color 0.3s ease;
-    }
-
-    .project-card:hover .card-body h3 {
-      color: var(--gold);
-    }
-
-    .card-tags {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-
+    .work-metric b { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .work-metric span { font-size: 13px; color: var(--gray); }
+    .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
     .card-tag {
       font-family: 'DM Mono', monospace;
       font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 2px;
-      transition: all 0.3s ease;
-      display: inline-block;
-    }
-
-    .card-tag:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 4px 9px; border-radius: 2px; display: inline-block;
     }
     .tag-bi { background: #e8f0fe; color: #1a4db5; }
-    .tag-sql { background: #fce8e6; color: #c5221f; }
-    .tag-python { background: #e6f4ea; color: #1e7e34; }
-    .tag-api { background: #fef7e0; color: #a07000; }
+    .tag-sql { background: #fce8e6; color: #b3261e; }
+    .tag-python { background: #e6f4ea; color: #1e6e34; }
+    .tag-api { background: #fef7e0; color: #7a5800; }
     .tag-auto { background: #f3e8fd; color: #6a1b9a; }
-    .tag-analytics { background: #e0f7fa; color: #006064; }
-
-    .card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px; color: var(--navy);
-      margin-bottom: 10px; line-height: 1.3;
-    }
-    .card-desc {
-      font-size: 14px; color: var(--gray);
-      line-height: 1.65; margin-bottom: 20px;
-    }
+    .tag-analytics { background: #e0f7fa; color: #00575c; }
     .card-footer {
-      display: flex; justify-content: space-between;
-      align-items: center; padding: 16px 28px;
-      border-top: 1px solid var(--border);
+      margin-top: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 0 16px; border-top: 1px solid var(--border);
     }
-    .card-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px; color: var(--gray); letter-spacing: 1px;
-    }
+    .card-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+    .card-actions { display: flex; gap: 16px; align-items: center; }
     .card-link {
-      font-size: 12px; color: var(--gold);
-      text-decoration: none; font-weight: 500;
-      letter-spacing: 0.5px;
-      display: flex; align-items: center; gap: 6px;
-      transition: gap 0.2s;
+      font-size: 13px; color: #9a7a2a; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.3px; background: none; border: none; cursor: pointer;
+      font-family: inherit;
     }
-    .card-link:hover { gap: 10px; }
+    .card-link:hover { color: var(--navy); }
+    .card-link.solid {
+      background: var(--navy); color: var(--white); padding: 7px 12px; border-radius: 2px;
+    }
+    .card-link.solid:hover { background: var(--navy-light); color: var(--white); }
+    .card-note { font-size: 12px; color: var(--muted); }
 
-    /* Project color bands */
-    .band-blue { background: linear-gradient(135deg, #0f1f3d 0%, #1b3a6b 100%); }
-    .band-gold { background: linear-gradient(135deg, #7a5c1e 0%, #c9a84c 100%); }
-    .band-teal { background: linear-gradient(135deg, #0d4f4f 0%, #1a8080 100%); }
-    .band-purple { background: linear-gradient(135deg, #2d1b69 0%, #5a3d9e 100%); }
-    .band-red { background: linear-gradient(135deg, #6b1a1a 0%, #b83232 100%); }
-    .band-green { background: linear-gradient(135deg, #1a4a2a 0%, #2d8a4e 100%); }
+    .practice { margin-top: 64px; }
+    .practice-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    }
+    .practice-card {
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border);
+      padding: 20px 20px 16px;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .practice-card:hover, .practice-card:focus-visible { background: var(--white); border-color: var(--gold); }
+    .practice-card h4 { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 6px; line-height: 1.35; }
+    .practice-card p { font-size: 13px; color: var(--gray); line-height: 1.55; margin-bottom: 14px; }
+    .practice-card .card-tags { margin-bottom: 10px; }
+    .practice-card .card-link { margin-top: auto; padding: 0; text-align: left; }
 
     /* ── MODAL ── */
     .modal-overlay {
@@ -542,15 +341,8 @@
       padding: 40px 20px; overflow-y: auto;
     }
     .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--white);
-      max-width: 800px; width: 100%;
-      margin: auto; position: relative;
-    }
-    .modal-header {
-      padding: 48px 48px 32px;
-      border-bottom: 1px solid var(--border);
-    }
+    .modal { background: var(--white); max-width: 800px; width: 100%; margin: auto; position: relative; }
+    .modal-header { padding: 48px 48px 32px; border-bottom: 1px solid var(--border); }
     .modal-close {
       position: absolute; top: 20px; right: 20px;
       width: 36px; height: 36px;
@@ -571,42 +363,26 @@
     .modal-section-title {
       font-family: 'DM Mono', monospace;
       font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 14px;
+      color: #9a7a2a; margin-bottom: 14px;
       padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
-    .modal-section p {
-      font-size: 15px; color: var(--dark-gray);
-      line-height: 1.75; margin-bottom: 12px;
-    }
-    .modal-section ul {
-      padding-left: 20px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .modal-section ul li {
-      font-size: 15px; color: var(--dark-gray); line-height: 1.65;
-    }
+    .modal-section p { font-size: 15px; color: var(--dark-gray); line-height: 1.75; margin-bottom: 12px; }
+    .modal-section ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-section ul li { font-size: 15px; color: var(--dark-gray); line-height: 1.65; }
     .modal-section ul li strong { color: var(--navy); font-weight: 500; }
-    .impact-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; margin-top: 8px;
-    }
-    .impact-item {
-      background: var(--cream);
-      padding: 20px; border-left: 3px solid var(--gold);
-    }
-    .impact-item strong {
-      display: block; font-size: 13px;
-      color: var(--navy); margin-bottom: 4px;
-    }
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    .impact-item { background: var(--cream); padding: 20px; border-left: 3px solid var(--gold); }
+    .impact-item strong { display: block; font-size: 13px; color: var(--navy); margin-bottom: 4px; }
     .impact-item span { font-size: 13px; color: var(--gray); line-height: 1.5; }
     .code-block {
       background: #0f1f3d; color: #e0e8f8;
       padding: 24px; overflow-x: auto;
       font-family: 'DM Mono', monospace;
       font-size: 12px; line-height: 1.7;
-      margin-top: 8px;
+      margin-top: 8px; white-space: pre;
     }
     .modal-cta {
-      display: flex; gap: 12px;
+      display: flex; gap: 12px; flex-wrap: wrap;
       padding: 28px 48px;
       border-top: 1px solid var(--border);
       background: var(--cream);
@@ -624,311 +400,129 @@
       font-size: 13px; letter-spacing: 0.5px;
       transition: background 0.2s;
     }
-    .btn-modal-secondary:hover { background: var(--cream); }
+    .btn-modal-secondary:hover { background: var(--white); }
     .confidential-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #fff3cd; color: #856404;
+      background: #fff3cd; color: #6b4f00;
       padding: 6px 12px; font-size: 12px;
-      border: 1px solid #ffc107; margin-bottom: 16px;
+      border: 1px solid #e6c35a; margin-bottom: 16px;
     }
 
     /* ── EXPERIENCE ── */
     #experience { background: var(--white); }
-    .timeline { max-width: 720px; }
-    .timeline-item {
-      display: flex; gap: 32px; margin-bottom: 48px;
-      position: relative;
-    }
-
-    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
-    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
-    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
-    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
-
+    .timeline { max-width: 760px; }
+    .timeline-item { display: flex; gap: 28px; margin-bottom: 44px; position: relative; }
     .timeline-item::before {
       content: '';
       position: absolute; left: 16px; top: 36px;
-      bottom: -48px; width: 1px;
+      bottom: -44px; width: 1px;
       background: var(--border);
     }
-
     .timeline-item:last-child::before { display: none; }
-
     .timeline-dot {
       width: 33px; height: 33px; flex-shrink: 0;
       border: 2px solid var(--gold);
       background: var(--white);
       border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
       position: relative; z-index: 1;
-      font-size: 14px;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 0 0 rgba(201,168,76,0.3);
     }
-
-    .timeline-item:hover .timeline-dot {
-      transform: scale(1.2);
-      box-shadow: 0 0 0 12px rgba(201,168,76,0.1);
-      background: var(--gold);
-      color: var(--navy);
-    }
-
-    .timeline-content {
-      flex: 1;
-      transition: all 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-content {
-      padding-left: 12px;
-    }
-
+    .timeline-item.current .timeline-dot { background: var(--gold); box-shadow: 0 0 0 6px rgba(201,168,76,0.15); }
+    .timeline-content { flex: 1; min-width: 0; }
     .timeline-date {
       font-family: 'DM Mono', monospace;
-      font-size: 11px; color: var(--gold);
+      font-size: 11px; color: #9a7a2a;
       letter-spacing: 1px; margin-bottom: 6px;
-      transition: all 0.3s ease;
     }
-
-    .timeline-item:hover .timeline-date {
-      letter-spacing: 2px;
-    }
-
-    .timeline-role {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px; color: var(--navy); margin-bottom: 4px;
-      transition: color 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-role {
-      color: var(--gold);
-    }
-
-    .timeline-org {
-      font-size: 13px; color: var(--gray); margin-bottom: 12px;
-      transition: color 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-org {
-      color: var(--navy);
-    }
-
+    .timeline-role { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+    .timeline-org { font-size: 13px; color: var(--gray); margin-bottom: 12px; }
     .timeline-points { padding-left: 16px; }
-    .timeline-points li {
-      font-size: 14px; color: var(--dark-gray);
-      line-height: 1.65; margin-bottom: 6px;
-      transition: all 0.3s ease;
-    }
+    .timeline-points li { font-size: 14.5px; color: var(--dark-gray); line-height: 1.65; margin-bottom: 6px; }
 
-    .timeline-item:hover .timeline-points li {
-      color: var(--navy);
+    /* ── CERTIFICATIONS ── */
+    #certifications { background: var(--cream); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
     }
+    .cert-card {
+      background: var(--white);
+      padding: 24px 26px;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      display: flex; flex-direction: column;
+    }
+    .cert-name { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+    .cert-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin: 6px 0 12px; }
+    .cert-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+    .cert-date { font-family: 'DM Mono', monospace; font-size: 11px; color: #9a7a2a; letter-spacing: 1px; }
+    .cert-link {
+      font-size: 12px; color: var(--navy); text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid var(--gold);
+    }
+    .cert-link:hover { color: #9a7a2a; }
 
     /* ── CONTACT ── */
-    #contact {
-      background: var(--navy);
-      text-align: center; padding: 100px 80px;
-    }
-
-    #contact .section-title {
-      color: var(--white);
-    }
-
-    #contact .section-sub {
-      color: rgba(255,255,255,0.5); margin: 0 auto 48px;
-    }
-
-    .contact-links {
-      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
-    }
+    #contact { background: var(--navy); text-align: center; }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: rgba(255,255,255,0.62); margin: 0 auto 40px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
     .contact-link {
       display: flex; align-items: center; gap: 10px;
-      color: rgba(255,255,255,0.7); text-decoration: none;
-      font-size: 14px; padding: 14px 28px;
-      border: 1px solid rgba(255,255,255,0.15);
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      position: relative;
-      overflow: hidden;
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 14px; padding: 14px 24px;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-
-    .contact-link:nth-child(1) { animation-delay: 0.3s; }
-    .contact-link:nth-child(2) { animation-delay: 0.35s; }
-    .contact-link:nth-child(3) { animation-delay: 0.4s; }
-
-    .contact-link::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: rgba(201,168,76,0.2);
-      transform: translateY(-50%);
-      transition: left 0.3s ease;
-      z-index: -1;
-    }
-
-    .contact-link:hover::before {
-      left: 0;
-    }
-
-    .contact-link:hover {
-      background: rgba(201,168,76,0.15);
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(201,168,76,0.2);
-    }
+    .contact-link:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); color: var(--gold); }
 
     footer {
-      background: #070f1f; text-align: center;
+      background: var(--navy-deep); text-align: center;
       padding: 24px; font-size: 12px;
-      color: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.4);
       font-family: 'DM Mono', monospace; letter-spacing: 1px;
     }
 
-
-    @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; }
-      .hero { padding: 100px 24px 60px; }
-      section { padding: 70px 24px; }
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .work-card, .work-card.lg { grid-column: span 3; }
+      .practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { gap: 18px; }
+      .nav-links li:first-child { display: none; }
+      .nav-links a { font-size: 12px; letter-spacing: 0.5px; }
+      .hero { padding-top: 104px; padding-bottom: 56px; }
+      .hero-inner { row-gap: 40px; }
+      .hero-title { font-size: 16.5px; }
+      .hero-panel { padding: 22px 18px 18px; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; padding-top: 28px; }
+      .stat-number { font-size: 30px; }
+      section { padding: 72px var(--pad-x); }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card, .work-card.lg { grid-column: auto; padding: 22px 20px 0; }
+      .work-card.lg h3 { font-size: 23px; }
+      .practice-grid { grid-template-columns: 1fr; }
       .impact-grid { grid-template-columns: 1fr; }
+      .modal-overlay { padding: 16px 10px; }
       .modal-header, .modal-body, .modal-cta { padding: 24px; }
-      .hero-stats { gap: 24px; }
-      #contact { padding: 70px 24px; }
+      .modal-header { padding-top: 56px; }
+      .modal-title { font-size: 26px; }
+      .timeline-item { gap: 18px; }
     }
-
-    /* ── CERTIFICATES STYLING ── */
-    .certificates-section {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
+    @media (max-width: 380px) {
+      .nav-logo { font-size: 16px; }
+      .nav-links { gap: 14px; }
+      .bar { grid-template-columns: 46px 1fr 56px; }
     }
-    #certifications { background: var(--cream); }
-
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-top: 40px;
-    }
-
-    .cert-card {
-      background: white;
-      padding: 32px;
-      border-radius: 4px;
-      border-left: 4px solid var(--gold);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    .cert-card:nth-child(1) { animation-delay: 0.1s; }
-    .cert-card:nth-child(2) { animation-delay: 0.15s; }
-    .cert-card:nth-child(3) { animation-delay: 0.2s; }
-    .cert-card:nth-child(4) { animation-delay: 0.25s; }
-    .cert-card:nth-child(5) { animation-delay: 0.3s; }
-    .cert-card:nth-child(6) { animation-delay: 0.35s; }
-
-    .cert-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.1), transparent);
-      transition: left 0.6s ease;
-      pointer-events: none;
-    }
-
-    .cert-card:hover::before {
-      left: 100%;
-    }
-
-    .cert-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-      border-left-color: var(--gold-light);
-    }
-    
-    .cert-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .cert-icon {
-      font-size: 28px;
-      color: var(--gold);
-      transition: all 0.3s ease;
-    }
-
-    .cert-card:hover .cert-icon {
-      transform: scale(1.2) rotate(15deg);
-    }
-
-    .cert-name {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--navy);
-      margin: 0;
-      transition: color 0.3s ease;
-    }
-
-    .cert-card:hover .cert-name {
-      color: var(--gold);
-    }
-
-    .cert-desc {
-      font-size: 14px;
-      color: var(--gray);
-      line-height: 1.6;
-      margin: 12px 0;
-      transition: color 0.3s ease;
-    }
-
-    .cert-card:hover .cert-desc {
-      color: var(--dark-gray);
-    }
-
-    .cert-date {
-      font-size: 12px;
-      color: var(--gold);
-      letter-spacing: 1px;
-      margin-top: 16px;
-      text-transform: uppercase;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .cert-card:hover .cert-date {
-      letter-spacing: 2px;
-    }
-    
-    .cert-link {
-      display: inline-block;
-      margin-top: 12px;
-      font-size: 11px;
-      color: var(--gold);
-      text-decoration: none;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border: 1px solid var(--gold);
-      padding: 6px 12px;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-      font-weight: 600;
-    }
-    
-    .cert-link:hover {
-      background: var(--gold);
-      color: var(--navy);
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -936,86 +530,124 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">NBD</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">NBD</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-eyebrow">Data & Business Intelligence</div>
-  <h1 class="hero-name"><span>Nacer Ben Driouich</span></h1>
-  <p class="hero-title">Data Systems Manager — building analytics systems, automating business processes, and turning complex data into decisions executives can act on.</p>
-  <div class="hero-cta">
-    <a href="#portfolio" class="btn-primary">View Projects</a>
-    <a href="#contact" class="btn-outline">Get in Touch</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-number">5+</div>
-      <div class="stat-label">Years in Data & BI</div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-main">
+      <div class="hero-eyebrow">Data Systems Manager · WRAP</div>
+      <h1 class="hero-name">Nacer Ben Driouich</h1>
+      <p class="hero-title">I lead <strong>BI, reporting automation, and data pipelines</strong> for a global certification nonprofit working with facilities in 50+ countries, turning compliance data into reporting that leadership and the board can act on.</p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn-primary">See My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
     </div>
-    <div class="stat-item">
-      <div class="stat-number">170</div>
-      <div class="stat-label">Countries of Data Coverage</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">6,000+</div>
-      <div class="stat-label">Audits/Year Supported</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">3</div>
-      <div class="stat-label">Direct Reports</div>
-    </div>
-  </div>
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    Scroll
-  </div>
-  </div>
-</section>
 
+    <aside class="hero-panel" aria-label="Production work highlights">
+      <div class="panel-head">
+        <span class="panel-label">Production work at WRAP</span>
+        <span class="panel-status"><i></i>Open to remote roles</span>
+      </div>
+      <div class="panel-row">
+        <div class="row-top">
+          <span class="row-title">Certificate production time</span>
+          <span class="row-val">&lt; 1 min</span>
+        </div>
+        <div class="bars" aria-label="Before: 30 to 45 minutes. After: under 1 minute.">
+          <div class="bar bar-before"><span class="bar-name">Before</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num">30–45 min</span></div>
+          <div class="bar bar-after"><span class="bar-name">After</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num">&lt; 1 min</span></div>
+        </div>
+        <div class="row-sub">Python pipeline replaced a manual Word and PDF process</div>
+      </div>
+      <div class="panel-row">
+        <div class="row-top">
+          <span class="row-title">Facility records reconciled</span>
+          <span class="row-val">4,000+</span>
+        </div>
+        <div class="row-sub">REST API integration with fuzzy matching across platforms</div>
+      </div>
+      <div class="panel-row">
+        <div class="row-top">
+          <span class="row-title">AI reporting automation</span>
+        </div>
+        <div class="row-sub">Internal reporting and data-analysis agents built; an IT support agent is in progress</div>
+      </div>
+      <div class="panel-foot">
+        <span>Power BI</span><span>SQL</span><span>Azure PostgreSQL</span><span>Python</span><span>Power Automate</span>
+      </div>
+    </aside>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years in data &amp; BI</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Countries covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">6,000+</div>
+        <div class="stat-label">Audits a year supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Direct reports</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
 <!-- ABOUT -->
 <section id="about">
-  <div class="section-label">About Me</div>
-  <div class="about-grid">
-    <div class="about-text">
-      <h2 class="section-title">From intern to<br>manager in 4 years.</h2>
-      <p>I started at WRAP as a business development intern with a degree in international politics and no technical background. Four years later I lead a team of BI professionals, own the analytics roadmap for a global compliance organization operating across 170 countries, and build the data systems that inform decisions at the board level.</p>
-      <p>I taught myself Python, SQL, Power BI, Azure, and REST API development because every problem I encountered required it. That same instinct — finding the gap and closing it — is what drives how I lead and build.</p>
-      <p><strong>I specialize in</strong> translating messy operational data into clean, actionable intelligence through intuitive visualizations, designing data solutions on Azure, and building the ETL infrastructure that makes that possible at scale.</p>
-      <div class="about-skills">
-        <span class="skill-tag">Power BI & DAX</span>
-        <span class="skill-tag">SQL</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">Azure</span>
-        <span class="skill-tag">REST APIs</span>
-        <span class="skill-tag">Flask</span>
-        <span class="skill-tag">Data Modeling</span>
-        <span class="skill-tag">Power Automate</span>
-        <span class="skill-tag">ETL Pipelines</span>
-        <span class="skill-tag">Data Warehousing</span>
-        <span class="skill-tag">Agile & Jira</span>
-        <span class="skill-tag">Team Leadership</span>
+  <div class="wrap">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">From intern to<br>manager in under four years.</h2>
+        <p>I joined WRAP in 2021 as a business development intern with no technical background. Today I manage a team of three, own the analytics roadmap for a global certification program covering 50+ countries, and build the data systems behind reporting for WRAP's board of directors.</p>
+        <p>I taught myself Python, SQL, Power BI, Azure, and REST API development because every problem in front of me required it. That habit of finding the gap and closing it is how I lead and how I build.</p>
+        <p><strong>I specialize in</strong> turning messy operational data into clear, trusted reporting: Power BI models and dashboards, ETL pipelines on Azure PostgreSQL, process automation, and, more recently, AI tools that automate internal reporting and analysis.</p>
+        <div class="about-skills">
+          <span class="skill-tag">Power BI &amp; DAX</span>
+          <span class="skill-tag">Power Query</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Azure PostgreSQL</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Power Automate</span>
+          <span class="skill-tag">ETL Pipelines</span>
+          <span class="skill-tag">Data Modeling</span>
+          <span class="skill-tag">AI Reporting Automation</span>
+          <span class="skill-tag">Team Leadership</span>
+        </div>
       </div>
-    </div>
-    <div class="about-highlights">
-      <div class="highlight-card">
-        <div class="highlight-num">4,000+</div>
-        <div class="highlight-text">Facility records reconciled across platforms via automated API integration</div>
-      </div>
-      <div class="highlight-card">
-        <div class="highlight-num">45min → 1min</div>
-        <div class="highlight-text">Certificate generation cut from up to 45 minutes to under 1 minute through a full Python automation pipeline</div>
-      </div>
-      <div class="highlight-card">
-        <div class="highlight-num">9</div>
-        <div class="highlight-text">Board-level executives served with real-time compliance visibility dashboards</div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="highlight-num">4,000+</div>
+          <div class="highlight-text">Facility records reconciled across platforms through an automated REST API integration</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-num">30–45 min <em>→</em> &lt; 1 min</div>
+          <div class="highlight-text">Per-certificate production time after I replaced a manual process with a Python automation pipeline</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-num">Board-level</div>
+          <div class="highlight-text">Compliance reporting for WRAP's board of directors, from Power BI dashboards to a custom Flask web app on Azure PostgreSQL</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1023,228 +655,212 @@
 
 <!-- PORTFOLIO -->
 <section id="portfolio">
-  <div class="section-label">Selected Work</div>
-  <h2 class="section-title">Projects</h2>
-  <p class="section-sub">A mix of public analytics projects and case studies from professional work. Production work is described without proprietary data.</p>
+  <div class="wrap">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Production systems I built and run at WRAP come first. No proprietary data is shown; the facility map demo runs on synthetic data.</p>
 
-  <div class="projects-grid">
+    <div class="group-head">
+      <h3 class="group-title">Production work at WRAP</h3>
+      <span class="group-note">Built, deployed, and used by staff</span>
+    </div>
 
-    <!-- Project 0: Board Analytics Dashboard -->
-    <div class="project-card" onclick="openModal('modal-certatlas')">
-      <div class="card-header band-purple">
-        <span class="card-icon">🗺️</span>
-      </div>
-      <div class="card-body">
+    <div class="work-grid">
+
+      <article class="work-card lg" data-modal="modal-certatlas" tabindex="0" role="button" aria-label="Global Certified Facility Map case study">
+        <div class="work-kicker">Live demo · Case study</div>
+        <h3>Global Certified Facility Map</h3>
+        <p>Interactive world map of certified production facilities: clustered pins colored by certification tenure, 90-day expiry warnings, live search and filters, and a synced, sortable facility table. Served by a Flask and PostgreSQL API on Azure.</p>
         <div class="card-tags">
           <span class="card-tag tag-python">Python · Flask</span>
           <span class="card-tag tag-sql">PostgreSQL</span>
+          <span class="card-tag tag-auto">Azure</span>
           <span class="card-tag tag-analytics">Leaflet</span>
         </div>
-        <h3 class="card-title">Global Certified Facility Map</h3>
-        <p class="card-desc">Interactive world map of certified production facilities — clustered pins colored by certification tenure, expiry warnings, live search and filters, and a sortable facility table. Built on a Flask + PostgreSQL API. Includes a live demo.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2025–2026</span>
-        <span class="card-link">View Project →</span>
-      </div>
-    </div>
-
-    <!-- Project 1: Supply Chain & Sales -->
-    <div class="project-card" onclick="openModal('modal-bikeshop')">
-      <div class="card-header band-blue">
-        <span class="card-icon">📊</span>
-      </div>
-      <div class="card-body">
-        <div class="card-tags">
-          <span class="card-tag tag-bi">Power BI</span>
-          <span class="card-tag tag-sql">SQL</span>
-          <span class="card-tag tag-analytics">DAX</span>
+        <div class="card-footer">
+          <span class="card-date">2025–2026</span>
+          <span class="card-actions">
+            <a class="card-link solid" href="facility-map-demo.html" target="_blank" rel="noopener">Live demo ↗</a>
+            <button class="card-link" type="button" tabindex="-1">Case study →</button>
+          </span>
         </div>
-        <h3 class="card-title">Supply Chain & Sales Analysis</h3>
-        <p class="card-desc">End-to-end BI build on Microsoft's AdventureWorks retail dataset — SQL extraction, star schema modeling, and an interactive Power BI dashboard tracking revenue, customer segments, and geographic performance.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2023</span>
-        <span class="card-link">View Project →</span>
-      </div>
-    </div>
+      </article>
 
-    <!-- Project 2: Marketing Campaign -->
-    <div class="project-card" onclick="openModal('modal-marketing')">
-      <div class="card-header band-gold">
-        <span class="card-icon">📈</span>
-      </div>
-      <div class="card-body">
-        <div class="card-tags">
-          <span class="card-tag tag-bi">Power BI</span>
-          <span class="card-tag tag-analytics">ETL</span>
-        </div>
-        <h3 class="card-title">Marketing Campaign Analysis</h3>
-        <p class="card-desc">Multi-platform campaign performance analysis across Facebook, Pinterest, and Instagram for a DC-area clothing brand. Tracked CTR, conversions, and ROAS across three cities and three seasonal campaigns.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2024</span>
-        <span class="card-link">View Project →</span>
-      </div>
-    </div>
-
-    <!-- Project 3: Olympic Games -->
-    <div class="project-card" onclick="openModal('modal-olympic')">
-      <div class="card-header band-teal">
-        <span class="card-icon">🏅</span>
-      </div>
-      <div class="card-body">
-        <div class="card-tags">
-          <span class="card-tag tag-bi">Power BI</span>
-          <span class="card-tag tag-sql">SQL</span>
-        </div>
-        <h3 class="card-title">Olympic Games Historical Analysis</h3>
-        <p class="card-desc">Historical performance visualization across Summer Olympic Games — filterable by country, athlete, sport, and medal type. Built for a media outlet use case with full SQL data cleansing pipeline.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2023</span>
-        <span class="card-link">View Project →</span>
-      </div>
-    </div>
-
-    <!-- Project 4: Amazon Supplier Matching -->
-    <div class="project-card" onclick="openModal('modal-amazon')">
-      <div class="card-header band-purple">
-        <span class="card-icon">🔗</span>
-      </div>
-      <div class="card-body">
+      <article class="work-card lg" data-modal="modal-cert" tabindex="0" role="button" aria-label="Certificate Automation Pipeline case study">
+        <div class="work-kicker">Case study</div>
+        <h3>Certificate Automation Pipeline</h3>
+        <p>Replaced a manual Word, PDF, and courier process with a one-click Python pipeline: data pulled from submissions, certificate generated with a QR code for digital verification, converted to PDF, and sent automatically. Free-text addresses standardized with the Google Maps API.</p>
+        <div class="work-metric"><b>30–45 min → &lt; 1 min</b><span>per certificate</span></div>
         <div class="card-tags">
           <span class="card-tag tag-python">Python</span>
+          <span class="card-tag tag-auto">Power Automate</span>
+          <span class="card-tag tag-api">Google Maps API</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">2025</span>
+          <span class="card-actions"><button class="card-link" type="button" tabindex="-1">Read case study →</button></span>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-kicker">Data integration</div>
+        <h3>API Facility Reconciliation</h3>
+        <p>REST API integration that pulls facility records from an external platform and reconciles them with WRAP's internal database, using fuzzy matching on facility names and addresses.</p>
+        <div class="work-metric"><b>4,000+</b><span>records reconciled</span></div>
+        <div class="card-tags">
+          <span class="card-tag tag-api">REST API</span>
+          <span class="card-tag tag-analytics">Fuzzy matching</span>
           <span class="card-tag tag-sql">SQL</span>
-          <span class="card-tag tag-api">Fuzzy Match</span>
         </div>
-        <h3 class="card-title">Supplier List Matching Tool</h3>
-        <p class="card-desc">Python tool to reconcile Amazon's public supplier list against an internal SQL database using fuzzy string matching. Handles casing inconsistencies, spelling variations, and address formatting differences at scale.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2025</span>
-        <span class="card-link">View Project →</span>
-      </div>
-    </div>
+        <div class="card-footer">
+          <span class="card-note">Production work · code not public</span>
+        </div>
+      </article>
 
-    <!-- Project 5: Netflix Analysis -->
-    <div class="project-card" onclick="openModal('modal-netflix')">
-      <div class="card-header band-red">
-        <span class="card-icon">🎬</span>
-      </div>
-      <div class="card-body">
+      <article class="work-card">
+        <div class="work-kicker">AI automation</div>
+        <h3>AI Reporting Automation &amp; Analysis Agents</h3>
+        <p>Using AI tools to automate internal reporting at WRAP, and building internal agents that answer data and analysis questions for staff. An IT support agent is in progress.</p>
+        <div class="card-tags">
+          <span class="card-tag tag-auto">AI agents</span>
+          <span class="card-tag tag-python">Python</span>
+          <span class="card-tag tag-bi">Reporting</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-note">Ongoing · internal tools</span>
+        </div>
+      </article>
+
+      <article class="work-card" data-modal="modal-amazon" tabindex="0" role="button" aria-label="Supplier List Matching Tool details">
+        <div class="work-kicker">Data quality</div>
+        <h3>Supplier List Matching Tool</h3>
+        <p>Python tool that matches a public brand supplier list against an internal SQL Server database, scoring name and address similarity so near-matches like "PT. SEMARANG GARMENT" and "Pt Semarang Garment" are caught.</p>
         <div class="card-tags">
           <span class="card-tag tag-python">Python</span>
-          <span class="card-tag tag-analytics">Pandas</span>
-          <span class="card-tag tag-analytics">Matplotlib</span>
+          <span class="card-tag tag-sql">SQL Server</span>
+          <span class="card-tag tag-api">RapidFuzz</span>
         </div>
-        <h3 class="card-title">Netflix Content Analysis</h3>
-        <p class="card-desc">Python-driven content strategy analysis — genre trend detection, Movies vs. TV Shows performance comparison, and IMDb rating distribution using Pandas and Matplotlib on the full Netflix dataset.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2024</span>
-        <span class="card-link">View Project →</span>
-      </div>
+        <div class="card-footer">
+          <span class="card-date">2025</span>
+          <span class="card-actions"><button class="card-link" type="button" tabindex="-1">Details →</button></span>
+        </div>
+      </article>
+
     </div>
 
-    <!-- Project 6: Certificate Automation (Case Study) -->
-    <div class="project-card" onclick="openModal('modal-cert')">
-      <div class="card-header band-green">
-        <span class="card-icon">⚡</span>
+    <div class="practice">
+      <div class="group-head">
+        <h3 class="group-title">Practice projects</h3>
+        <span class="group-note">Public datasets, built to sharpen Power BI, SQL, and Python</span>
       </div>
-      <div class="card-body">
-        <div class="card-tags">
-          <span class="card-tag tag-python">Python</span>
-          <span class="card-tag tag-auto">Automation</span>
-          <span class="card-tag tag-api">API</span>
-        </div>
-        <h3 class="card-title">Certificate Automation Pipeline</h3>
-        <p class="card-desc">Case study: eliminated a 30–45 minute manual certificate production process at a global compliance organization, reducing it to under 1 minute through a Python automation pipeline with dynamic data population and PDF generation.</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-date">2025 · Case Study</span>
-        <span class="card-link">Read Case Study →</span>
+      <div class="practice-grid">
+        <article class="practice-card" data-modal="modal-bikeshop" tabindex="0" role="button">
+          <h4>Supply Chain &amp; Sales Analysis</h4>
+          <p>AdventureWorks: SQL extraction, star schema, DAX measures, interactive dashboard.</p>
+          <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-sql">SQL</span></div>
+          <button class="card-link" type="button" tabindex="-1">View project →</button>
+        </article>
+        <article class="practice-card" data-modal="modal-marketing" tabindex="0" role="button">
+          <h4>Marketing Campaign Analysis</h4>
+          <p>CTR, conversions, and ROAS across three platforms, three cities, three seasons.</p>
+          <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-analytics">ETL</span></div>
+          <button class="card-link" type="button" tabindex="-1">View project →</button>
+        </article>
+        <article class="practice-card" data-modal="modal-olympic" tabindex="0" role="button">
+          <h4>Olympic Games Historical Analysis</h4>
+          <p>Summer Games results filterable by country, athlete, sport, and medal, with SQL cleansing.</p>
+          <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-sql">SQL</span></div>
+          <button class="card-link" type="button" tabindex="-1">View project →</button>
+        </article>
+        <article class="practice-card" data-modal="modal-netflix" tabindex="0" role="button">
+          <h4>Netflix Content Analysis</h4>
+          <p>Genre trends and Movies vs. TV Shows ratings with Pandas and Matplotlib.</p>
+          <div class="card-tags"><span class="card-tag tag-python">Python</span><span class="card-tag tag-analytics">Pandas</span></div>
+          <button class="card-link" type="button" tabindex="-1">View project →</button>
+        </article>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-label">Career</div>
-  <h2 class="section-title">Experience</h2>
-  <p class="section-sub">Four years of progressive technical growth in a global compliance environment.</p>
+  <div class="wrap">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Intern to manager at WRAP (Worldwide Responsible Accredited Production), a global certification nonprofit.</p>
 
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot">💼</div>
-      <div class="timeline-content">
-        <div class="timeline-date">JAN 2025 — PRESENT</div>
-        <div class="timeline-role">Data Systems Manager</div>
-        <div class="timeline-org">WRAP — Worldwide Responsible Accredited Production · Arlington, VA</div>
-        <ul class="timeline-points">
-          <li>Lead and mentor a team of 3 BI analysts; own the analytics roadmap and reporting infrastructure</li>
-          <li>Gather requirements directly from 9 board-level stakeholders across 170 countries; deliver Power BI dashboards that translate complex compliance needs into intuitive visualizations</li>
-          <li>Designed and built REST API integration reconciling 4,000+ facility records across platforms</li>
-          <li>Mapped and automated the end-to-end certificate issuance process — from 30–45 minutes of manual work to under 1 minute per certificate; trained end-users for long-term adoption</li>
-        </ul>
+    <div class="timeline">
+      <div class="timeline-item current">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">JAN 2025 – PRESENT</div>
+          <div class="timeline-role">Data Systems Manager</div>
+          <div class="timeline-org">WRAP · Arlington, VA</div>
+          <ul class="timeline-points">
+            <li>Lead and mentor a team of 3; own the analytics roadmap and reporting infrastructure</li>
+            <li>Deliver compliance reporting for WRAP's board of directors, from Power BI dashboards to a custom Flask web app on Azure PostgreSQL</li>
+            <li>Designed and built a REST API integration reconciling 4,000+ facility records across platforms</li>
+            <li>Mapped and automated the end-to-end certificate issuance process, cutting 30–45 minutes of manual work to under 1 minute per certificate; trained end users for long-term adoption</li>
+            <li>Use AI tools to automate internal reporting and build internal data-analysis agents; an IT support agent is in progress</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot">📊</div>
-      <div class="timeline-content">
-        <div class="timeline-date">JAN 2023 — JAN 2025</div>
-        <div class="timeline-role">Senior Data Analyst</div>
-        <div class="timeline-org">WRAP · Arlington, VA</div>
-        <ul class="timeline-points">
-          <li>Built and maintained Power BI dashboards for global audit and compliance reporting with attention to data accuracy and quality assurance</li>
-          <li>Automated recurring compliance reports via Power Automate and SQL, replacing weekly manual reporting; documented processes for team knowledge transfer</li>
-          <li>Developed REST API integration with Pivot88 audit platform for automated data extraction</li>
-          <li>Collaborated with stakeholders to understand business goals and translate them into user-friendly, data-driven visualizations</li>
-        </ul>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">JAN 2023 – JAN 2025</div>
+          <div class="timeline-role">Senior Data Analyst</div>
+          <div class="timeline-org">WRAP · Arlington, VA</div>
+          <ul class="timeline-points">
+            <li>Built and maintained Power BI dashboards for global audit and compliance reporting, with a focus on data accuracy and quality assurance</li>
+            <li>Automated recurring compliance reports with Power Automate and SQL, replacing weekly manual reporting; documented processes for team knowledge transfer</li>
+            <li>Developed a REST API integration with the Pivot88 audit platform for automated data extraction</li>
+            <li>Worked with stakeholders to translate business goals into clear, data-driven visualizations</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot">🔍</div>
-      <div class="timeline-content">
-        <div class="timeline-date">JAN 2022 — JAN 2023</div>
-        <div class="timeline-role">Data Analyst</div>
-        <div class="timeline-org">WRAP · Arlington, VA</div>
-        <ul class="timeline-points">
-          <li>Designed Power BI dashboards tracking compliance KPIs: audit rates, NPS, CSAT</li>
-          <li>Performed advanced SQL analysis on audit datasets; presented findings at quarterly reviews</li>
-        </ul>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">JAN 2022 – JAN 2023</div>
+          <div class="timeline-role">Jr. Data Analyst</div>
+          <div class="timeline-org">WRAP · Arlington, VA</div>
+          <ul class="timeline-points">
+            <li>Designed Power BI dashboards tracking compliance KPIs: audit rates, NPS, CSAT</li>
+            <li>Performed SQL analysis on audit datasets; presented findings at quarterly reviews</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot">🌱</div>
-      <div class="timeline-content">
-        <div class="timeline-date">AUG 2021 — JAN 2022</div>
-        <div class="timeline-role">Business Development Intern</div>
-        <div class="timeline-org">WRAP · Arlington, VA</div>
-        <ul class="timeline-points">
-          <li>Entered WRAP as an intern, then moved into the Data Analyst role — the start of a progression from intern to manager in under four years</li>
-        </ul>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">AUG 2021 – JAN 2022</div>
+          <div class="timeline-role">Business Development Intern</div>
+          <div class="timeline-org">WRAP · Arlington, VA</div>
+          <ul class="timeline-points">
+            <li>Joined WRAP as an intern and moved into a data role five months later, the start of a progression from intern to manager in under four years</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot">📋</div>
-      <div class="timeline-content">
-        <div class="timeline-date">JAN 2021 — JUL 2022</div>
-        <div class="timeline-role">Data Analyst</div>
-        <div class="timeline-org">ABPA Institute · McLean, VA (Remote)</div>
-        <ul class="timeline-points">
-          <li>Analyzed government program data; developed candidate selection models and performance dashboards</li>
-        </ul>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">JAN 2021 – AUG 2021</div>
+          <div class="timeline-role">Data Analyst</div>
+          <div class="timeline-org">ABPA Institute · McLean, VA (Remote)</div>
+          <ul class="timeline-points">
+            <li>Analyzed government program data; developed candidate selection models and performance dashboards</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot">🎓</div>
-      <div class="timeline-content">
-        <div class="timeline-date">DEC 2021</div>
-        <div class="timeline-role">B.A. — Government & International Politics</div>
-        <div class="timeline-org">George Mason University · Fairfax, VA</div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">DEC 2021</div>
+          <div class="timeline-role">Bachelor of Science</div>
+          <div class="timeline-org">George Mason University · Fairfax, VA</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1252,89 +868,60 @@
 
 <!-- CERTIFICATIONS -->
 <section id="certifications">
-    <div class="certificates-section">
-      <div class="section-label">PROFESSIONAL CERTIFICATIONS</div>
-      <h2 class="section-title">Certifications</h2>
-      <div class="cert-grid">
-        <!-- AnalystBuilder -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">★</span>
-            <h4 class="cert-name">AnalystBuilder</h4>
-          </div>
-          <p class="cert-desc">Advanced SQL and data analysis skills certification. Verified completion of complex real-world analytics challenges.</p>
-          <div class="cert-date">2026</div>
-          <a href="https://www.analystbuilder.com/achievements/verify/05229143MX?r=5PAYiBPW2axkoJTQKJMRfU0Dk" target="_blank" class="cert-link">Verify Certificate →</a>
-        </div>
-
-        <!-- Google Data Analytics -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">✓</span>
-            <h4 class="cert-name">Google Data Analytics</h4>
-          </div>
-          <p class="cert-desc">Professional Specialization. Foundations in data analysis, spreadsheets, SQL, and visualization.</p>
-          <div class="cert-date">2023</div>
-          <a href="https://www.coursera.org/account/accomplishments/specialization/5EH9KY2ZGSAX" target="_blank" class="cert-link">Verify Certificate →</a>
-        </div>
-
-        <!-- Microsoft Power BI Data Analyst -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">⚡</span>
-            <h4 class="cert-name">Microsoft Power BI Data Analyst</h4>
-          </div>
-          <p class="cert-desc">Professional Specialization. Data modeling, DAX, dashboards, and enterprise BI solutions.</p>
-          <div class="cert-date">2024</div>
-          <a href="https://www.coursera.org/account/accomplishments/specialization/GGHIF02P2W8L" target="_blank" class="cert-link">Verify Certificate →</a>
-        </div>
-
-        <!-- ITU Microsoft SQL Server -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">◆</span>
-            <h4 class="cert-name">Microsoft SQL Server 2019</h4>
-          </div>
-          <p class="cert-desc">ITU Database Administration and SQL fundamentals certification.</p>
-          <div class="cert-date">2024</div>
-        </div>
-
-        <!-- Azure & AWS -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">☁</span>
-            <h4 class="cert-name">Cloud Computing Essentials</h4>
-          </div>
-          <p class="cert-desc">Azure and AWS cloud platforms fundamentals and architecture.</p>
-          <div class="cert-date">2025</div>
-        </div>
-
-        <!-- Python -->
-        <div class="cert-card">
-          <div class="cert-header">
-            <span class="cert-icon">🐍</span>
-            <h4 class="cert-name">Python Programming for Data Analysis</h4>
-          </div>
-          <p class="cert-desc">Data manipulation, analysis, and automation with Python and Pandas.</p>
-          <div class="cert-date">2025</div>
-        </div>
+  <div class="wrap">
+    <div class="section-label">Professional Certifications</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h4 class="cert-name">AnalystBuilder</h4>
+        <p class="cert-desc">Advanced SQL and data analysis skills certification. Verified completion of complex real-world analytics challenges.</p>
+        <div class="cert-meta"><span class="cert-date">2026</span><a href="https://www.analystbuilder.com/achievements/verify/05229143MX?r=5PAYiBPW2axkoJTQKJMRfU0Dk" target="_blank" rel="noopener" class="cert-link">Verify →</a></div>
+      </div>
+      <div class="cert-card">
+        <h4 class="cert-name">Google Data Analytics</h4>
+        <p class="cert-desc">Professional Specialization. Foundations in data analysis, spreadsheets, SQL, and visualization.</p>
+        <div class="cert-meta"><span class="cert-date">2023</span><a href="https://www.coursera.org/account/accomplishments/specialization/5EH9KY2ZGSAX" target="_blank" rel="noopener" class="cert-link">Verify →</a></div>
+      </div>
+      <div class="cert-card">
+        <h4 class="cert-name">Microsoft Power BI Data Analyst</h4>
+        <p class="cert-desc">Professional Specialization. Data modeling, DAX, dashboards, and enterprise BI solutions.</p>
+        <div class="cert-meta"><span class="cert-date">2024</span><a href="https://www.coursera.org/account/accomplishments/specialization/GGHIF02P2W8L" target="_blank" rel="noopener" class="cert-link">Verify →</a></div>
+      </div>
+      <div class="cert-card">
+        <h4 class="cert-name">Microsoft SQL Server 2019</h4>
+        <p class="cert-desc">ITU Database Administration and SQL fundamentals certification.</p>
+        <div class="cert-meta"><span class="cert-date">2024</span></div>
+      </div>
+      <div class="cert-card">
+        <h4 class="cert-name">Cloud Computing Essentials</h4>
+        <p class="cert-desc">Azure and AWS cloud platforms fundamentals and architecture.</p>
+        <div class="cert-meta"><span class="cert-date">2025</span></div>
+      </div>
+      <div class="cert-card">
+        <h4 class="cert-name">Python Programming for Data Analysis</h4>
+        <p class="cert-desc">Data manipulation, analysis, and automation with Python and Pandas.</p>
+        <div class="cert-meta"><span class="cert-date">2025</span></div>
       </div>
     </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-label">Let's Talk</div>
-  <h2 class="section-title">Get in Touch</h2>
-  <p class="section-sub">Based in the Washington, DC area. Open to senior data analyst, business intelligence, business analysis, and analytics management roles — on-site, hybrid, or remote.</p>
-  <div class="contact-links">
-    <a href="mailto:nacer.b.driouich@gmail.com" class="contact-link">✉ nacer.b.driouich@gmail.com</a>
-    <a href="https://www.linkedin.com/in/nacer-ben-driouich-95659536a/" target="_blank" class="contact-link">in LinkedIn</a>
-    <a href="https://github.com/NacerBenDriouich" target="_blank" class="contact-link">⌥ GitHub</a>
+  <div class="wrap">
+    <div class="section-label">Let's Talk</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-sub">Based in the Washington, DC area. Open to BI and analytics management roles, especially at international organizations and nonprofits. Remote, or hybrid in the DC area.</p>
+    <div class="contact-links">
+      <a href="mailto:nacer.b.driouich@gmail.com" class="contact-link">✉ nacer.b.driouich@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nacer-ben-driouich-95659536a/" target="_blank" rel="noopener" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/NacerBenDriouich" target="_blank" rel="noopener" class="contact-link">⌥ GitHub</a>
+    </div>
   </div>
 </section>
+</main>
 
-<footer>© 2026 Nacer Ben Driouich — Built for GitHub Pages</footer>
+<footer>© 2026 Nacer Ben Driouich · Built for GitHub Pages</footer>
 
 <!-- ══════════════════════════════════════
      MODALS
@@ -1344,7 +931,7 @@
   <div class="modal">
     <button class="modal-close" onclick="closeModal('modal-certatlas')">✕</button>
     <div class="modal-header">
-      <div class="confidential-badge">🔒 Case Study — Production work; demo shown uses fully synthetic data</div>
+      <div class="confidential-badge">🔒 Case study: production work. The demo uses fully synthetic data</div>
       <div class="modal-tags">
         <span class="card-tag tag-python">Python · Flask</span>
         <span class="card-tag tag-sql">PostgreSQL</span>
@@ -1352,12 +939,12 @@
         <span class="card-tag tag-auto">Azure</span>
       </div>
       <h2 class="modal-title">Global Certified Facility Map</h2>
-      <p class="modal-subtitle">An interactive map of certified production facilities worldwide, built at a global certification organization so staff and stakeholders could explore the certified supplier network — status, tenure, and expirations — in one view.</p>
+      <p class="modal-subtitle">An interactive map of certified production facilities worldwide, built at a global certification organization so staff and stakeholders could explore the certified supplier network (status, tenure, and expirations) in one view.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
         <p style="margin-bottom:14px"><a href="facility-map-demo.html" target="_blank" class="btn-primary" style="display:inline-block">Launch Live Demo →</a></p>
-        <p style="font-size:13px;color:#888">The demo runs entirely in your browser on synthetic data — every facility, city pin, and certification date in it is fictional.</p>
+        <p style="font-size:13px;color:#888">The demo runs entirely in your browser on synthetic data. Every facility, city pin, and certification date in it is fictional.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">The Problem</div>
@@ -1368,7 +955,7 @@
         <ul>
           <li><strong>Interactive world map:</strong> Leaflet with marker clustering that breaks apart smoothly from region to individual facility level</li>
           <li><strong>Tenure-coded pins:</strong> marker colors mark 5, 10, and 20+ year certification milestones, with facilities expiring within 90 days flagged in red</li>
-          <li><strong>Live search and filters:</strong> facility ID, name, country/region, industry, and products — map and table stay in sync</li>
+          <li><strong>Live search and filters:</strong> facility ID, name, country/region, industry, and products, with the map and table kept in sync</li>
           <li><strong>Sortable facility table:</strong> paginated table view with certification expiry dates for list-style workflows</li>
           <li><strong>Flask + PostgreSQL API:</strong> a single endpoint serves both map and table, with a synthetic-data fallback so the page also runs fully static</li>
         </ul>
@@ -1406,17 +993,17 @@
         <span class="card-tag tag-analytics">Star Schema</span>
       </div>
       <h2 class="modal-title">Supply Chain & Sales Analysis</h2>
-      <p class="modal-subtitle">A full BI solution built on transactional retail data — from raw SQL extraction to an interactive executive dashboard.</p>
+      <p class="modal-subtitle">A full BI solution built on transactional retail data, from raw SQL extraction to an interactive executive dashboard.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
         <div class="modal-section-title">The Scenario</div>
-        <p>A practice build on Microsoft's AdventureWorks retail dataset: a bike retailer needs a Power BI report to analyze sales performance, product trends, and customer behavior across regions and time periods — with enough interactivity to support both operational and strategic decisions.</p>
+        <p>A practice build on Microsoft's AdventureWorks retail dataset: a bike retailer needs a Power BI report to analyze sales performance, product trends, and customer behavior across regions and time periods, with enough interactivity to support both operational and strategic decisions.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Approach</div>
         <ul>
-          <li><strong>Data Extraction:</strong> Pulled from SQL database — calendar, customer, product, and sales fact tables</li>
+          <li><strong>Data Extraction:</strong> Pulled from a SQL database: calendar, customer, product, and sales fact tables</li>
           <li><strong>Data Modeling:</strong> Built a star schema with a central sales fact table and four dimension tables; cleansed using SQL (deduplication, type validation, outlier removal)</li>
           <li><strong>DAX Measures:</strong> ROI, Profit Margin, Customer Lifetime Value, revenue growth by period</li>
           <li><strong>Dashboard:</strong> Interactive Power BI with slicers, drill-through, custom visuals, and KPI cards</li>
@@ -1425,8 +1012,8 @@
       <div class="modal-section">
         <div class="modal-section-title">Key Findings</div>
         <ul>
-          <li>Mountain Bikes drove 95% of total revenue ($21M) — accessories and clothing significantly underperformed</li>
-          <li>Sales peaked in May and December — inventory and staffing cycles were misaligned</li>
+          <li>Mountain Bikes drove 95% of total revenue ($21M); accessories and clothing significantly underperformed</li>
+          <li>Sales peaked in May and December; inventory and staffing cycles were misaligned</li>
           <li>East Coast cities (Washington DC) and West Coast (Seattle, San Francisco) accounted for the highest sales density</li>
         </ul>
       </div>
@@ -1476,7 +1063,7 @@ ORDER BY CustomerKey ASC</div>
       <div class="modal-section">
         <div class="modal-section-title">Key Findings</div>
         <ul>
-          <li><strong>Instagram</strong> had the highest CTR and conversion efficiency — most cost-effective platform overall</li>
+          <li><strong>Instagram</strong> had the highest CTR and conversion efficiency, making it the most cost-effective platform overall</li>
           <li><strong>Arlington, VA</strong> showed the highest ROAS with the most conversions per dollar spent</li>
           <li><strong>Discount campaigns</strong> outperformed collection showcases in conversion rate, despite higher CPC</li>
         </ul>
@@ -1505,7 +1092,7 @@ ORDER BY CustomerKey ASC</div>
         <span class="card-tag tag-sql">SQL</span>
       </div>
       <h2 class="modal-title">Olympic Games Historical Analysis</h2>
-      <p class="modal-subtitle">Interactive historical performance dashboard for Summer Olympic Games — built for a media outlet use case.</p>
+      <p class="modal-subtitle">Interactive historical performance dashboard for Summer Olympic Games, built for a media outlet use case.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
@@ -1556,13 +1143,13 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
         <span class="card-tag tag-api">Pandas</span>
       </div>
       <h2 class="modal-title">Supplier List Matching Tool</h2>
-      <p class="modal-subtitle">Automated fuzzy-matching tool to reconcile Amazon's public supplier list against an internal SQL database — handling real-world inconsistencies at scale.</p>
+      <p class="modal-subtitle">Automated fuzzy-matching tool to reconcile Amazon's public supplier list against an internal SQL database, handling real-world inconsistencies at scale.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
         <div class="modal-section-title">The Problem</div>
         <p>The business needed to match a large Excel file of facilities (from Amazon's public supply chain disclosure) against an internal SQL Server database. Because records used inconsistent casing, abbreviations, and spelling variations, exact matching failed. Manual lookups were taking hours per batch.</p>
-        <p>Example mismatches: "PT. SEMARANG GARMENT" vs "Pt Semarang Garment" — same company, impossible to match exactly.</p>
+        <p>Example mismatches: "PT. SEMARANG GARMENT" vs "Pt Semarang Garment" are the same company but impossible to match exactly.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Approach</div>
@@ -1572,7 +1159,7 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
           <li>Applied <strong>fuzzy string matching (token_set_ratio)</strong> on company names</li>
           <li>Added a secondary <strong>address similarity score</strong> to validate matches</li>
           <li>Exported combined Excel file with original data, best match, name score, and address score</li>
-          <li>Results capped at 80% threshold — anything below flagged for manual review</li>
+          <li>Results capped at 80% threshold; anything below is flagged for manual review</li>
         </ul>
       </div>
       <div class="modal-section">
@@ -1606,14 +1193,14 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
     </div>
     <div class="modal-body">
       <div class="modal-section">
-        <div class="modal-section-title">Analysis 1 — Genre Trends</div>
+        <div class="modal-section-title">Analysis 1: Genre Trends</div>
         <p>Identified which genres have trended upward since 2000 to understand viewer preferences and guide content investment decisions. Extracted and exploded multi-genre titles, counted by year, and plotted the top 12 genres over time.</p>
-        <p><strong>Finding:</strong> Drama and Comedy show consistently high and growing volume. Horror and Fantasy show moderate growth — potential opportunity for targeted investment.</p>
+        <p><strong>Finding:</strong> Drama and Comedy show consistently high and growing volume. Horror and Fantasy show moderate growth, a potential opportunity for targeted investment.</p>
       </div>
       <div class="modal-section">
-        <div class="modal-section-title">Analysis 2 — Movies vs. TV Shows</div>
+        <div class="modal-section-title">Analysis 2: Movies vs. TV Shows</div>
         <p>Evaluated whether TV Shows or Movies perform better on Netflix using average IMDb ratings and vote counts. Built a dual-axis bar chart to surface both engagement and quality signals simultaneously.</p>
-        <p><strong>Finding:</strong> Movies have a broader IMDb rating distribution; TV Shows show a more concentrated, curated range — reflecting Netflix's different editorial strategy for each format.</p>
+        <p><strong>Finding:</strong> Movies have a broader IMDb rating distribution; TV Shows show a more concentrated, curated range, reflecting Netflix's different editorial strategy for each format.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Code Sample</div>
@@ -1638,27 +1225,27 @@ top_genres = counts['genres'].value_counts().head(12).index</div>
   <div class="modal">
     <button class="modal-close" onclick="closeModal('modal-cert')">✕</button>
     <div class="modal-header">
-      <div class="confidential-badge">🔒 Case Study — Production work, no proprietary data shared</div>
+      <div class="confidential-badge">🔒 Case study: production work, no proprietary data shared</div>
       <div class="modal-tags">
         <span class="card-tag tag-python">Python</span>
         <span class="card-tag tag-auto">Automation</span>
         <span class="card-tag tag-api">Google Maps API</span>
       </div>
       <h2 class="modal-title">Certificate Automation Pipeline</h2>
-      <p class="modal-subtitle">Eliminated a manual, hours-consuming certification process at a global compliance organization — reducing per-certificate time from 30–45 minutes to under 1 minute.</p>
+      <p class="modal-subtitle">Eliminated a manual, time-consuming certification process at a global certification organization, reducing per-certificate time from 30–45 minutes to under 1 minute.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
         <div class="modal-section-title">The Problem</div>
-        <p>Compliance certificates were produced entirely by hand — staff would populate a Word document field by field, format it manually, convert it to PDF, and email or FedEx it to facilities worldwide. For a global organization certifying manufacturers across 170 countries, this was consuming significant staff hours and budget per certificate.</p>
+        <p>Compliance certificates were produced entirely by hand. Staff would populate a Word document field by field, format it manually, convert it to PDF, and email or FedEx it to facilities worldwide. For a global organization certifying manufacturers in 50+ countries, this was consuming significant staff hours and budget per certificate.</p>
         <p>A secondary problem: international facility addresses were entered as free-form user input, arriving as a single unstructured line of text. This made records inconsistent, unverifiable, and unpresentable on certificates going to facilities in dozens of address formats.</p>
       </div>
       <div class="modal-section">
-        <div class="modal-section-title">Approach — Three Phases</div>
+        <div class="modal-section-title">Approach: Three Phases</div>
         <ul>
-          <li><strong>Phase 1 (Semi-manual):</strong> Built structured data entry forms that auto-populated certificate template fields — reduced manual entry time significantly</li>
+          <li><strong>Phase 1 (Semi-manual):</strong> Built structured data entry forms that auto-populated certificate template fields, reducing manual entry time significantly</li>
           <li><strong>Phase 2 (QR code):</strong> Introduced QR codes on certificates to enable digital verification and eliminate most physical FedEx mailing worldwide</li>
-          <li><strong>Phase 3 (Full automation):</strong> One-click pipeline — pulls data from user submissions, generates the certificate with embedded QR code, converts to PDF, and sends automatically</li>
+          <li><strong>Phase 3 (Full automation):</strong> One-click pipeline that pulls data from user submissions, generates the certificate with embedded QR code, converts to PDF, and sends automatically</li>
           <li><strong>Address standardization:</strong> Integrated Google Maps API to parse free-text address input into structured city, state/province, zip code, and country fields</li>
         </ul>
       </div>
@@ -1683,36 +1270,45 @@ top_genres = counts['genres'].value_counts().head(12).index</div>
       </div>
     </div>
     <div class="modal-cta">
-      <span style="font-size:13px; color: var(--gray); padding: 12px 0;">Production work — code not publicly shared</span>
+      <span style="font-size:13px; color: var(--gray); padding: 12px 0;">Production work. Code is not publicly shared.</span>
     </div>
   </div>
 </div>
 
-<!-- CERTIFICATES SECTION -->
 <script>
-  function openModal(id) {
-    document.getElementById(id).classList.add('open');
+  let lastTrigger = null;
+  function openModal(id, trigger) {
+    lastTrigger = trigger || document.activeElement;
+    const m = document.getElementById(id);
+    m.classList.add('open');
     document.body.style.overflow = 'hidden';
+    const c = m.querySelector('.modal-close'); if (c) c.focus();
   }
   function closeModal(id) {
     document.getElementById(id).classList.remove('open');
     document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
   }
   function closeOnOverlay(e, el) {
-    if (e.target === el) {
-      el.classList.remove('open');
-      document.body.style.overflow = '';
-    }
+    if (e.target === el) closeModal(el.id);
   }
+  document.querySelectorAll('[data-modal]').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      openModal(card.dataset.modal, card);
+    });
+    card.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        openModal(card.dataset.modal, card);
+      }
+    });
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.open').forEach(m => {
-        m.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
     }
   });
-
 </script>
 </body>
 </html>
