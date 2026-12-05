@@ -282,6 +282,27 @@
     }
     .work-metric b { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.1; }
     .work-metric span { font-size: 13px; color: var(--gray); }
+    /* Pipeline flow diagrams */
+    .flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px;
+      margin: 0 0 16px; padding: 12px; background: #f7f8fb; border: 1px dashed #d5dae6;
+    }
+    .flow-label {
+      width: 100%; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+    }
+    .flow-step {
+      font-size: 12px; line-height: 1.3; color: var(--navy);
+      background: var(--white); border: 1px solid var(--border); border-radius: 3px;
+      padding: 5px 8px;
+    }
+    .flow-step small { display: block; font-size: 10.5px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .flow-step.out { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .flow-step.out small { color: var(--gold-light); }
+    .flow-pair { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .flow-arrow { color: #9a7a2a; font-size: 13px; padding: 0 1px; }
+    .modal .flow { padding: 18px; gap: 10px 6px; }
+    .modal .flow-step { font-size: 13.5px; padding: 8px 12px; }
     .card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
     .card-tag {
       font-family: 'DM Mono', monospace;
@@ -671,6 +692,10 @@
         <div class="work-kicker">Live demo · Case study</div>
         <h3>Global Certified Facility Map</h3>
         <p>Interactive world map of certified production facilities: clustered pins colored by certification tenure, 90-day expiry warnings, live search and filters, and a synced, sortable facility table. Served by a Flask and PostgreSQL API on Azure.</p>
+        <div class="flow" aria-label="Data flow: Excel import into Azure PostgreSQL, served by a Flask API to a Leaflet map and table">
+          <span class="flow-label">How it works</span>
+          <span class="flow-step">Excel import<small>openpyxl</small></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Azure PostgreSQL</span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Flask REST API<small>App Service</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step out">Map + table<small>Leaflet</small></span></span>
+        </div>
         <div class="card-tags">
           <span class="card-tag tag-python">Python · Flask</span>
           <span class="card-tag tag-sql">PostgreSQL</span>
@@ -691,6 +716,10 @@
         <h3>Certificate Automation Pipeline</h3>
         <p>Replaced a manual Word, PDF, and courier process with a one-click Python pipeline: data pulled from submissions, certificate generated with a QR code for digital verification, converted to PDF, and sent automatically. Free-text addresses standardized with the Google Maps API.</p>
         <div class="work-metric"><b>30–45 min → &lt; 1 min</b><span>per certificate</span></div>
+        <div class="flow" aria-label="Pipeline: submission data, Python document generation with QR code, PDF conversion, automatic email delivery">
+          <span class="flow-label">Pipeline</span>
+          <span class="flow-step">Submission<small>+ Maps API</small></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Python template<small>+ QR code</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">PDF<small>LibreOffice</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step out">Sent<small>Power Automate</small></span></span>
+        </div>
         <div class="card-tags">
           <span class="card-tag tag-python">Python</span>
           <span class="card-tag tag-auto">Power Automate</span>
@@ -702,18 +731,19 @@
         </div>
       </article>
 
-      <article class="work-card">
-        <div class="work-kicker">Data integration</div>
+      <article class="work-card" data-modal="modal-oshub" tabindex="0" role="button" aria-label="API Facility Reconciliation case study">
+        <div class="work-kicker">Data integration · Case study</div>
         <h3>API Facility Reconciliation</h3>
-        <p>REST API integration that pulls facility records from an external platform and reconciles them with WRAP's internal database, using fuzzy matching on facility names and addresses.</p>
+        <p>API pipeline connecting WRAP's certification data to Open Supply Hub, with fuzzy matching on facility names and addresses. It reconciled 4,000+ records and surfaced a critical data quality defect.</p>
         <div class="work-metric"><b>4,000+</b><span>records reconciled</span></div>
         <div class="card-tags">
           <span class="card-tag tag-api">REST API</span>
           <span class="card-tag tag-analytics">Fuzzy matching</span>
-          <span class="card-tag tag-sql">SQL</span>
+          <span class="card-tag tag-python">Node.js</span>
         </div>
         <div class="card-footer">
-          <span class="card-note">Production work · code not public</span>
+          <span class="card-date">2026</span>
+          <span class="card-actions"><button class="card-link" type="button" tabindex="-1">Case study →</button></span>
         </div>
       </article>
 
@@ -977,6 +1007,45 @@
           <div class="impact-item"><strong>Expiry visibility</strong><span>Facilities within 90 days of certification expiry are flagged in red before they lapse</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- OS HUB RECONCILIATION -->
+<div class="modal-overlay" id="modal-oshub" onclick="closeOnOverlay(event, this)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-oshub')">✕</button>
+    <div class="modal-header">
+      <div class="confidential-badge">🔒 Case study: production work, no proprietary data shared</div>
+      <div class="modal-tags">
+        <span class="card-tag tag-api">REST API</span>
+        <span class="card-tag tag-python">Node.js</span>
+        <span class="card-tag tag-analytics">Fuzzy matching</span>
+      </div>
+      <h2 class="modal-title">API Facility Reconciliation</h2>
+      <p class="modal-subtitle">An API pipeline that connects WRAP's certification data to Open Supply Hub, the public database of global production facilities, and reconciles the two.</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">The Problem</div>
+        <p>The same facility can appear in WRAP's records and in Open Supply Hub with different spellings, abbreviations, and address formats, so exact matching misses real matches.</p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">How It Works</div>
+        <div class="flow" aria-label="Flow: WRAP certification data and Open Supply Hub API records go through fuzzy matching on name and address to produce reconciled records">
+          <span class="flow-step">WRAP certification data</span><span class="flow-pair"><span class="flow-arrow">+</span><span class="flow-step">Open Supply Hub<small>REST API</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Fuzzy matching<small>name + address, Node.js</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step out">Reconciled records<small>4,000+</small></span></span>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Outcome</div>
+        <div class="impact-grid">
+          <div class="impact-item"><strong>4,000+ records reconciled</strong><span>Facility records matched across the two platforms</span></div>
+          <div class="impact-item"><strong>Data quality defect found</strong><span>The reconciliation surfaced a critical data quality defect</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-cta">
+      <span style="font-size:13px; color: var(--gray); padding: 12px 0;">Production work. Code is not publicly shared.</span>
     </div>
   </div>
 </div>
