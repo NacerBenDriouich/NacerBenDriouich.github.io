@@ -653,7 +653,7 @@
       <div class="about-text">
         <h2 class="section-title">From intern to<br>manager in under four years.</h2>
         <p>I joined WRAP in 2021 as a business development intern. Today I manage a team of three, own the analytics roadmap for a global certification program covering 170 countries, and build the data systems behind reporting for WRAP's board of directors.</p>
-        <p>I taught myself Python, SQL, Power BI, Azure, and REST API development because every problem in front of me required it. That habit of finding the gap and closing it is how I lead and how I build.</p>
+        <p>I taught myself Python, SQL, Power BI, Azure, and REST API development because every problem in front of me required it.</p>
         <p><strong>I specialize in</strong> turning messy operational data into clear, trusted reporting: Power BI models and dashboards, ETL pipelines on Azure PostgreSQL, process automation, and, more recently, AI tools that automate internal reporting and analysis.</p>
         <div class="about-skills">
           <span class="skill-tag">Power BI &amp; DAX</span>
@@ -866,7 +866,7 @@
             <li>Built and maintained Power BI dashboards for global audit and compliance reporting, with a focus on data accuracy and quality assurance</li>
             <li>Automated recurring compliance reports with Power Automate and SQL, replacing weekly manual reporting; documented processes for team knowledge transfer</li>
             <li>Developed a REST API integration with the Pivot88 audit platform for automated data extraction</li>
-            <li>Worked with stakeholders to translate business goals into clear, data-driven visualizations</li>
+            <li>Presented root cause findings and trend analysis to senior leadership and global partners each quarter</li>
           </ul>
         </div>
       </div>
@@ -1103,7 +1103,7 @@
         <div class="modal-section-title">Key Findings</div>
         <ul>
           <li>Mountain Bikes drove 95% of total revenue ($21M); accessories and clothing significantly underperformed</li>
-          <li>Sales peaked in May and December; inventory and staffing cycles were misaligned</li>
+          <li>Sales peaked in May and December</li>
           <li>East Coast cities (Washington DC) and West Coast (Seattle, San Francisco) accounted for the highest sales density</li>
         </ul>
       </div>
@@ -1157,13 +1157,6 @@ ORDER BY CustomerKey ASC</div>
           <li><strong>Arlington, VA</strong> showed the highest ROAS with the most conversions per dollar spent</li>
           <li><strong>Discount campaigns</strong> outperformed collection showcases in conversion rate, despite higher CPC</li>
         </ul>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-title">Impact</div>
-        <div class="impact-grid">
-          <div class="impact-item"><strong>Budget Reallocation</strong><span>Data-driven recommendations on platform spend distribution to maximize ROI</span></div>
-          <div class="impact-item"><strong>Seasonal Planning</strong><span>Insights on campaign timing by season and city to guide future campaign strategy</span></div>
-        </div>
       </div>
     </div>
     <div class="modal-cta">
@@ -1286,7 +1279,7 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
         <span class="card-tag tag-api">Pandas</span>
       </div>
       <h2 class="modal-title">Supplier List Matching Tool</h2>
-      <p class="modal-subtitle">Automated fuzzy-matching tool to reconcile Amazon's public supplier list against an internal SQL database, handling real-world inconsistencies at scale.</p>
+      <p class="modal-subtitle">Automated fuzzy-matching tool to reconcile Amazon's public supplier list against an internal SQL database, where spelling and formatting differences break exact matching.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
@@ -1306,13 +1299,12 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
         </ul>
       </div>
       <div class="modal-section">
-        <div class="modal-section-title">Impact</div>
-        <div class="impact-grid">
-          <div class="impact-item"><strong>Hours → Minutes</strong><span>Manual record lookup time eliminated through automated matching pipeline</span></div>
-          <div class="impact-item"><strong>Repeatable</strong><span>Tool runs on any new supplier list submission without modification</span></div>
-          <div class="impact-item"><strong>Accurate</strong><span>Handles case, spacing, and naming variation that breaks exact matching</span></div>
-          <div class="impact-item"><strong>Auditable</strong><span>Every match includes a confidence score for review and validation</span></div>
-        </div>
+        <div class="modal-section-title">Outcome</div>
+        <ul>
+          <li>A batch that took hours of manual lookups now runs in minutes</li>
+          <li>The same script handles each new supplier list without code changes</li>
+          <li>Each match shows its name and address scores, so a reviewer can see why it matched</li>
+        </ul>
       </div>
     </div>
     <div class="modal-cta">
@@ -1343,7 +1335,7 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
       <div class="modal-section">
         <div class="modal-section-title">Analysis 2: Movies vs. TV Shows</div>
         <p>Evaluated whether TV Shows or Movies perform better on Netflix using average IMDb ratings and vote counts. Built a dual-axis bar chart to surface both engagement and quality signals simultaneously.</p>
-        <p><strong>Finding:</strong> Movies have a broader IMDb rating distribution; TV Shows show a more concentrated, curated range, reflecting Netflix's different editorial strategy for each format.</p>
+        <p><strong>Finding:</strong> Movies have a broader IMDb rating distribution; TV Shows fall in a narrower range.</p>
       </div>
       <div class="modal-section">
         <div class="modal-section-title">Code Sample</div>
