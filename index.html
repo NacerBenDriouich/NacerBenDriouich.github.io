@@ -173,6 +173,21 @@
       padding: 3px 8px;
     }
 
+    .panel-list { list-style: none; margin: 0; padding: 0; }
+    .plink {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 13px 10px; margin: 0 -10px; border-radius: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .plink:last-child { border-bottom: none; }
+    .plink[data-modal] { cursor: pointer; transition: background 0.2s; }
+    .plink[data-modal]:hover, .plink[data-modal]:focus-visible { background: rgba(255,255,255,0.06); outline: none; }
+    .plink[data-modal]:hover .row-title { color: var(--gold); }
+    .p-main { display: flex; flex-direction: column; min-width: 0; }
+    .plink .row-sub { margin-top: 3px; font-size: 12.5px; }
+    .p-val { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); white-space: nowrap; line-height: 1; }
+    .p-val.small { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.5px; color: rgba(255,255,255,0.6); }
+
     /* Hero stats */
     .hero-stats {
       grid-column: 1 / -1;
@@ -576,35 +591,33 @@
       </div>
     </div>
 
-    <aside class="hero-panel" aria-label="Production work highlights">
+    <aside class="hero-panel" aria-label="Production work at WRAP">
       <div class="panel-head">
         <span class="panel-label">Production work at WRAP</span>
-        <span class="panel-status"><i></i>Open to remote roles</span>
+        <span class="panel-status"><i></i>Open to new roles</span>
       </div>
-      <div class="panel-row">
-        <div class="row-top">
-          <span class="row-title">Certificate production time</span>
-          <span class="row-val">&lt; 1 min</span>
-        </div>
-        <div class="bars" aria-label="Before: 30 to 45 minutes. After: under 1 minute.">
-          <div class="bar bar-before"><span class="bar-name">Before</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num">30–45 min</span></div>
-          <div class="bar bar-after"><span class="bar-name">After</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-num">&lt; 1 min</span></div>
-        </div>
-        <div class="row-sub">Python pipeline replaced a manual Word and PDF process</div>
-      </div>
-      <div class="panel-row">
-        <div class="row-top">
-          <span class="row-title">Facility records reconciled</span>
-          <span class="row-val">4,000+</span>
-        </div>
-        <div class="row-sub">REST API integration with fuzzy matching across platforms</div>
-      </div>
-      <div class="panel-row">
-        <div class="row-top">
-          <span class="row-title">AI reporting automation</span>
-        </div>
-        <div class="row-sub">Internal reporting and data-analysis agents built; an IT support agent is in progress</div>
-      </div>
+      <ul class="panel-list">
+        <li class="plink" data-modal="modal-certatlas" tabindex="0" role="button">
+          <span class="p-main"><span class="row-title">Global Certified Facility Map</span><span class="row-sub">Interactive map of certified facilities, served from Azure PostgreSQL</span></span>
+          <span class="p-val small">Live demo</span>
+        </li>
+        <li class="plink" data-modal="modal-cert" tabindex="0" role="button">
+          <span class="p-main"><span class="row-title">Certificate Automation Pipeline</span><span class="row-sub">Python pipeline replaced a manual Word and PDF process (was 30–45 min)</span></span>
+          <span class="p-val">&lt; 1 min</span>
+        </li>
+        <li class="plink" data-modal="modal-oshub" tabindex="0" role="button">
+          <span class="p-main"><span class="row-title">API Facility Reconciliation</span><span class="row-sub">Facility records matched to Open Supply Hub with fuzzy matching</span></span>
+          <span class="p-val">4,000+</span>
+        </li>
+        <li class="plink" data-modal="modal-amazon" tabindex="0" role="button">
+          <span class="p-main"><span class="row-title">Supplier List Matching Tool</span><span class="row-sub">Brand supplier lists checked against a SQL Server database</span></span>
+          <span class="p-val small">Python · SQL</span>
+        </li>
+        <li class="plink static">
+          <span class="p-main"><span class="row-title">AI Reporting Automation</span><span class="row-sub">Internal agents for reporting and data questions</span></span>
+          <span class="p-val small">Ongoing</span>
+        </li>
+      </ul>
       <div class="panel-foot">
         <span>Power BI</span><span>SQL</span><span>Azure PostgreSQL</span><span>Python</span><span>Power Automate</span>
       </div>
