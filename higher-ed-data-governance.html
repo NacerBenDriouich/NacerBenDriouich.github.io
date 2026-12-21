@@ -37,6 +37,7 @@
   tr:last-child td { border-bottom: 0; }
   td.r, th.r { text-align: right; font-family: 'DM Mono', monospace; white-space: nowrap; }
   #schools td:first-child { min-width: 190px; }
+  pre { font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.5; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 8px 0 14px; color: var(--navy); }
   code { font-family: 'DM Mono', monospace; font-size: 13px; background: #eef1f7; padding: 1px 5px; border-radius: 3px; }
   .gap { position: relative; height: 18px; }
   .gap .ln { position: absolute; top: 8px; height: 2px; background: #c3c9d6; }
@@ -50,10 +51,10 @@
 <div class="page">
   <a class="back" href="index.html#portfolio">← Portfolio</a>
   <h1>Graduation and retention at DC-area universities</h1>
-  <div class="byline">Nacer Ben Driouich · December 2026 · Python, IPEDS 2023</div>
+  <div class="byline">Nacer Ben Driouich · December 2026 · SQL (SQLite), IPEDS 2023</div>
 
   <p>I wanted some practice with IPEDS, the federal dataset every U.S. college reports to, and a chance to try the same kind of data checks I run at work on a public dataset. I picked the four-year universities around DC because I live here and recognize most of them.</p>
-  <p>The data is the 2023 IPEDS collection from NCES: one file for the institution directory, one for retention, and one for graduation rates. All rates are for first-time, full-time students working toward a bachelor's degree.</p>
+  <p>The data is the 2023 IPEDS collection from NCES: one file for the institution directory, one for retention, and one for graduation rates. All rates are for first-time, full-time students working toward a bachelor's degree. I loaded the files into a SQLite database and did the checks and calculations in SQL.</p>
 
   <h2>The numbers</h2>
   <div class="box">
@@ -100,16 +101,33 @@
       <tbody></tbody>
     </table>
   </div>
+  <p>Each check is one SQL query, and they're stacked with <code>UNION ALL</code> into a single results view. Two examples:</p>
+<pre>-- Every school ID in the outcome files exists in the directory
+SELECT COUNT(*) AS rows_checked,
+       SUM(CASE WHEN d.unitid IS NULL THEN 1 ELSE 0 END) AS failed
+FROM (SELECT DISTINCT unitid FROM graduation
+      UNION
+      SELECT unitid FROM retention) AS ids
+LEFT JOIN directory AS d ON d.unitid = ids.unitid;
+
+-- Graduates in 4, 5 and 6 years add up to the 6-year total
+SELECT COUNT(*) AS rows_checked,
+       SUM(CASE WHEN grads_in_4 + grads_in_5 + grads_in_6 &lt;&gt; grads_6yr
+                THEN 1 ELSE 0 END) AS failed
+FROM grad_wide
+WHERE grads_in_4 IS NOT NULL AND grads_in_5 IS NOT NULL
+  AND grads_in_6 IS NOT NULL AND grads_6yr IS NOT NULL;</pre>
   <p>Most of these passed, which makes sense since NCES reviews the data before releasing it. The one that caught something was the imputation check: <span id="imp"></span> institutions had a retention rate marked with flag <code>P</code>, meaning NCES estimated it from the prior year instead of the school reporting it. None of them are DC schools, but if I were building a national report I'd label those values instead of mixing them in.</p>
   <p>A couple of other things that came up while building it:</p>
   <ul>
-    <li>The CSV files start with a byte-order mark, so the first column header reads as something other than <code>UNITID</code> and my first join failed. Reading the files with <code>utf-8-sig</code> fixed it.</li>
+    <li>The CSV files start with a hidden byte-order mark, so the first column loaded with a garbled name instead of <code>UNITID</code> and my first join failed. Reading the files as <code>utf-8-sig</code> fixed it.</li>
     <li>I first tried pulling the data through a third-party API, but it kept timing out, so I went back to the raw NCES files. Slower to work with, but it's the actual source.</li>
-    <li>I recomputed every rate from its numerator and denominator instead of trusting the published percentage, and checked that they match.</li>
+    <li>The graduation file is long: one row per school per line type. I pivoted it to one row per school with <code>MAX(CASE WHEN grtype = ... )</code> so the checks could compare lines side by side.</li>
+    <li>I calculated every rate in SQL from its numerator and denominator instead of using the published percentage, and one of the checks confirms they match.</li>
   </ul>
 
   <h2>Small groups</h2>
-  <p>I didn't show any rate where the group had fewer than 10 students, since a rate for a handful of people starts to describe individuals. That hid <span id="nsupp"></span> values: <span id="supp"></span>. This doesn't matter much for public summary data, but it's the habit you'd need with real student records.</p>
+  <p>The SQL leaves a rate blank when the group has fewer than 10 students, since a rate for a handful of people starts to describe individuals. Here that only came up once: <span id="hidden"></span>. It doesn't matter much for public summary data, but it's the habit you'd need with real student records.</p>
 
   <h2>Definitions</h2>
   <div class="tbl">
@@ -126,12 +144,17 @@
   <p class="small">These rates leave out part-time and transfer students, which is a big share of students at some of these schools. They describe one group of students, not how good a school is.</p>
 
   <h2>Files</h2>
-  <p><a href="higher-ed-data-governance/build.py">build.py</a> loads the three raw files, runs the checks, and writes <a href="higher-ed-data-governance/data.json">data.json</a>, which this page reads. Source: U.S. Department of Education, National Center for Education Statistics, IPEDS 2023.</p>
+  <ul>
+    <li><a href="higher-ed-data-governance/checks.sql">checks.sql</a>: the data checks, run on the national files</li>
+    <li><a href="higher-ed-data-governance/outcomes.sql">outcomes.sql</a>: the 12 schools and their rates</li>
+    <li><a href="higher-ed-data-governance/run.py">run.py</a>: a short script that loads the CSVs into SQLite, runs both SQL files, and saves <a href="higher-ed-data-governance/data.json">data.json</a> for this page</li>
+  </ul>
+  <p>Source: U.S. Department of Education, National Center for Education Statistics, IPEDS 2023.</p>
 </div>
 
 <script>
-const DATA = {"schools":[{"unitid":"131159","name":"American University","short":"American","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":1776,"grad6":78.5,"grad4":72.5,"retention":86,"ret_cohort":1751,"sub":{"men":74.7,"women":80.7,"black":77.9,"hispanic":75.9,"white":80.6}},{"unitid":"131283","name":"The Catholic University of America","short":"Catholic","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":830,"grad6":81.3,"grad4":75.1,"retention":83,"ret_cohort":763,"sub":{"men":76.1,"women":85.3,"black":74.2,"hispanic":72.1,"white":85.7}},{"unitid":"131399","name":"University of the District of Columbia","short":"UDC","state":"DC","control":"Public","hbcu":true,"cohort":172,"grad6":39.5,"grad4":23.3,"retention":67,"ret_cohort":108,"sub":{"men":36.8,"women":42.4,"black":33.7,"hispanic":48.7,"white":null}},{"unitid":"131450","name":"Gallaudet University","short":"Gallaudet","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":247,"grad6":46.6,"grad4":17.4,"retention":77,"ret_cohort":161,"sub":{"men":36.4,"women":53.4,"black":31.1,"hispanic":42.9,"white":54.1}},{"unitid":"131469","name":"George Washington University","short":"George Washington","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":2605,"grad6":85.2,"grad4":79.5,"retention":92,"ret_cohort":2924,"sub":{"men":82.5,"women":86.7,"black":82.1,"hispanic":82.2,"white":85.6}},{"unitid":"131496","name":"Georgetown University","short":"Georgetown","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":1596,"grad6":94.3,"grad4":87.0,"retention":97,"ret_cohort":1573,"sub":{"men":93.1,"women":95.3,"black":90.5,"hispanic":93.8,"white":95.1}},{"unitid":"131520","name":"Howard University","short":"Howard","state":"DC","control":"Private nonprofit","hbcu":true,"cohort":2077,"grad6":68.9,"grad4":59.7,"retention":90,"ret_cohort":2489,"sub":{"men":62.8,"women":71.1,"black":67.7,"hispanic":66.7,"white":56.0}},{"unitid":"131876","name":"Trinity Washington University","short":"Trinity Washington","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":259,"grad6":44.4,"grad4":34.7,"retention":71,"ret_cohort":132,"sub":{"men":null,"women":44.4,"black":28.8,"hispanic":61.1,"white":null}},{"unitid":"162007","name":"Bowie State University","short":"Bowie State","state":"MD","control":"Public","hbcu":true,"cohort":1075,"grad6":38.1,"grad4":14.9,"retention":70,"ret_cohort":1170,"sub":{"men":29.2,"women":43.7,"black":36.9,"hispanic":41.0,"white":42.9}},{"unitid":"163286","name":"University of Maryland-College Park","short":"UMD College Park","state":"MD","control":"Public","hbcu":false,"cohort":5173,"grad6":88.5,"grad4":75.7,"retention":96,"ret_cohort":5782,"sub":{"men":87.1,"women":90.0,"black":84.3,"hispanic":82.9,"white":89.5}},{"unitid":"232186","name":"George Mason University","short":"George Mason","state":"VA","control":"Public","hbcu":false,"cohort":3439,"grad6":69.3,"grad4":47.7,"retention":87,"ret_cohort":4007,"sub":{"men":64.9,"women":73.6,"black":63.1,"hispanic":63.1,"white":70.5}},{"unitid":"232706","name":"Marymount University","short":"Marymount","state":"VA","control":"Private nonprofit","hbcu":false,"cohort":399,"grad6":57.9,"grad4":47.6,"retention":76,"ret_cohort":350,"sub":{"men":57.0,"women":58.3,"black":47.6,"hispanic":65.5,"white":64.1}}],"dq":{"DQ-1":{"checked":2004,"failed":0,"examples":[]},"DQ-2":{"checked":1462,"failed":0,"examples":[]},"DQ-3":{"checked":2004,"failed":0,"examples":[]},"DQ-4":{"checked":7008,"failed":6,"examples":[{"rule":"DQ-4","unitid":"130110","name":"Paier College","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"152044","name":"West Michigan College of Barbering and Beauty","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"458034","name":"Houston International College Cardiotech Ultrasound School","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"481571","name":"Belle Academy of Cosmetology LLC","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"488271","name":"Fosbre Academy of Hair Design","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"496894","name":"Branford Academy of Hair & Cosmetology-Bridgeport","detail":"retention rate flagged P (imputed from prior-year data)"}]},"DQ-5":{"checked":5004,"failed":0,"examples":[]},"DQ-6":{"checked":5004,"failed":0,"examples":[]},"DQ-7":{"checked":9372,"failed":0,"examples":[]}},"local_failures":[],"suppressed":["UDC: white (cohort of 6)","Trinity Washington: men (cohort of 0)","Trinity Washington: white (cohort of 3)"],"institutions_checked":5648};
-const S = DATA.schools;
+const DATA = {"schools":[{"unitid":131159,"name":"American University","short_name":"American","control":"Private nonprofit","hbcu":0,"cohort":1776,"retention":86,"grad4":72.5,"grad6":78.5,"grad6_men":74.7,"grad6_women":80.7},{"unitid":162007,"name":"Bowie State University","short_name":"Bowie State","control":"Public","hbcu":1,"cohort":1075,"retention":70,"grad4":14.9,"grad6":38.1,"grad6_men":29.2,"grad6_women":43.7},{"unitid":131450,"name":"Gallaudet University","short_name":"Gallaudet","control":"Private nonprofit","hbcu":0,"cohort":247,"retention":77,"grad4":17.4,"grad6":46.6,"grad6_men":36.4,"grad6_women":53.4},{"unitid":232186,"name":"George Mason University","short_name":"George Mason","control":"Public","hbcu":0,"cohort":3439,"retention":87,"grad4":47.7,"grad6":69.3,"grad6_men":64.9,"grad6_women":73.6},{"unitid":131469,"name":"George Washington University","short_name":"George Washington","control":"Private nonprofit","hbcu":0,"cohort":2605,"retention":92,"grad4":79.5,"grad6":85.2,"grad6_men":82.5,"grad6_women":86.7},{"unitid":131496,"name":"Georgetown University","short_name":"Georgetown","control":"Private nonprofit","hbcu":0,"cohort":1596,"retention":97,"grad4":87.0,"grad6":94.3,"grad6_men":93.1,"grad6_women":95.3},{"unitid":131520,"name":"Howard University","short_name":"Howard","control":"Private nonprofit","hbcu":1,"cohort":2077,"retention":90,"grad4":59.7,"grad6":68.9,"grad6_men":62.8,"grad6_women":71.1},{"unitid":232706,"name":"Marymount University","short_name":"Marymount","control":"Private nonprofit","hbcu":0,"cohort":399,"retention":76,"grad4":47.6,"grad6":57.9,"grad6_men":57.0,"grad6_women":58.3},{"unitid":131283,"name":"The Catholic University of America","short_name":"Catholic","control":"Private nonprofit","hbcu":0,"cohort":830,"retention":83,"grad4":75.1,"grad6":81.3,"grad6_men":76.1,"grad6_women":85.3},{"unitid":131876,"name":"Trinity Washington University","short_name":"Trinity Washington","control":"Private nonprofit","hbcu":0,"cohort":259,"retention":71,"grad4":34.7,"grad6":44.4,"grad6_men":null,"grad6_women":44.4},{"unitid":163286,"name":"University of Maryland-College Park","short_name":"UMD College Park","control":"Public","hbcu":0,"cohort":5173,"retention":96,"grad4":75.7,"grad6":88.5,"grad6_men":87.1,"grad6_women":90.0},{"unitid":131399,"name":"University of the District of Columbia","short_name":"UDC","control":"Public","hbcu":1,"cohort":172,"retention":67,"grad4":23.3,"grad6":39.5,"grad6_men":36.8,"grad6_women":42.4}],"checks":[{"check_no":1,"check_name":"Graduates never exceed the cohort","rows_checked":2004,"failed":0},{"check_no":2,"check_name":"4-, 5- and 6-year graduates add up to the 6-year total","rows_checked":1462,"failed":0},{"check_no":3,"check_name":"Men + women = total cohort","rows_checked":2004,"failed":0},{"check_no":4,"check_name":"Graduation values reported by the school, not imputed","rows_checked":2004,"failed":0},{"check_no":5,"check_name":"Retention rates reported by the school, not imputed","rows_checked":5004,"failed":6},{"check_no":6,"check_name":"Published retention rate matches its own counts","rows_checked":5004,"failed":0},{"check_no":7,"check_name":"Retention rates are between 0 and 100","rows_checked":5004,"failed":0},{"check_no":8,"check_name":"Every school ID in the outcome files exists in the directory","rows_checked":5651,"failed":0}],"imputed":[{"instnm":"Belle Academy of Cosmetology LLC","what":"retention rate","flag":"P"},{"instnm":"Branford Academy of Hair & Cosmetology-Bridgeport","what":"retention rate","flag":"P"},{"instnm":"Fosbre Academy of Hair Design","what":"retention rate","flag":"P"},{"instnm":"Houston International College Cardiotech Ultrasound School","what":"retention rate","flag":"P"},{"instnm":"Paier College","what":"retention rate","flag":"P"},{"instnm":"West Michigan College of Barbering and Beauty","what":"retention rate","flag":"P"}],"hidden":[{"short_name":"Trinity Washington","grp":"men","group_size":0}],"institutions_checked":5648};
+const S = DATA.schools.map(s => ({ ...s, short: s.short_name, hbcu: !!s.hbcu, sub: { men: s.grad6_men, women: s.grad6_women } }));
 const pct = (v, whole) => v == null ? 'n<10' : (whole ? Math.round(v) : v.toFixed(1)) + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mSel = document.getElementById('m'), gSel = document.getElementById('g');
@@ -171,21 +194,13 @@ document.getElementById('gaps').innerHTML = gapSorted.map(s => {
   return `<div class="row"><div class="n">${esc(s.short)}</div><div class="gap" title="men ${pct(a)}, women ${pct(b)}"><div class="ln" style="left:${lo}%;width:${hi - lo}%"></div><div class="d m" style="left:${a}%"></div><div class="d w" style="left:${b}%"></div></div><div class="v">${(b - a > 0 ? '+' : '') + (b - a).toFixed(1)}</div></div>`;
 }).join('');
 
-const CHECKS = {
-  'DQ-1': 'Graduates never exceed the cohort',
-  'DQ-2': '4-, 5- and 6-year graduates add up to the 6-year total',
-  'DQ-3': 'Men + women = total cohort',
-  'DQ-4': 'Value was reported by the school, not imputed',
-  'DQ-5': 'Published retention rate matches its own counts',
-  'DQ-6': 'Rates are between 0 and 100',
-  'DQ-7': 'Every school ID in the outcome files exists in the directory',
-};
 document.getElementById('ninst').textContent = DATA.institutions_checked.toLocaleString();
-document.querySelector('#dq tbody').innerHTML = Object.entries(DATA.dq).map(([k, v]) =>
-  `<tr><td>${esc(CHECKS[k])}</td><td class="r">${v.checked.toLocaleString()}</td><td class="r">${v.failed}</td></tr>`).join('');
-document.getElementById('imp').textContent = DATA.dq['DQ-4'].failed;
-document.getElementById('nsupp').textContent = DATA.suppressed.length;
-document.getElementById('supp').textContent = DATA.suppressed.join('; ');
+document.querySelector('#dq tbody').innerHTML = DATA.checks.map(c =>
+  `<tr><td>${esc(c.check_name)}</td><td class="r">${c.rows_checked.toLocaleString()}</td><td class="r">${c.failed}</td></tr>`).join('');
+document.getElementById('imp').textContent = DATA.imputed.length;
+document.getElementById('hidden').textContent = DATA.hidden.length
+  ? DATA.hidden.map(h => h.group_size === 0 ? `${h.short_name} had no ${h.grp} in its 2017 cohort, so there is no rate to show` : `${h.short_name}, ${h.grp} (${h.group_size} students)`).join('; ')
+  : 'nothing';
 </script>
 </body>
 </html>
