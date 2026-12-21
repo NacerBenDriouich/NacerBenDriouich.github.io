@@ -1,16 +1,16 @@
-"""Build the cleaned dataset and data quality log for the higher-ed data governance portfolio page.
-Usage: build.py RAW_DIR OUT_JSON
-Sources: IPEDS 2023 collection, NCES: HD2023 (directory), EF2023D (fall 2023 retention of fall 2022 cohort),
-GR2023 (graduation rates for the fall 2017 first-time, full-time bachelor's-seeking cohort)."""
+"""Load IPEDS 2023 files, run data checks on the full national files, and write data.json for 12 DC-area schools.
+Usage: python build.py RAW_DIR OUT_JSON
+Files (NCES IPEDS data center): HD2023 directory, EF2023D retention (fall 2022 cohort),
+GR2023 graduation rates (fall 2017 first-time, full-time bachelor's cohort)."""
 import csv, json, sys
 from collections import defaultdict
 
 RAW, OUT = sys.argv[1], sys.argv[2]
-SCHOOLS = ['131520', '131496', '131469', '131159', '131283', '131450', '131399', '131876',
-           '232186', '163286', '162007', '232706']
-SHORT = {'131520': 'Howard', '131496': 'Georgetown', '131469': 'George Washington', '131159': 'American',
-         '131283': 'Catholic', '131450': 'Gallaudet', '131399': 'UDC', '131876': 'Trinity Washington',
-         '232186': 'George Mason', '163286': 'UMD College Park', '162007': 'Bowie State', '232706': 'Marymount'}
+# four-year schools in the DC metro (CBSA 47900) with a 2017 cohort of 150+, minus four on the outer edge of the metro
+SHORT = {'131159': 'American', '131283': 'Catholic', '131399': 'UDC', '131450': 'Gallaudet',
+         '131469': 'George Washington', '131496': 'Georgetown', '131520': 'Howard', '131876': 'Trinity Washington',
+         '162007': 'Bowie State', '163286': 'UMD College Park', '232186': 'George Mason', '232706': 'Marymount'}
+SCHOOLS = list(SHORT)
 SMALL_CELL = 10  # suppress any rate whose denominator is under 10 students
 
 

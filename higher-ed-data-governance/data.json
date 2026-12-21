@@ -1,66 +1,6 @@
 {
  "schools": [
   {
-   "unitid": "131520",
-   "name": "Howard University",
-   "short": "Howard",
-   "state": "DC",
-   "control": "Private nonprofit",
-   "hbcu": true,
-   "cohort": 2077,
-   "grad6": 68.9,
-   "grad4": 59.7,
-   "retention": 90,
-   "ret_cohort": 2489,
-   "sub": {
-    "men": 62.8,
-    "women": 71.1,
-    "black": 67.7,
-    "hispanic": 66.7,
-    "white": 56.0
-   }
-  },
-  {
-   "unitid": "131496",
-   "name": "Georgetown University",
-   "short": "Georgetown",
-   "state": "DC",
-   "control": "Private nonprofit",
-   "hbcu": false,
-   "cohort": 1596,
-   "grad6": 94.3,
-   "grad4": 87.0,
-   "retention": 97,
-   "ret_cohort": 1573,
-   "sub": {
-    "men": 93.1,
-    "women": 95.3,
-    "black": 90.5,
-    "hispanic": 93.8,
-    "white": 95.1
-   }
-  },
-  {
-   "unitid": "131469",
-   "name": "George Washington University",
-   "short": "George Washington",
-   "state": "DC",
-   "control": "Private nonprofit",
-   "hbcu": false,
-   "cohort": 2605,
-   "grad6": 85.2,
-   "grad4": 79.5,
-   "retention": 92,
-   "ret_cohort": 2924,
-   "sub": {
-    "men": 82.5,
-    "women": 86.7,
-    "black": 82.1,
-    "hispanic": 82.2,
-    "white": 85.6
-   }
-  },
-  {
    "unitid": "131159",
    "name": "American University",
    "short": "American",
@@ -101,6 +41,26 @@
    }
   },
   {
+   "unitid": "131399",
+   "name": "University of the District of Columbia",
+   "short": "UDC",
+   "state": "DC",
+   "control": "Public",
+   "hbcu": true,
+   "cohort": 172,
+   "grad6": 39.5,
+   "grad4": 23.3,
+   "retention": 67,
+   "ret_cohort": 108,
+   "sub": {
+    "men": 36.8,
+    "women": 42.4,
+    "black": 33.7,
+    "hispanic": 48.7,
+    "white": null
+   }
+  },
+  {
    "unitid": "131450",
    "name": "Gallaudet University",
    "short": "Gallaudet",
@@ -121,23 +81,63 @@
    }
   },
   {
-   "unitid": "131399",
-   "name": "University of the District of Columbia",
-   "short": "UDC",
+   "unitid": "131469",
+   "name": "George Washington University",
+   "short": "George Washington",
    "state": "DC",
-   "control": "Public",
-   "hbcu": true,
-   "cohort": 172,
-   "grad6": 39.5,
-   "grad4": 23.3,
-   "retention": 67,
-   "ret_cohort": 108,
+   "control": "Private nonprofit",
+   "hbcu": false,
+   "cohort": 2605,
+   "grad6": 85.2,
+   "grad4": 79.5,
+   "retention": 92,
+   "ret_cohort": 2924,
    "sub": {
-    "men": 36.8,
-    "women": 42.4,
-    "black": 33.7,
-    "hispanic": 48.7,
-    "white": null
+    "men": 82.5,
+    "women": 86.7,
+    "black": 82.1,
+    "hispanic": 82.2,
+    "white": 85.6
+   }
+  },
+  {
+   "unitid": "131496",
+   "name": "Georgetown University",
+   "short": "Georgetown",
+   "state": "DC",
+   "control": "Private nonprofit",
+   "hbcu": false,
+   "cohort": 1596,
+   "grad6": 94.3,
+   "grad4": 87.0,
+   "retention": 97,
+   "ret_cohort": 1573,
+   "sub": {
+    "men": 93.1,
+    "women": 95.3,
+    "black": 90.5,
+    "hispanic": 93.8,
+    "white": 95.1
+   }
+  },
+  {
+   "unitid": "131520",
+   "name": "Howard University",
+   "short": "Howard",
+   "state": "DC",
+   "control": "Private nonprofit",
+   "hbcu": true,
+   "cohort": 2077,
+   "grad6": 68.9,
+   "grad4": 59.7,
+   "retention": 90,
+   "ret_cohort": 2489,
+   "sub": {
+    "men": 62.8,
+    "women": 71.1,
+    "black": 67.7,
+    "hispanic": 66.7,
+    "white": 56.0
    }
   },
   {
@@ -161,23 +161,23 @@
    }
   },
   {
-   "unitid": "232186",
-   "name": "George Mason University",
-   "short": "George Mason",
-   "state": "VA",
+   "unitid": "162007",
+   "name": "Bowie State University",
+   "short": "Bowie State",
+   "state": "MD",
    "control": "Public",
-   "hbcu": false,
-   "cohort": 3439,
-   "grad6": 69.3,
-   "grad4": 47.7,
-   "retention": 87,
-   "ret_cohort": 4007,
+   "hbcu": true,
+   "cohort": 1075,
+   "grad6": 38.1,
+   "grad4": 14.9,
+   "retention": 70,
+   "ret_cohort": 1170,
    "sub": {
-    "men": 64.9,
-    "women": 73.6,
-    "black": 63.1,
-    "hispanic": 63.1,
-    "white": 70.5
+    "men": 29.2,
+    "women": 43.7,
+    "black": 36.9,
+    "hispanic": 41.0,
+    "white": 42.9
    }
   },
   {
@@ -201,23 +201,23 @@
    }
   },
   {
-   "unitid": "162007",
-   "name": "Bowie State University",
-   "short": "Bowie State",
-   "state": "MD",
+   "unitid": "232186",
+   "name": "George Mason University",
+   "short": "George Mason",
+   "state": "VA",
    "control": "Public",
-   "hbcu": true,
-   "cohort": 1075,
-   "grad6": 38.1,
-   "grad4": 14.9,
-   "retention": 70,
-   "ret_cohort": 1170,
+   "hbcu": false,
+   "cohort": 3439,
+   "grad6": 69.3,
+   "grad4": 47.7,
+   "retention": 87,
+   "ret_cohort": 4007,
    "sub": {
-    "men": 29.2,
-    "women": 43.7,
-    "black": 36.9,
-    "hispanic": 41.0,
-    "white": 42.9
+    "men": 64.9,
+    "women": 73.6,
+    "black": 63.1,
+    "hispanic": 63.1,
+    "white": 70.5
    }
   },
   {
