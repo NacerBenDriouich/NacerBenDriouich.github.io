@@ -785,11 +785,11 @@
         <span class="group-note">Public datasets, built to sharpen Power BI, SQL, and Python</span>
       </div>
       <div class="practice-grid">
-        <article class="practice-card">
+        <article class="practice-card" data-modal="modal-ipeds" tabindex="0" role="button">
           <h4>DC-Area University Outcomes</h4>
           <p>IPEDS retention and graduation rates for 12 DC universities, with SQL data checks run on the full national files.</p>
           <div class="card-tags"><span class="card-tag tag-sql">SQL</span><span class="card-tag tag-analytics">Data quality</span></div>
-          <a class="card-link" href="higher-ed-data-governance.html">View project →</a>
+          <button class="card-link" type="button" tabindex="-1">View project →</button>
         </article>
         <article class="practice-card" data-modal="modal-bikeshop" tabindex="0" role="button">
           <h4>Supply Chain &amp; Sales Analysis</h4>
@@ -1155,6 +1155,59 @@ ORDER BY CustomerKey ASC</div>
     </div>
     <div class="modal-cta">
       <a href="https://app.powerbi.com/view?r=eyJrIjoiNjkxMWIzOGQtZTc3MS00ZmIyLWEzMWMtZGYxN2QzZmM4MzM0IiwidCI6IjQzNWUxYTgwLTRhZjUtNDZjMi1iNDI1LWMxMDIxOThmYzZjZiIsImMiOjF9" target="_blank" class="btn-modal-primary">Open Dashboard →</a>
+    </div>
+  </div>
+</div>
+
+<!-- DC UNIVERSITY OUTCOMES -->
+<div class="modal-overlay" id="modal-ipeds" onclick="closeOnOverlay(event, this)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-ipeds')">✕</button>
+    <div class="modal-header">
+      <div class="modal-tags">
+        <span class="card-tag tag-sql">SQL</span>
+        <span class="card-tag tag-analytics">Data quality</span>
+      </div>
+      <h2 class="modal-title">DC-Area University Outcomes</h2>
+      <p class="modal-subtitle">Retention and graduation rates for 12 DC-area universities from federal IPEDS data, with data checks run before using any of the numbers.</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">The Scenario</div>
+        <p>A practice build on IPEDS, the federal dataset every U.S. college reports to. The goal: compare first-year retention and graduation rates across four-year universities in the DC area, and check that the data can be trusted before reporting on it.</p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Approach</div>
+        <ul>
+          <li><strong>Data:</strong> three IPEDS 2023 files (institution directory, retention, graduation rates) loaded into SQLite</li>
+          <li><strong>Data checks:</strong> 8 SQL checks across all 5,648 institutions: totals add up, IDs match across files, and values were reported by the school rather than estimated</li>
+          <li><strong>Calculations:</strong> pivoted the graduation file to one row per school and recomputed every rate from its counts; rates for groups under 10 students are left blank</li>
+          <li><strong>Dashboard:</strong> interactive charts and table filterable by public, private, and HBCU</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Key Findings</div>
+        <ul>
+          <li>First-year retention ranged from 67% to 97% across the 12 schools</li>
+          <li>Several schools gain a lot between the 4-year and 6-year graduation rate (George Mason 47.7% to 69.3%), so the 4-year rate alone undersells them</li>
+          <li>Women graduated at higher rates than men at all 11 schools where both could be reported</li>
+          <li>The checks flagged 6 institutions nationwide whose retention rate was estimated from the prior year, none in DC</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">SQL Sample</div>
+        <div class="code-block">-- Every school ID in the outcome files exists in the directory
+SELECT COUNT(*) AS rows_checked,
+       SUM(CASE WHEN d.unitid IS NULL THEN 1 ELSE 0 END) AS failed
+FROM (SELECT DISTINCT unitid FROM graduation
+      UNION
+      SELECT unitid FROM retention) AS ids
+LEFT JOIN directory AS d ON d.unitid = ids.unitid;</div>
+      </div>
+    </div>
+    <div class="modal-cta">
+      <a href="higher-ed-data-governance.html" target="_blank" class="btn-modal-primary">Open Dashboard →</a>
+      <a href="higher-ed-data-governance/checks.sql" target="_blank" class="btn-modal-secondary">SQL Checks</a>
     </div>
   </div>
 </div>

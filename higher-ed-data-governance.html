@@ -3,24 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graduation and retention at DC-area universities | Nacer Ben Driouich</title>
-<meta name="description" content="IPEDS retention and graduation rates for 12 DC-area universities, with the data checks I ran on the national files.">
+<title>DC-Area University Outcomes | Nacer Ben Driouich</title>
+<meta name="description" content="IPEDS 2023 retention and graduation rates for 12 DC-area universities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root { --navy: #0f1f3d; --gold: #c9a84c; --cream: #f5f0e8; --dark: #2d3142; --gray: #5f6577; --muted: #8a8f9e; --border: #e2ddd4; --bar: #3d5a8a; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', system-ui, sans-serif; color: var(--dark); background: var(--cream); line-height: 1.65; font-size: 16px; }
-  .page { max-width: 820px; margin: 0 auto; padding: 32px 22px 64px; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; color: var(--dark); background: var(--cream); line-height: 1.6; font-size: 16px; }
+  .page { max-width: 860px; margin: 0 auto; padding: 28px 22px 56px; }
   a { color: #1b2f5a; }
   .back { font-size: 14px; text-decoration: none; }
-  h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4.5vw, 40px); color: var(--navy); line-height: 1.2; margin: 26px 0 10px; }
-  .byline { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-  h2 { font-size: 21px; color: var(--navy); margin: 44px 0 10px; }
-  p { margin-bottom: 14px; }
-  ul { margin: 0 0 14px 22px; } li { margin: 5px 0; }
-  .box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 8px 0 14px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 34px); color: var(--navy); line-height: 1.2; margin: 22px 0 6px; }
+  .byline { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin: 0 0 16px; }
+  .box-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; font-size: 14px; }
   .controls label { color: var(--gray); }
   select { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--dark); }
@@ -30,33 +28,28 @@
   .fill { height: 100%; background: var(--bar); border-radius: 3px; }
   .v { font-family: 'DM Mono', monospace; font-size: 13px; }
   .small { font-size: 13px; color: var(--muted); }
-  .tbl { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; margin: 8px 0 14px; }
+  .tbl { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; margin: 0 0 8px; }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; }
   th { color: var(--navy); font-size: 13px; background: #faf8f4; white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   td.r, th.r { text-align: right; font-family: 'DM Mono', monospace; white-space: nowrap; }
-  #schools td:first-child { min-width: 190px; }
-  pre { font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1.5; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 8px 0 14px; color: var(--navy); }
-  code { font-family: 'DM Mono', monospace; font-size: 13px; background: #eef1f7; padding: 1px 5px; border-radius: 3px; }
+  td:first-child { min-width: 190px; }
   .gap { position: relative; height: 18px; }
   .gap .ln { position: absolute; top: 8px; height: 2px; background: #c3c9d6; }
   .gap .d { position: absolute; top: 3px; width: 12px; height: 12px; border-radius: 50%; margin-left: -6px; }
   .d.m { background: var(--bar); } .d.w { background: var(--gold); }
   .key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 5px 0 12px; }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
   @media (max-width: 600px) { .row { grid-template-columns: 100px 1fr 46px; } }
 </style>
 </head>
 <body>
 <div class="page">
   <a class="back" href="index.html#portfolio">← Portfolio</a>
-  <h1>Graduation and retention at DC-area universities</h1>
-  <div class="byline">Nacer Ben Driouich · December 2026 · SQL (SQLite), IPEDS 2023</div>
+  <h1>DC-Area University Outcomes</h1>
+  <div class="byline">First-time, full-time bachelor's students · IPEDS 2023 · SQL</div>
 
-  <p>I wanted some practice with IPEDS, the federal dataset every U.S. college reports to, and a chance to try the same kind of data checks I run at work on a public dataset. I picked the four-year universities around DC because I live here and recognize most of them.</p>
-  <p>The data is the 2023 IPEDS collection from NCES: one file for the institution directory, one for retention, and one for graduation rates. All rates are for first-time, full-time students working toward a bachelor's degree. I loaded the files into a SQLite database and did the checks and calculations in SQL.</p>
-
-  <h2>The numbers</h2>
   <div class="box">
     <div class="controls">
       <span><label for="m">Show</label> <select id="m">
@@ -72,7 +65,12 @@
       </select></span>
     </div>
     <div id="bars"></div>
-    <p class="small" id="mnote" style="margin:10px 0 0"></p>
+    <p class="small" id="mnote" style="margin-top:10px"></p>
+  </div>
+
+  <div class="box">
+    <div class="box-title">6-year graduation rate, men vs. women <span class="key small"><i class="d m"></i>men<i class="d w"></i>women</span></div>
+    <div id="gaps"></div>
   </div>
 
   <div class="tbl">
@@ -81,80 +79,16 @@
       <tbody></tbody>
     </table>
   </div>
-  <p class="small">Cohort = students who started in fall 2017 (the graduation rate denominator). Men and women columns are 6-year rates. "n&lt;10" means the group was too small to show.</p>
+  <p class="small">Cohort = students who started in fall 2017. Retention follows the fall 2022 class, so it describes different students than the graduation rates. "n&lt;10" = group too small to show.</p>
 
-  <h2>A few things I noticed</h2>
-  <ul id="notes"></ul>
-
-  <div class="box">
-    <div style="font-size:14px;margin-bottom:8px">6-year graduation rate, men vs. women <span class="key small"><i class="d m"></i>men<i class="d w"></i>women</span></div>
-    <div id="gaps"></div>
-  </div>
-
-  <p>One thing to keep in mind: the retention rate and the graduation rate are about different students. Retention follows the class that started in 2022, graduation follows the class that started in 2017. That's why I kept them as separate views instead of putting them on one chart.</p>
-
-  <h2>Checking the data</h2>
-  <p>Before using any of the numbers I ran a set of checks over the full national files (<span id="ninst"></span> institutions), not just the 12 schools here. These are the same kinds of rules I'd put on any data feed at work: does the math add up, do the IDs match across files, and is the value actually reported or was it filled in.</p>
-  <div class="tbl">
-    <table id="dq">
-      <thead><tr><th>Check</th><th class="r">Rows checked</th><th class="r">Failed</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <p>Each check is one SQL query, and they're stacked with <code>UNION ALL</code> into a single results view. Two examples:</p>
-<pre>-- Every school ID in the outcome files exists in the directory
-SELECT COUNT(*) AS rows_checked,
-       SUM(CASE WHEN d.unitid IS NULL THEN 1 ELSE 0 END) AS failed
-FROM (SELECT DISTINCT unitid FROM graduation
-      UNION
-      SELECT unitid FROM retention) AS ids
-LEFT JOIN directory AS d ON d.unitid = ids.unitid;
-
--- Graduates in 4, 5 and 6 years add up to the 6-year total
-SELECT COUNT(*) AS rows_checked,
-       SUM(CASE WHEN grads_in_4 + grads_in_5 + grads_in_6 &lt;&gt; grads_6yr
-                THEN 1 ELSE 0 END) AS failed
-FROM grad_wide
-WHERE grads_in_4 IS NOT NULL AND grads_in_5 IS NOT NULL
-  AND grads_in_6 IS NOT NULL AND grads_6yr IS NOT NULL;</pre>
-  <p>Most of these passed, which makes sense since NCES reviews the data before releasing it. The one that caught something was the imputation check: <span id="imp"></span> institutions had a retention rate marked with flag <code>P</code>, meaning NCES estimated it from the prior year instead of the school reporting it. None of them are DC schools, but if I were building a national report I'd label those values instead of mixing them in.</p>
-  <p>A couple of other things that came up while building it:</p>
-  <ul>
-    <li>The CSV files start with a hidden byte-order mark, so the first column loaded with a garbled name instead of <code>UNITID</code> and my first join failed. Reading the files as <code>utf-8-sig</code> fixed it.</li>
-    <li>I first tried pulling the data through a third-party API, but it kept timing out, so I went back to the raw NCES files. Slower to work with, but it's the actual source.</li>
-    <li>The graduation file is long: one row per school per line type. I pivoted it to one row per school with <code>MAX(CASE WHEN grtype = ... )</code> so the checks could compare lines side by side.</li>
-    <li>I calculated every rate in SQL from its numerator and denominator instead of using the published percentage, and one of the checks confirms they match.</li>
-  </ul>
-
-  <h2>Small groups</h2>
-  <p>The SQL leaves a rate blank when the group has fewer than 10 students, since a rate for a handful of people starts to describe individuals. Here that only came up once: <span id="hidden"></span>. It doesn't matter much for public summary data, but it's the habit you'd need with real student records.</p>
-
-  <h2>Definitions</h2>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Measure</th><th>What it means</th><th>Where it comes from</th></tr></thead>
-      <tbody>
-        <tr><td>First-year retention</td><td>Share of full-time freshmen who started in fall 2022 and were still enrolled (or had finished) in fall 2023.</td><td><code>EF2023D</code>: <code>RET_NMF</code> ÷ <code>RRFTCTA</code></td></tr>
-        <tr><td>6-year graduation rate</td><td>Share of full-time freshmen who started in fall 2017 and earned a bachelor's degree within 6 years.</td><td><code>GR2023</code>: GRTYPE 12 ÷ GRTYPE 8</td></tr>
-        <tr><td>4-year graduation rate</td><td>Same group, finishing within 4 years.</td><td><code>GR2023</code>: GRTYPE 13 ÷ GRTYPE 8</td></tr>
-        <tr><td>Cohort</td><td>Students who started in fall 2017, minus allowed exclusions such as military service or death.</td><td><code>GR2023</code>: GRTYPE 8</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">These rates leave out part-time and transfer students, which is a big share of students at some of these schools. They describe one group of students, not how good a school is.</p>
-
-  <h2>Files</h2>
-  <ul>
-    <li><a href="higher-ed-data-governance/checks.sql">checks.sql</a>: the data checks, run on the national files</li>
-    <li><a href="higher-ed-data-governance/outcomes.sql">outcomes.sql</a>: the 12 schools and their rates</li>
-    <li><a href="higher-ed-data-governance/run.py">run.py</a>: a short script that loads the CSVs into SQLite, runs both SQL files, and saves <a href="higher-ed-data-governance/data.json">data.json</a> for this page</li>
-  </ul>
-  <p>Source: U.S. Department of Education, National Center for Education Statistics, IPEDS 2023.</p>
+  <footer>
+    Source: NCES, IPEDS 2023 (HD2023, EF2023D, GR2023). SQL: <a href="higher-ed-data-governance/checks.sql">checks.sql</a> · <a href="higher-ed-data-governance/outcomes.sql">outcomes.sql</a>
+  </footer>
 </div>
 
 <script>
 const DATA = {"schools":[{"unitid":131159,"name":"American University","short_name":"American","control":"Private nonprofit","hbcu":0,"cohort":1776,"retention":86,"grad4":72.5,"grad6":78.5,"grad6_men":74.7,"grad6_women":80.7},{"unitid":162007,"name":"Bowie State University","short_name":"Bowie State","control":"Public","hbcu":1,"cohort":1075,"retention":70,"grad4":14.9,"grad6":38.1,"grad6_men":29.2,"grad6_women":43.7},{"unitid":131450,"name":"Gallaudet University","short_name":"Gallaudet","control":"Private nonprofit","hbcu":0,"cohort":247,"retention":77,"grad4":17.4,"grad6":46.6,"grad6_men":36.4,"grad6_women":53.4},{"unitid":232186,"name":"George Mason University","short_name":"George Mason","control":"Public","hbcu":0,"cohort":3439,"retention":87,"grad4":47.7,"grad6":69.3,"grad6_men":64.9,"grad6_women":73.6},{"unitid":131469,"name":"George Washington University","short_name":"George Washington","control":"Private nonprofit","hbcu":0,"cohort":2605,"retention":92,"grad4":79.5,"grad6":85.2,"grad6_men":82.5,"grad6_women":86.7},{"unitid":131496,"name":"Georgetown University","short_name":"Georgetown","control":"Private nonprofit","hbcu":0,"cohort":1596,"retention":97,"grad4":87.0,"grad6":94.3,"grad6_men":93.1,"grad6_women":95.3},{"unitid":131520,"name":"Howard University","short_name":"Howard","control":"Private nonprofit","hbcu":1,"cohort":2077,"retention":90,"grad4":59.7,"grad6":68.9,"grad6_men":62.8,"grad6_women":71.1},{"unitid":232706,"name":"Marymount University","short_name":"Marymount","control":"Private nonprofit","hbcu":0,"cohort":399,"retention":76,"grad4":47.6,"grad6":57.9,"grad6_men":57.0,"grad6_women":58.3},{"unitid":131283,"name":"The Catholic University of America","short_name":"Catholic","control":"Private nonprofit","hbcu":0,"cohort":830,"retention":83,"grad4":75.1,"grad6":81.3,"grad6_men":76.1,"grad6_women":85.3},{"unitid":131876,"name":"Trinity Washington University","short_name":"Trinity Washington","control":"Private nonprofit","hbcu":0,"cohort":259,"retention":71,"grad4":34.7,"grad6":44.4,"grad6_men":null,"grad6_women":44.4},{"unitid":163286,"name":"University of Maryland-College Park","short_name":"UMD College Park","control":"Public","hbcu":0,"cohort":5173,"retention":96,"grad4":75.7,"grad6":88.5,"grad6_men":87.1,"grad6_women":90.0},{"unitid":131399,"name":"University of the District of Columbia","short_name":"UDC","control":"Public","hbcu":1,"cohort":172,"retention":67,"grad4":23.3,"grad6":39.5,"grad6_men":36.8,"grad6_women":42.4}],"checks":[{"check_no":1,"check_name":"Graduates never exceed the cohort","rows_checked":2004,"failed":0},{"check_no":2,"check_name":"4-, 5- and 6-year graduates add up to the 6-year total","rows_checked":1462,"failed":0},{"check_no":3,"check_name":"Men + women = total cohort","rows_checked":2004,"failed":0},{"check_no":4,"check_name":"Graduation values reported by the school, not imputed","rows_checked":2004,"failed":0},{"check_no":5,"check_name":"Retention rates reported by the school, not imputed","rows_checked":5004,"failed":6},{"check_no":6,"check_name":"Published retention rate matches its own counts","rows_checked":5004,"failed":0},{"check_no":7,"check_name":"Retention rates are between 0 and 100","rows_checked":5004,"failed":0},{"check_no":8,"check_name":"Every school ID in the outcome files exists in the directory","rows_checked":5651,"failed":0}],"imputed":[{"instnm":"Belle Academy of Cosmetology LLC","what":"retention rate","flag":"P"},{"instnm":"Branford Academy of Hair & Cosmetology-Bridgeport","what":"retention rate","flag":"P"},{"instnm":"Fosbre Academy of Hair Design","what":"retention rate","flag":"P"},{"instnm":"Houston International College Cardiotech Ultrasound School","what":"retention rate","flag":"P"},{"instnm":"Paier College","what":"retention rate","flag":"P"},{"instnm":"West Michigan College of Barbering and Beauty","what":"retention rate","flag":"P"}],"hidden":[{"short_name":"Trinity Washington","grp":"men","group_size":0}],"institutions_checked":5648};
-const S = DATA.schools.map(s => ({ ...s, short: s.short_name, hbcu: !!s.hbcu, sub: { men: s.grad6_men, women: s.grad6_women } }));
+const S = DATA.schools.map(s => ({ ...s, short: s.short_name, hbcu: !!s.hbcu, men: s.grad6_men, women: s.grad6_women }));
 const pct = (v, whole) => v == null ? 'n<10' : (whole ? Math.round(v) : v.toFixed(1)) + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mSel = document.getElementById('m'), gSel = document.getElementById('g');
@@ -174,33 +108,13 @@ function draw() {
 mSel.onchange = gSel.onchange = draw; draw();
 
 document.querySelector('#schools tbody').innerHTML = [...S].sort((a, b) => a.name.localeCompare(b.name)).map(s =>
-  `<tr><td>${esc(s.name)}</td><td class="r">${s.cohort.toLocaleString()}</td><td class="r">${pct(s.retention, true)}</td><td class="r">${pct(s.grad4)}</td><td class="r">${pct(s.grad6)}</td><td class="r">${pct(s.sub.men)}</td><td class="r">${pct(s.sub.women)}</td></tr>`).join('');
+  `<tr><td>${esc(s.name)}</td><td class="r">${s.cohort.toLocaleString()}</td><td class="r">${pct(s.retention, true)}</td><td class="r">${pct(s.grad4)}</td><td class="r">${pct(s.grad6)}</td><td class="r">${pct(s.men)}</td><td class="r">${pct(s.women)}</td></tr>`).join('');
 
-// observations computed from the data so the text can't drift from the numbers
-const by = k => [...S].sort((a, b) => b[k] - a[k]);
-const best = by('grad6')[0], lag = [...S].sort((a, b) => (b.grad6 - b.grad4) - (a.grad6 - a.grad4));
-const both = S.filter(s => s.sub.men != null && s.sub.women != null);
-const gapSorted = [...both].sort((a, b) => (b.sub.women - b.sub.men) - (a.sub.women - a.sub.men));
-const womenAhead = both.filter(s => s.sub.women > s.sub.men).length;
-const r = by('retention');
-document.getElementById('notes').innerHTML = [
-  `Retention ranges from ${r[r.length - 1].retention}% (${esc(r[r.length - 1].short)}) to ${r[0].retention}% (${esc(r[0].short)}). ${esc(best.short)} has the highest 6-year graduation rate at ${pct(best.grad6)}.`,
-  `The jump from the 4-year to the 6-year rate is big at some schools: ${lag.slice(0, 3).map(s => `${esc(s.short)} goes from ${pct(s.grad4)} to ${pct(s.grad6)}`).join(', ')}. At those schools a lot of students take longer than four years, so the 4-year rate alone undersells them.`,
-  `Women graduated at a higher rate than men at ${womenAhead === both.length ? `all ${both.length}` : `${womenAhead} of the ${both.length}`} schools where both could be shown. The widest gaps were at ${gapSorted.slice(0, 2).map(s => `${esc(s.short)} (${(s.sub.women - s.sub.men).toFixed(1)} points)`).join(' and ')}.`,
-].map(t => `<li>${t}</li>`).join('');
-
-document.getElementById('gaps').innerHTML = gapSorted.map(s => {
-  const a = s.sub.men, b = s.sub.women, lo = Math.min(a, b), hi = Math.max(a, b);
-  return `<div class="row"><div class="n">${esc(s.short)}</div><div class="gap" title="men ${pct(a)}, women ${pct(b)}"><div class="ln" style="left:${lo}%;width:${hi - lo}%"></div><div class="d m" style="left:${a}%"></div><div class="d w" style="left:${b}%"></div></div><div class="v">${(b - a > 0 ? '+' : '') + (b - a).toFixed(1)}</div></div>`;
-}).join('');
-
-document.getElementById('ninst').textContent = DATA.institutions_checked.toLocaleString();
-document.querySelector('#dq tbody').innerHTML = DATA.checks.map(c =>
-  `<tr><td>${esc(c.check_name)}</td><td class="r">${c.rows_checked.toLocaleString()}</td><td class="r">${c.failed}</td></tr>`).join('');
-document.getElementById('imp').textContent = DATA.imputed.length;
-document.getElementById('hidden').textContent = DATA.hidden.length
-  ? DATA.hidden.map(h => h.group_size === 0 ? `${h.short_name} had no ${h.grp} in its 2017 cohort, so there is no rate to show` : `${h.short_name}, ${h.grp} (${h.group_size} students)`).join('; ')
-  : 'nothing';
+document.getElementById('gaps').innerHTML = S.filter(s => s.men != null && s.women != null)
+  .sort((a, b) => (b.women - b.men) - (a.women - a.men)).map(s => {
+    const lo = Math.min(s.men, s.women), hi = Math.max(s.men, s.women);
+    return `<div class="row"><div class="n">${esc(s.short)}</div><div class="gap" title="men ${pct(s.men)}, women ${pct(s.women)}"><div class="ln" style="left:${lo}%;width:${hi - lo}%"></div><div class="d m" style="left:${s.men}%"></div><div class="d w" style="left:${s.women}%"></div></div><div class="v">${(s.women - s.men > 0 ? '+' : '') + (s.women - s.men).toFixed(1)}</div></div>`;
+  }).join('');
 </script>
 </body>
 </html>
