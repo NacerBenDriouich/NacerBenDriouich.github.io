@@ -1,0 +1,250 @@
+{
+ "schools": [
+  {
+   "unitid": 131159,
+   "name": "American University",
+   "short_name": "American",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 1776,
+   "retention": 86,
+   "grad4": 72.5,
+   "grad6": 78.5,
+   "grad6_men": 74.7,
+   "grad6_women": 80.7
+  },
+  {
+   "unitid": 162007,
+   "name": "Bowie State University",
+   "short_name": "Bowie State",
+   "control": "Public",
+   "hbcu": 1,
+   "cohort": 1075,
+   "retention": 70,
+   "grad4": 14.9,
+   "grad6": 38.1,
+   "grad6_men": 29.2,
+   "grad6_women": 43.7
+  },
+  {
+   "unitid": 131450,
+   "name": "Gallaudet University",
+   "short_name": "Gallaudet",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 247,
+   "retention": 77,
+   "grad4": 17.4,
+   "grad6": 46.6,
+   "grad6_men": 36.4,
+   "grad6_women": 53.4
+  },
+  {
+   "unitid": 232186,
+   "name": "George Mason University",
+   "short_name": "George Mason",
+   "control": "Public",
+   "hbcu": 0,
+   "cohort": 3439,
+   "retention": 87,
+   "grad4": 47.7,
+   "grad6": 69.3,
+   "grad6_men": 64.9,
+   "grad6_women": 73.6
+  },
+  {
+   "unitid": 131469,
+   "name": "George Washington University",
+   "short_name": "George Washington",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 2605,
+   "retention": 92,
+   "grad4": 79.5,
+   "grad6": 85.2,
+   "grad6_men": 82.5,
+   "grad6_women": 86.7
+  },
+  {
+   "unitid": 131496,
+   "name": "Georgetown University",
+   "short_name": "Georgetown",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 1596,
+   "retention": 97,
+   "grad4": 87.0,
+   "grad6": 94.3,
+   "grad6_men": 93.1,
+   "grad6_women": 95.3
+  },
+  {
+   "unitid": 131520,
+   "name": "Howard University",
+   "short_name": "Howard",
+   "control": "Private nonprofit",
+   "hbcu": 1,
+   "cohort": 2077,
+   "retention": 90,
+   "grad4": 59.7,
+   "grad6": 68.9,
+   "grad6_men": 62.8,
+   "grad6_women": 71.1
+  },
+  {
+   "unitid": 232706,
+   "name": "Marymount University",
+   "short_name": "Marymount",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 399,
+   "retention": 76,
+   "grad4": 47.6,
+   "grad6": 57.9,
+   "grad6_men": 57.0,
+   "grad6_women": 58.3
+  },
+  {
+   "unitid": 131283,
+   "name": "The Catholic University of America",
+   "short_name": "Catholic",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 830,
+   "retention": 83,
+   "grad4": 75.1,
+   "grad6": 81.3,
+   "grad6_men": 76.1,
+   "grad6_women": 85.3
+  },
+  {
+   "unitid": 131876,
+   "name": "Trinity Washington University",
+   "short_name": "Trinity Washington",
+   "control": "Private nonprofit",
+   "hbcu": 0,
+   "cohort": 259,
+   "retention": 71,
+   "grad4": 34.7,
+   "grad6": 44.4,
+   "grad6_men": null,
+   "grad6_women": 44.4
+  },
+  {
+   "unitid": 163286,
+   "name": "University of Maryland-College Park",
+   "short_name": "UMD College Park",
+   "control": "Public",
+   "hbcu": 0,
+   "cohort": 5173,
+   "retention": 96,
+   "grad4": 75.7,
+   "grad6": 88.5,
+   "grad6_men": 87.1,
+   "grad6_women": 90.0
+  },
+  {
+   "unitid": 131399,
+   "name": "University of the District of Columbia",
+   "short_name": "UDC",
+   "control": "Public",
+   "hbcu": 1,
+   "cohort": 172,
+   "retention": 67,
+   "grad4": 23.3,
+   "grad6": 39.5,
+   "grad6_men": 36.8,
+   "grad6_women": 42.4
+  }
+ ],
+ "checks": [
+  {
+   "check_no": 1,
+   "check_name": "Graduates never exceed the cohort",
+   "rows_checked": 2004,
+   "failed": 0
+  },
+  {
+   "check_no": 2,
+   "check_name": "4-, 5- and 6-year graduates add up to the 6-year total",
+   "rows_checked": 1462,
+   "failed": 0
+  },
+  {
+   "check_no": 3,
+   "check_name": "Men + women = total cohort",
+   "rows_checked": 2004,
+   "failed": 0
+  },
+  {
+   "check_no": 4,
+   "check_name": "Graduation values reported by the school, not imputed",
+   "rows_checked": 2004,
+   "failed": 0
+  },
+  {
+   "check_no": 5,
+   "check_name": "Retention rates reported by the school, not imputed",
+   "rows_checked": 5004,
+   "failed": 6
+  },
+  {
+   "check_no": 6,
+   "check_name": "Published retention rate matches its own counts",
+   "rows_checked": 5004,
+   "failed": 0
+  },
+  {
+   "check_no": 7,
+   "check_name": "Retention rates are between 0 and 100",
+   "rows_checked": 5004,
+   "failed": 0
+  },
+  {
+   "check_no": 8,
+   "check_name": "Every school ID in the outcome files exists in the directory",
+   "rows_checked": 5651,
+   "failed": 0
+  }
+ ],
+ "imputed": [
+  {
+   "instnm": "Belle Academy of Cosmetology LLC",
+   "what": "retention rate",
+   "flag": "P"
+  },
+  {
+   "instnm": "Branford Academy of Hair & Cosmetology-Bridgeport",
+   "what": "retention rate",
+   "flag": "P"
+  },
+  {
+   "instnm": "Fosbre Academy of Hair Design",
+   "what": "retention rate",
+   "flag": "P"
+  },
+  {
+   "instnm": "Houston International College Cardiotech Ultrasound School",
+   "what": "retention rate",
+   "flag": "P"
+  },
+  {
+   "instnm": "Paier College",
+   "what": "retention rate",
+   "flag": "P"
+  },
+  {
+   "instnm": "West Michigan College of Barbering and Beauty",
+   "what": "retention rate",
+   "flag": "P"
+  }
+ ],
+ "hidden": [
+  {
+   "short_name": "Trinity Washington",
+   "grp": "men",
+   "group_size": 0
+  }
+ ],
+ "institutions_checked": 5648
+}
