@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC-Area University Outcomes: A Data Governance Case Study | Nacer Ben Driouich</title>
+<meta name="description" content="Retention and graduation rates for 12 DC-area universities from federal IPEDS data, with the data dictionary, quality rules, and student privacy handling behind the numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d; --navy-light: #1b2f5a; --gold: #c9a84c; --gold-light: #e8c97a;
+    --cream: #f5f0e8; --white: #fff; --gray: #5f6577; --muted: #8a8f9e; --dark: #2d3142;
+    --border: #e2ddd4; --tag: #eef1f7; --pass: #1e6e34; --pass-bg: #e6f4ea; --warn: #7a5800; --warn-bg: #fef7e0;
+    --pad: clamp(18px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--dark); background: var(--cream); line-height: 1.6; font-size: 16px; }
+  a { color: var(--navy-light); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
+  header.hero { background: var(--navy); color: var(--white); padding: 28px 0 56px; }
+  .back { color: var(--gold-light); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 13px; }
+  .back:hover { text-decoration: underline; }
+  .kicker { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 34px 0 12px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.15; font-weight: 700; max-width: 820px; }
+  .lede { color: #c9cfdc; font-size: 18px; max-width: 760px; margin-top: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; font-size: 14px; color: #aeb6c8; }
+  .meta b { color: var(--white); font-weight: 500; }
+  nav.toc { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; padding-top: 12px; padding-bottom: 12px; }
+  nav.toc a { text-decoration: none; color: var(--gray); font-size: 14px; font-weight: 500; }
+  nav.toc a:hover { color: var(--navy); }
+  section { padding: 56px 0 8px; }
+  .label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3.4vw, 34px); color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+  h3 { font-size: 18px; color: var(--navy); margin: 26px 0 8px; }
+  .sub { color: var(--gray); max-width: 760px; margin-bottom: 22px; }
+  p + p { margin-top: 12px; }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: clamp(16px, 3vw, 28px); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 8px; }
+  .stat { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .stat b { display: block; font-family: 'Playfair Display', serif; font-size: 34px; color: var(--navy); line-height: 1.1; }
+  .stat span { color: var(--gray); font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-bottom: 20px; align-items: flex-end; }
+  .control label { display: block; font-size: 12px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+  .seg button { border: 0; background: var(--white); padding: 8px 14px; font: inherit; font-size: 14px; color: var(--gray); cursor: pointer; border-right: 1px solid var(--border); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+  .seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .bars { display: grid; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 170px 1fr 52px; gap: 12px; align-items: center; font-size: 14px; }
+  .bar-name { text-align: right; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { background: #f1ede6; border-radius: 4px; height: 22px; position: relative; }
+  .bar-fill { height: 100%; border-radius: 4px; background: #9aa6bf; transition: width .35s ease; }
+  .bar-row.hbcu .bar-fill { background: var(--navy-light); }
+  .bar-row.focus .bar-fill { background: var(--gold); }
+  .bar-row.focus .bar-name { font-weight: 700; color: var(--navy); }
+  .bar-val { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--navy); }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 13px; color: var(--gray); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .dumb { display: grid; gap: 10px; }
+  .dumb-row { display: grid; grid-template-columns: 170px 1fr 64px; gap: 12px; align-items: center; font-size: 14px; }
+  .dumb-track { position: relative; height: 22px; border-bottom: 1px dashed var(--border); }
+  .dumb-line { position: absolute; top: 10px; height: 3px; background: #c9cfdc; }
+  .dot { position: absolute; top: 4px; width: 14px; height: 14px; border-radius: 50%; margin-left: -7px; border: 2px solid var(--white); }
+  .dot.m { background: #5b7bb3; } .dot.w { background: var(--gold); }
+  .axis { display: grid; grid-template-columns: 170px 1fr 64px; gap: 12px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #faf8f4; font-weight: 700; color: var(--navy); font-size: 13px; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-family: 'DM Mono', monospace; white-space: nowrap; }
+  #tbl td:first-child { min-width: 220px; }
+  tr.focus td { background: #fbf6e8; font-weight: 500; }
+  code, .mono { font-family: 'DM Mono', monospace; font-size: 13px; background: var(--tag); padding: 1px 6px; border-radius: 4px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
+  .pill.pass { background: var(--pass-bg); color: var(--pass); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 8px 0 6px; }
+  .flow div { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 8px; padding: 12px; font-size: 13px; position: relative; }
+  .flow b { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid2 .card h3 { margin-top: 0; }
+  ul.clean { padding-left: 20px; } ul.clean li { margin: 6px 0; }
+  dl.gloss { display: grid; grid-template-columns: 220px 1fr; gap: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--white); overflow: hidden; }
+  dl.gloss dt, dl.gloss dd { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  dl.gloss dt { font-weight: 700; color: var(--navy); background: #faf8f4; }
+  dl.gloss dt:nth-last-of-type(1), dl.gloss dd:last-of-type { border-bottom: 0; }
+  footer { margin-top: 64px; background: var(--navy); color: #aeb6c8; padding: 34px 0; font-size: 14px; }
+  footer a { color: var(--gold-light); }
+  @media (max-width: 760px) {
+    .bar-row, .dumb-row, .axis { grid-template-columns: 110px 1fr 46px; }
+    .flow, .grid2 { grid-template-columns: 1fr; }
+    dl.gloss { grid-template-columns: 1fr; }
+    dl.gloss dt { border-bottom: 0; padding-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html#portfolio">← Back to portfolio</a>
+    <div class="kicker">Independent case study · Public federal data</div>
+    <h1>DC-Area University Outcomes: A Data Governance Case Study</h1>
+    <p class="lede">Retention and graduation rates for 12 DC-area universities, and the work that makes numbers like these trustworthy: shared definitions, automated quality rules, documented lineage, and privacy controls for student data.</p>
+    <div class="meta">
+      <span><b>Data:</b> IPEDS 2023 collection, NCES</span>
+      <span><b>Built with:</b> Python, HTML/JS</span>
+      <span><b>Author:</b> Nacer Ben Driouich</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#gaps">Outcome gaps</a>
+    <a href="#dictionary">Data dictionary</a>
+    <a href="#quality">Data quality</a>
+    <a href="#privacy">Student privacy</a>
+    <a href="#governance">Governance model</a>
+    <a href="#method">Method &amp; limits</a>
+  </div>
+</nav>
+
+<main>
+<section id="overview">
+  <div class="wrap">
+    <div class="label">Why this project</div>
+    <h2>A dashboard is only as good as the definitions behind it</h2>
+    <p class="sub">"Retention" and "graduation rate" sound simple, but each depends on who is in the cohort, when they are counted, and which records are excluded. Two offices using different definitions will publish two different numbers. This project pairs a small outcomes dashboard with the governance artifacts that keep everyone on the same number.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="wrap">
+    <div class="label">1 · Dashboard</div>
+    <h2>Retention and graduation rates</h2>
+    <p class="sub">First-time, full-time students seeking a bachelor's degree. Choose a measure and a peer group. Howard University is highlighted; other HBCUs are shown in navy.</p>
+    <div class="card">
+      <div class="controls">
+        <div class="control">
+          <label id="lbl-metric">Measure</label>
+          <div class="seg" role="group" aria-labelledby="lbl-metric" id="metric">
+            <button type="button" data-v="retention" aria-pressed="true">First-year retention</button>
+            <button type="button" data-v="grad6" aria-pressed="false">6-year graduation</button>
+            <button type="button" data-v="grad4" aria-pressed="false">4-year graduation</button>
+          </div>
+        </div>
+        <div class="control">
+          <label id="lbl-group">Peer group</label>
+          <div class="seg" role="group" aria-labelledby="lbl-group" id="group">
+            <button type="button" data-v="all" aria-pressed="true">All 12</button>
+            <button type="button" data-v="private" aria-pressed="false">Private</button>
+            <button type="button" data-v="public" aria-pressed="false">Public</button>
+            <button type="button" data-v="hbcu" aria-pressed="false">HBCUs</button>
+          </div>
+        </div>
+      </div>
+      <div class="bars" id="bars" aria-live="polite"></div>
+      <div class="legend">
+        <span><i style="background:var(--gold)"></i>Howard University</span>
+        <span><i style="background:var(--navy-light)"></i>Other HBCUs</span>
+        <span><i style="background:#9aa6bf"></i>Other universities</span>
+      </div>
+      <p class="note" id="metric-note"></p>
+    </div>
+
+    <h3>Full table</h3>
+    <div class="tbl-wrap">
+      <table id="tbl">
+        <thead><tr>
+          <th>Institution</th><th>Control</th><th class="num">Grad cohort</th><th class="num">Retention</th>
+          <th class="num">4-yr grad</th><th class="num">6-yr grad</th><th class="num">6-yr men</th><th class="num">6-yr women</th><th class="num">6-yr Black</th><th class="num">6-yr Hispanic</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">"n&lt;10" means the subgroup cohort had fewer than 10 students, so the rate is suppressed (see Student privacy).</p>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="wrap">
+    <div class="label">2 · Outcome gaps</div>
+    <h2>Six-year graduation, men vs. women</h2>
+    <p class="sub" id="gap-sub">Women graduate at higher rates than men at every school where both groups can be reported. The size of the gap is the kind of signal an institution would want to break down further with its own student records.</p>
+    <div class="card">
+      <div class="dumb" id="dumb"></div>
+      <div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div></div></div>
+      <div class="legend">
+        <span><i style="background:#5b7bb3;border-radius:50%"></i>Men</span>
+        <span><i style="background:var(--gold);border-radius:50%"></i>Women</span>
+        <span>Right column: gap in percentage points</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dictionary">
+  <div class="wrap">
+    <div class="label">3 · Data dictionary</div>
+    <h2>One definition per number</h2>
+    <p class="sub">Each measure on this page, with its business definition, exact source, calculation, known caveats, and the role that would own it in a university setting.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Measure</th><th>Business definition</th><th>Source</th><th>Calculation</th><th>Caveats</th><th>Steward</th></tr></thead>
+        <tbody>
+          <tr><td><b>First-year retention rate</b></td><td>Share of first-time, full-time, bachelor's-seeking students who entered in fall 2022 and were enrolled again (or had completed) in fall 2023.</td><td><code>EF2023D</code>: <code>RET_PCF</code>, <code>RET_NMF</code>, <code>RRFTCTA</code></td><td>Students retained ÷ adjusted fall cohort × 100</td><td>Counts only students who stayed at the same institution. Transfers out look like losses.</td><td>Registrar / Institutional Research</td></tr>
+          <tr><td><b>6-year graduation rate</b></td><td>Share of first-time, full-time, bachelor's-seeking students who entered in fall 2017 and earned a bachelor's degree within 150% of normal time (6 years).</td><td><code>GR2023</code>: <code>GRTYPE</code> 8 (cohort) and 12 (completers)</td><td>Completers within 150% ÷ adjusted cohort × 100</td><td>Excludes part-time and transfer-in students, who are a large share of students at some schools.</td><td>Institutional Research</td></tr>
+          <tr><td><b>4-year graduation rate</b></td><td>Same cohort as above, completing within 4 years.</td><td><code>GR2023</code>: <code>GRTYPE</code> 13</td><td>Completers within 4 years ÷ adjusted cohort × 100</td><td>Sensitive to programs that take 5 years by design.</td><td>Institutional Research</td></tr>
+          <tr><td><b>Adjusted cohort</b></td><td>Students in the entering cohort minus allowable exclusions (death, permanent disability, military service, foreign aid service, official church missions).</td><td><code>GR2023</code>: <code>GRTYPE</code> 8, <code>GRTOTLT</code></td><td>As reported</td><td>The denominator for every graduation rate on this page.</td><td>Registrar</td></tr>
+          <tr><td><b>Subgroup rates</b> (men, women, Black, Hispanic, White)</td><td>The 6-year rate computed within each reported subgroup.</td><td><code>GR2023</code>: <code>GRTOTLM</code>, <code>GRTOTLW</code>, <code>GRBKAAT</code>, <code>GRHISPT</code>, <code>GRWHITT</code></td><td>Subgroup completers ÷ subgroup cohort × 100</td><td>Suppressed when the subgroup cohort is under 10.</td><td>Institutional Research, reviewed by the privacy officer</td></tr>
+          <tr><td><b>HBCU flag, control</b></td><td>Whether the school is a historically Black college or university; public vs. private nonprofit.</td><td><code>HD2023</code>: <code>HBCU</code>, <code>SECTOR</code></td><td>Lookup on <code>UNITID</code></td><td>Directory values describe the institution as of 2023.</td><td>Institutional Research</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Glossary</h3>
+    <dl class="gloss">
+      <dt>Cohort</dt><dd>The group of students who start in the same term and are followed over time. Rates are only comparable when the cohorts are defined the same way.</dd>
+      <dt>First-time, full-time (FTFT)</dt><dd>Students with no prior college enrollment after high school, enrolled full time in their first fall. IPEDS graduation and retention rates cover only this group.</dd>
+      <dt>150% of normal time</dt><dd>Six years for a four-year bachelor's degree. The standard federal window for graduation rates.</dd>
+      <dt>UNITID</dt><dd>The six-digit federal identifier for each institution. The join key across every IPEDS file (Howard University is 131520).</dd>
+      <dt>Imputed value</dt><dd>A value NCES estimated rather than received from the institution, marked with a flag such as <code>P</code> (imputed from prior-year data). Flagged values should be disclosed, not silently mixed with reported ones.</dd>
+      <dt>Small-cell suppression</dt><dd>Hiding a statistic when its group is so small that individuals could be identified. This page suppresses rates for groups under 10 students.</dd>
+      <dt>Data steward</dt><dd>The person accountable for a dataset's definitions and quality, who decides how issues are fixed and who approves changes to the definition.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="quality">
+  <div class="wrap">
+    <div class="label">4 · Data quality</div>
+    <h2>Rules that run on every institution, not just these 12</h2>
+    <p class="sub">The quality rules below ran on the full national files: <b id="inst-n"></b> institutions. They are written to be rerun automatically on each new data load, and would apply just as well to an internal student system extract.</p>
+
+    <div class="flow" aria-label="Data lineage">
+      <div><b>1 · Source</b>Three public IPEDS files from NCES (directory, retention, graduation).</div>
+      <div><b>2 · Load</b>Python reads the raw files; nothing is edited by hand.</div>
+      <div><b>3 · Validate</b>7 quality rules run nationwide; every failure is logged.</div>
+      <div><b>4 · Curate</b>12 schools selected, rates recomputed, small cells suppressed.</div>
+      <div><b>5 · Publish</b>This page, with definitions and the issue log alongside the numbers.</div>
+    </div>
+
+    <h3>Rule results</h3>
+    <div class="tbl-wrap">
+      <table id="dq">
+        <thead><tr><th>Rule</th><th>What it checks</th><th>Why it matters</th><th class="num">Checked</th><th class="num">Failed</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>Issue log</h3>
+    <div class="tbl-wrap">
+      <table id="issues">
+        <thead><tr><th>Rule</th><th>Institution</th><th>Finding</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">What the results mean: published IPEDS data has already been reviewed by NCES, so the arithmetic rules pass. The useful findings are the imputed values: none of them affect the 12 schools on this page, but a dashboard covering those institutions would need to label them. On raw internal extracts, the same rules typically catch far more.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="label">5 · Student privacy</div>
+    <h2>How student data would be handled under FERPA</h2>
+    <p class="sub">This page uses only public, aggregate federal data. Building the same dashboard from a university's own student records changes the rules, because the Family Educational Rights and Privacy Act (FERPA) protects personally identifiable information in education records.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Controls applied on this page</h3>
+        <ul class="clean">
+          <li><b>Aggregate only.</b> No student-level data is used or shown.</li>
+          <li><b>Small-cell suppression.</b> Subgroup rates with a cohort under 10 are hidden. Suppressed here: <span id="supp"></span>.</li>
+          <li><b>Documented source.</b> Every number traces to a named federal file and variable.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Controls for internal student records</h3>
+        <ul class="clean">
+          <li><b>Role-based access.</b> Only staff with a legitimate educational interest see student-level records; dashboards for wider audiences show aggregates.</li>
+          <li><b>De-identification before sharing.</b> Remove direct identifiers and suppress or combine small groups so no student can be reasonably identified.</li>
+          <li><b>Classify fields.</b> Separate designated directory information from protected fields, and respect students who have opted out of directory disclosure.</li>
+          <li><b>Log and review.</b> Record who accessed or exported student data, and review access when people change roles.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">The suppression threshold of 10 is a common choice, not a legal number. The right threshold is a policy decision for the institution's privacy officer and data governance council.</p>
+  </div>
+</section>
+
+<section id="governance">
+  <div class="wrap">
+    <div class="label">6 · Governance model</div>
+    <h2>How I would put this into practice at a university</h2>
+    <p class="sub">The same pattern I use for operational data: agree on definitions first, automate the checks, and make ownership explicit.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Roles</h3>
+        <ul class="clean">
+          <li><b>Data owner:</b> the senior leader accountable for a domain (enrollment, financial aid, student records).</li>
+          <li><b>Data steward:</b> defines terms, sets quality rules, and approves fixes for that domain.</li>
+          <li><b>Data custodian:</b> the technical team that runs the systems and pipelines.</li>
+          <li><b>Governance council:</b> resolves definition conflicts between offices and certifies official metrics.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>First 90 days</h3>
+        <ul class="clean">
+          <li>Inventory the most-used reports and the definitions each one uses.</li>
+          <li>Publish a glossary for the top 20 terms and get each one signed off by its steward.</li>
+          <li>Automate quality rules on the core student, enrollment, and financial aid data, with an issue log and owners.</li>
+          <li>Mark certified metrics in dashboards so users know which numbers are official.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="label">7 · Method &amp; limits</div>
+    <h2>How this was built</h2>
+    <div class="card">
+      <ul class="clean">
+        <li><b>Sources:</b> IPEDS 2023 data collection from the National Center for Education Statistics: <code>HD2023</code> (institution directory), <code>EF2023D</code> (fall 2023 retention of the fall 2022 cohort), and <code>GR2023</code> (graduation status in 2023 of the fall 2017 cohort).</li>
+        <li><b>School selection:</b> four-year public and private nonprofit universities in the Washington metro area with a graduation cohort of at least 150 students (16 schools), minus four smaller colleges on the outer edge of the metro area. The 12 shown include the largest universities and all three metro-area HBCUs: Howard, the University of the District of Columbia, and Bowie State.</li>
+        <li><b>Processing:</b> a Python script loads the raw files, runs the quality rules nationwide, recomputes each rate from its numerator and denominator, applies suppression, and writes the dataset this page reads. <a href="higher-ed-data-governance/build.py">View the Python code</a> or the <a href="higher-ed-data-governance/data.json">output dataset</a>.</li>
+        <li><b>Not comparable across cohorts:</b> retention describes students who started in 2022, while graduation describes students who started in 2017. They should not be read as the same group of students.</li>
+        <li><b>Not a ranking:</b> outcome rates reflect who each school serves and its mission as much as its performance. They are a starting point for questions, not a verdict.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Nacer Ben Driouich · Data Systems Manager · <a href="index.html">nacerbendriouich.github.io</a><br>
+    Data: U.S. Department of Education, National Center for Education Statistics, Integrated Postsecondary Education Data System (IPEDS), 2023 collection.
+  </div>
+</footer>
+
+<script>
+const DATA = {"schools":[{"unitid":"131520","name":"Howard University","short":"Howard","state":"DC","control":"Private nonprofit","hbcu":true,"cohort":2077,"grad6":68.9,"grad4":59.7,"retention":90,"ret_cohort":2489,"sub":{"men":62.8,"women":71.1,"black":67.7,"hispanic":66.7,"white":56.0}},{"unitid":"131496","name":"Georgetown University","short":"Georgetown","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":1596,"grad6":94.3,"grad4":87.0,"retention":97,"ret_cohort":1573,"sub":{"men":93.1,"women":95.3,"black":90.5,"hispanic":93.8,"white":95.1}},{"unitid":"131469","name":"George Washington University","short":"George Washington","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":2605,"grad6":85.2,"grad4":79.5,"retention":92,"ret_cohort":2924,"sub":{"men":82.5,"women":86.7,"black":82.1,"hispanic":82.2,"white":85.6}},{"unitid":"131159","name":"American University","short":"American","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":1776,"grad6":78.5,"grad4":72.5,"retention":86,"ret_cohort":1751,"sub":{"men":74.7,"women":80.7,"black":77.9,"hispanic":75.9,"white":80.6}},{"unitid":"131283","name":"The Catholic University of America","short":"Catholic","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":830,"grad6":81.3,"grad4":75.1,"retention":83,"ret_cohort":763,"sub":{"men":76.1,"women":85.3,"black":74.2,"hispanic":72.1,"white":85.7}},{"unitid":"131450","name":"Gallaudet University","short":"Gallaudet","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":247,"grad6":46.6,"grad4":17.4,"retention":77,"ret_cohort":161,"sub":{"men":36.4,"women":53.4,"black":31.1,"hispanic":42.9,"white":54.1}},{"unitid":"131399","name":"University of the District of Columbia","short":"UDC","state":"DC","control":"Public","hbcu":true,"cohort":172,"grad6":39.5,"grad4":23.3,"retention":67,"ret_cohort":108,"sub":{"men":36.8,"women":42.4,"black":33.7,"hispanic":48.7,"white":null}},{"unitid":"131876","name":"Trinity Washington University","short":"Trinity Washington","state":"DC","control":"Private nonprofit","hbcu":false,"cohort":259,"grad6":44.4,"grad4":34.7,"retention":71,"ret_cohort":132,"sub":{"men":null,"women":44.4,"black":28.8,"hispanic":61.1,"white":null}},{"unitid":"232186","name":"George Mason University","short":"George Mason","state":"VA","control":"Public","hbcu":false,"cohort":3439,"grad6":69.3,"grad4":47.7,"retention":87,"ret_cohort":4007,"sub":{"men":64.9,"women":73.6,"black":63.1,"hispanic":63.1,"white":70.5}},{"unitid":"163286","name":"University of Maryland-College Park","short":"UMD College Park","state":"MD","control":"Public","hbcu":false,"cohort":5173,"grad6":88.5,"grad4":75.7,"retention":96,"ret_cohort":5782,"sub":{"men":87.1,"women":90.0,"black":84.3,"hispanic":82.9,"white":89.5}},{"unitid":"162007","name":"Bowie State University","short":"Bowie State","state":"MD","control":"Public","hbcu":true,"cohort":1075,"grad6":38.1,"grad4":14.9,"retention":70,"ret_cohort":1170,"sub":{"men":29.2,"women":43.7,"black":36.9,"hispanic":41.0,"white":42.9}},{"unitid":"232706","name":"Marymount University","short":"Marymount","state":"VA","control":"Private nonprofit","hbcu":false,"cohort":399,"grad6":57.9,"grad4":47.6,"retention":76,"ret_cohort":350,"sub":{"men":57.0,"women":58.3,"black":47.6,"hispanic":65.5,"white":64.1}}],"dq":{"DQ-1":{"checked":2004,"failed":0,"examples":[]},"DQ-2":{"checked":1462,"failed":0,"examples":[]},"DQ-3":{"checked":2004,"failed":0,"examples":[]},"DQ-4":{"checked":7008,"failed":6,"examples":[{"rule":"DQ-4","unitid":"130110","name":"Paier College","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"152044","name":"West Michigan College of Barbering and Beauty","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"458034","name":"Houston International College Cardiotech Ultrasound School","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"481571","name":"Belle Academy of Cosmetology LLC","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"488271","name":"Fosbre Academy of Hair Design","detail":"retention rate flagged P (imputed from prior-year data)"},{"rule":"DQ-4","unitid":"496894","name":"Branford Academy of Hair & Cosmetology-Bridgeport","detail":"retention rate flagged P (imputed from prior-year data)"}]},"DQ-5":{"checked":5004,"failed":0,"examples":[]},"DQ-6":{"checked":5004,"failed":0,"examples":[]},"DQ-7":{"checked":9372,"failed":0,"examples":[]}},"local_failures":[],"suppressed":["UDC: white (cohort of 6)","Trinity Washington: men (cohort of 0)","Trinity Washington: white (cohort of 3)"],"institutions_checked":5648};
+const FOCUS = '131520';
+// retention is published as a whole number; graduation rates are computed, shown to one decimal
+const pct = (v, whole) => v == null ? 'n<10' : (whole ? Math.round(v) : v.toFixed(1)) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = DATA.schools;
+const howard = S.find(s => s.unitid === FOCUS);
+
+// headline stats
+const avg = k => S.reduce((a, s) => a + s[k], 0) / S.length;
+document.getElementById('stats').innerHTML = [
+  [S.length, 'DC-area universities compared'],
+  [DATA.institutions_checked.toLocaleString(), 'institutions run through the quality rules'],
+  [howard.retention + '%', 'Howard first-year retention (12-school average ' + Math.round(avg('retention')) + '%)'],
+  [Object.keys(DATA.dq).length, 'automated data quality rules'],
+].map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+
+// dashboard
+const NOTES = {
+  retention: 'Students who entered in fall 2022 and returned in fall 2023.',
+  grad6: 'Students who entered in fall 2017 and earned a bachelor\'s degree by 2023.',
+  grad4: 'Students who entered in fall 2017 and earned a bachelor\'s degree within four years.',
+};
+let metric = 'retention', group = 'all';
+function filt(s) {
+  if (group === 'private') return s.control !== 'Public';
+  if (group === 'public') return s.control === 'Public';
+  if (group === 'hbcu') return s.hbcu;
+  return true;
+}
+function drawBars() {
+  const rows = S.filter(filt).sort((a, b) => b[metric] - a[metric]);
+  document.getElementById('bars').innerHTML = rows.map(s => `
+    <div class="bar-row ${s.unitid === FOCUS ? 'focus' : ''} ${s.hbcu ? 'hbcu' : ''}">
+      <div class="bar-name" title="${esc(s.name)}">${esc(s.short)}</div>
+      <div class="bar-track" role="img" aria-label="${esc(s.name)}: ${pct(s[metric], metric === 'retention')}"><div class="bar-fill" style="width:${s[metric]}%"></div></div>
+      <div class="bar-val">${pct(s[metric], metric === 'retention')}</div>
+    </div>`).join('');
+  document.getElementById('metric-note').textContent = NOTES[metric] + ' Source: IPEDS 2023.';
+}
+function seg(id, set) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    set(b.dataset.v); drawBars();
+  });
+}
+seg('metric', v => metric = v); seg('group', v => group = v);
+drawBars();
+
+// table
+document.querySelector('#tbl tbody').innerHTML = [...S].sort((a, b) => b.grad6 - a.grad6).map(s => `
+  <tr class="${s.unitid === FOCUS ? 'focus' : ''}">
+    <td>${esc(s.name)}${s.hbcu ? ' <span class="mono">HBCU</span>' : ''}</td><td>${esc(s.control)}</td>
+    <td class="num">${s.cohort.toLocaleString()}</td><td class="num">${pct(s.retention, true)}</td><td class="num">${pct(s.grad4)}</td><td class="num">${pct(s.grad6)}</td>
+    <td class="num">${pct(s.sub.men)}</td><td class="num">${pct(s.sub.women)}</td><td class="num">${pct(s.sub.black)}</td><td class="num">${pct(s.sub.hispanic)}</td>
+  </tr>`).join('');
+
+// dumbbell
+const both = S.filter(s => s.sub.men != null && s.sub.women != null).sort((a, b) => (b.sub.women - b.sub.men) - (a.sub.women - a.sub.men));
+document.getElementById('dumb').innerHTML = both.map(s => {
+  const m = s.sub.men, w = s.sub.women, lo = Math.min(m, w), hi = Math.max(m, w);
+  return `<div class="dumb-row ${s.unitid === FOCUS ? 'focus' : ''}">
+    <div class="bar-name" style="${s.unitid === FOCUS ? 'font-weight:700;color:var(--navy)' : ''}">${esc(s.short)}</div>
+    <div class="dumb-track" role="img" aria-label="${esc(s.name)}: men ${pct(m)}, women ${pct(w)}">
+      <div class="dumb-line" style="left:${lo}%;width:${hi - lo}%"></div>
+      <div class="dot m" style="left:${m}%"></div><div class="dot w" style="left:${w}%"></div>
+    </div>
+    <div class="bar-val">${(w - m > 0 ? '+' : '') + (w - m).toFixed(1)}</div></div>`;
+}).join('');
+
+// data quality
+const RULES = {
+  'DQ-1': ['Completers never exceed the cohort', 'A rate over 100% means a broken numerator or denominator.'],
+  'DQ-2': ['4-, 5- and 6-year completers add up to the 6-year total', 'Catches double counting between time-to-degree buckets.'],
+  'DQ-3': ['Men + women = total cohort', 'Subgroup totals that do not reconcile make every subgroup rate suspect.'],
+  'DQ-4': ['Values are reported, not imputed', 'Imputed values should be labeled, not mixed in silently.'],
+  'DQ-5': ['Published retention rate matches its own numerator ÷ denominator', 'Confirms the published rate can be reproduced from the counts.'],
+  'DQ-6': ['Rates fall between 0 and 100', 'A basic range check on every published rate.'],
+  'DQ-7': ['Every institution ID in the outcome files exists in the directory', 'Referential integrity: an orphan ID cannot be named or grouped.'],
+};
+document.getElementById('inst-n').textContent = DATA.institutions_checked.toLocaleString();
+document.querySelector('#dq tbody').innerHTML = Object.entries(DATA.dq).map(([k, v]) => `
+  <tr><td class="mono">${k}</td><td>${esc(RULES[k][0])}</td><td>${esc(RULES[k][1])}</td>
+  <td class="num">${v.checked.toLocaleString()}</td><td class="num">${v.failed}</td>
+  <td>${v.failed ? '<span class="pill warn">Flagged</span>' : '<span class="pill pass">Pass</span>'}</td></tr>`).join('');
+const issues = Object.entries(DATA.dq).flatMap(([k, v]) => v.examples.map(e => ({...e, rule: k})));
+document.querySelector('#issues tbody').innerHTML = issues.length ? issues.map(i => `
+  <tr><td class="mono">${i.rule}</td><td>${esc(i.name)}</td><td>${esc(i.detail)}</td><td>Label the value as imputed in any report that shows it; not used on this page.</td></tr>`).join('')
+  : '<tr><td colspan="4">No issues found.</td></tr>';
+document.getElementById('supp').textContent = DATA.suppressed.join('; ');
+</script>
+</body>
+</html>
