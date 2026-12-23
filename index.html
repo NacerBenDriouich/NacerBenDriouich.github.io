@@ -53,7 +53,7 @@
       border-bottom: 1px solid rgba(201,168,76,0.2);
     }
     .nav-inner {
-      max-width: var(--max); margin: 0 auto; height: 64px;
+      max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; height: 64px;
       padding: 0 var(--pad-x);
       display: flex; align-items: center; justify-content: space-between;
     }
@@ -351,7 +351,7 @@
 
     .practice { margin-top: 64px; }
     .practice-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
     }
     .practice-card {
       background: rgba(255,255,255,0.6);
@@ -629,7 +629,7 @@
         <div class="stat-label">Years in data &amp; BI</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number">170</div>
+        <div class="stat-number">60</div>
         <div class="stat-label">Countries covered</div>
       </div>
       <div class="stat-item">
@@ -653,8 +653,8 @@
       <div class="about-text">
         <h2 class="section-title">From intern to<br>manager in under four years.</h2>
         <p>I joined WRAP in 2021 as a business development intern. Today I manage a team of three, own the analytics roadmap for a global certification program covering 60 countries, and build the data systems behind reporting for WRAP's board of directors.</p>
-        <p>I taught myself Python, SQL, Power BI, Azure, and REST API development because every problem in front of me required it.</p>
-        <p><strong>I specialize in</strong> turning messy operational data into clear, trusted reporting: Power BI models and dashboards, ETL pipelines on Azure PostgreSQL, process automation, and, more recently, AI tools that automate internal reporting and analysis.</p>
+        <p>I taught myself Python, SQL, Power BI, Azure, and REST API development as the work called for them.</p>
+        <p><strong>My work covers</strong> Power BI models and dashboards, ETL pipelines on Azure PostgreSQL, process automation, and, more recently, AI tools that automate internal reporting and analysis.</p>
         <div class="about-skills">
           <span class="skill-tag">Power BI &amp; DAX</span>
           <span class="skill-tag">Power Query</span>
@@ -672,16 +672,16 @@
       </div>
       <div class="about-highlights">
         <div class="highlight-card">
-          <div class="highlight-num">4,000+</div>
-          <div class="highlight-text">Facility records reconciled across platforms through an automated REST API integration</div>
+          <div class="highlight-num">2,400+ hours a year</div>
+          <div class="highlight-text">Estimated staff time saved by automating about 5,000 certificates a year</div>
         </div>
         <div class="highlight-card">
-          <div class="highlight-num">30–45 min <em>→</em> &lt; 1 min</div>
-          <div class="highlight-text">Per-certificate production time after I replaced a manual process with a Python automation pipeline</div>
+          <div class="highlight-num">25 reports</div>
+          <div class="highlight-text">Recurring reports now automated with Power Automate and SQL, 5 weekly and 20 quarterly</div>
         </div>
         <div class="highlight-card">
-          <div class="highlight-num">Board-level</div>
-          <div class="highlight-text">Compliance reporting for WRAP's board of directors, from Power BI dashboards to a custom Flask web app on Azure PostgreSQL</div>
+          <div class="highlight-num">About 10 dashboards</div>
+          <div class="highlight-text">Used by about 50 staff, plus a KPI dashboard for WRAP's board of directors</div>
         </div>
       </div>
     </div>
@@ -748,7 +748,7 @@
       <article class="work-card" data-modal="modal-oshub" tabindex="0" role="button" aria-label="API Facility Reconciliation case study">
         <div class="work-kicker">Data integration · Case study</div>
         <h3>API Facility Reconciliation</h3>
-        <p>API pipeline connecting WRAP's certification data to Open Supply Hub, with fuzzy matching on facility names and addresses. It reconciled 4,000+ records and surfaced a critical data quality defect.</p>
+        <p>API pipeline connecting WRAP's certification data to Open Supply Hub, with fuzzy matching on facility names and addresses. It also surfaced a critical data quality defect.</p>
         <div class="work-metric"><b>4,000+</b><span>records reconciled</span></div>
         <div class="card-tags">
           <span class="card-tag tag-api">REST API</span>
@@ -795,7 +795,7 @@
     <div class="practice">
       <div class="group-head">
         <h3 class="group-title">Practice projects</h3>
-        <span class="group-note">Public datasets, built to sharpen Power BI, SQL, and Python</span>
+        <span class="group-note">Public datasets, built to practice Power BI and SQL</span>
       </div>
       <div class="practice-grid">
         <article class="practice-card" data-modal="modal-ipeds" tabindex="0" role="button">
@@ -810,22 +810,10 @@
           <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-sql">SQL</span></div>
           <button class="card-link" type="button" tabindex="-1">View project →</button>
         </article>
-        <article class="practice-card" data-modal="modal-marketing" tabindex="0" role="button">
-          <h4>Marketing Campaign Analysis</h4>
-          <p>CTR, conversions, and ROAS across three platforms, three cities, three seasons.</p>
-          <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-analytics">ETL</span></div>
-          <button class="card-link" type="button" tabindex="-1">View project →</button>
-        </article>
         <article class="practice-card" data-modal="modal-olympic" tabindex="0" role="button">
           <h4>Olympic Games Historical Analysis</h4>
           <p>Summer Games results filterable by country, athlete, sport, and medal, with SQL cleansing.</p>
           <div class="card-tags"><span class="card-tag tag-bi">Power BI</span><span class="card-tag tag-sql">SQL</span></div>
-          <button class="card-link" type="button" tabindex="-1">View project →</button>
-        </article>
-        <article class="practice-card" data-modal="modal-netflix" tabindex="0" role="button">
-          <h4>Netflix Content Analysis</h4>
-          <p>Genre trends and Movies vs. TV Shows ratings with Pandas and Matplotlib.</p>
-          <div class="card-tags"><span class="card-tag tag-python">Python</span><span class="card-tag tag-analytics">Pandas</span></div>
           <button class="card-link" type="button" tabindex="-1">View project →</button>
         </article>
       </div>
@@ -933,8 +921,8 @@
         <div class="cert-meta"><span class="cert-date">2023</span><a href="https://www.coursera.org/account/accomplishments/specialization/5EH9KY2ZGSAX" target="_blank" rel="noopener" class="cert-link">Verify →</a></div>
       </div>
       <div class="cert-card">
-        <h4 class="cert-name">Microsoft Power BI Data Analyst</h4>
-        <p class="cert-desc">Professional Specialization. Data modeling, DAX, dashboards, and enterprise BI solutions.</p>
+        <h4 class="cert-name">Power BI Data Analyst (Coursera)</h4>
+        <p class="cert-desc">Microsoft program on Coursera. Data modeling, DAX, dashboards, and enterprise BI solutions.</p>
         <div class="cert-meta"><span class="cert-date">2024</span><a href="https://www.coursera.org/account/accomplishments/specialization/GGHIF02P2W8L" target="_blank" rel="noopener" class="cert-link">Verify →</a></div>
       </div>
       <div class="cert-card">
@@ -990,7 +978,7 @@
         <span class="card-tag tag-auto">Azure</span>
       </div>
       <h2 class="modal-title">Global Certified Facility Map</h2>
-      <p class="modal-subtitle">An interactive map of certified production facilities worldwide, built at a global certification organization so staff and stakeholders could explore the certified supplier network (status, tenure, and expirations) in one view.</p>
+      <p class="modal-subtitle">An interactive map of certified production facilities worldwide, built at WRAP so staff and stakeholders could explore the certified supplier network (status, tenure, and expirations) in one view.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
@@ -1016,7 +1004,7 @@
         <ul>
           <li>Flask REST API on Azure App Service</li>
           <li>PostgreSQL on Azure Database for PostgreSQL</li>
-          <li>Leaflet + CARTO basemaps, vanilla JavaScript</li>
+          <li>Leaflet, vanilla JavaScript</li>
           <li>openpyxl Excel-to-database import pipeline</li>
         </ul>
       </div>
@@ -1102,9 +1090,9 @@
       <div class="modal-section">
         <div class="modal-section-title">Key Findings</div>
         <ul>
-          <li>Mountain Bikes drove 95% of total revenue ($21M); accessories and clothing significantly underperformed</li>
-          <li>Sales peaked in May and December</li>
-          <li>East Coast cities (Washington DC) and West Coast (Seattle, San Francisco) accounted for the highest sales density</li>
+          <li>Bikes made up 95% of revenue ($21M); accessories and clothing were the other 5%</li>
+          <li>Monthly sales peaked in June and December</li>
+          <li>On the US map, sales were most concentrated along the West Coast</li>
         </ul>
       </div>
       <div class="modal-section">
@@ -1119,48 +1107,6 @@ ORDER BY CustomerKey ASC</div>
     </div>
     <div class="modal-cta">
       <a href="https://app.powerbi.com/view?r=eyJrIjoiMDZiZDdhMDUtZTZkZS00NDEzLWJmZWMtZWRlY2I5M2ViZDllIiwidCI6IjQzNWUxYTgwLTRhZjUtNDZjMi1iNDI1LWMxMDIxOThmYzZjZiIsImMiOjF9" target="_blank" class="btn-modal-primary">Open Dashboard →</a>
-    </div>
-  </div>
-</div>
-
-<!-- MARKETING -->
-<div class="modal-overlay" id="modal-marketing" onclick="closeOnOverlay(event, this)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-marketing')">✕</button>
-    <div class="modal-header">
-      <div class="modal-tags">
-        <span class="card-tag tag-bi">Power BI</span>
-        <span class="card-tag tag-analytics">ETL</span>
-        <span class="card-tag tag-analytics">Multi-platform</span>
-      </div>
-      <h2 class="modal-title">Marketing Campaign Analysis</h2>
-      <p class="modal-subtitle">Performance reporting across Facebook, Pinterest, and Instagram for a DC-area clothing brand's seasonal campaigns.</p>
-    </div>
-    <div class="modal-body">
-      <div class="modal-section">
-        <div class="modal-section-title">Context</div>
-        <p>A DC-based clothing store ran targeted campaigns for Spring, Fall, and Summer across three social platforms and three cities (Washington DC, Arlington VA, Alexandria VA). Daily metrics included Impressions, CTR, CPC, Spend, Conversions, and Conversion Value.</p>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-title">Approach</div>
-        <ul>
-          <li>Consolidated raw data from multiple platforms and removed duplicates and out-of-area entries</li>
-          <li>Applied ETL transformation workflows to normalize metrics across platforms</li>
-          <li>Grouped data by city, campaign, and platform to evaluate geographic and seasonal patterns</li>
-          <li>Built a 3-page interactive Power BI dashboard with drill-through charts and KPI tracking</li>
-        </ul>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-title">Key Findings</div>
-        <ul>
-          <li><strong>Instagram</strong> had the highest CTR and conversion efficiency, making it the most cost-effective platform overall</li>
-          <li><strong>Arlington, VA</strong> showed the highest ROAS with the most conversions per dollar spent</li>
-          <li><strong>Discount campaigns</strong> outperformed collection showcases in conversion rate, despite higher CPC</li>
-        </ul>
-      </div>
-    </div>
-    <div class="modal-cta">
-      <a href="https://app.powerbi.com/view?r=eyJrIjoiNjkxMWIzOGQtZTc3MS00ZmIyLWEzMWMtZGYxN2QzZmM4MzM0IiwidCI6IjQzNWUxYTgwLTRhZjUtNDZjMi1iNDI1LWMxMDIxOThmYzZjZiIsImMiOjF9" target="_blank" class="btn-modal-primary">Open Dashboard →</a>
     </div>
   </div>
 </div>
@@ -1262,7 +1208,6 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
     </div>
     <div class="modal-cta">
       <a href="https://app.powerbi.com/view?r=eyJrIjoiYTdiY2Q1YzAtMDFhOS00Mjc0LTkyY2MtZTExNTA3NzM1MjY5IiwidCI6IjQzNWUxYTgwLTRhZjUtNDZjMi1iNDI1LWMxMDIxOThmYzZjZiIsImMiOjF9" target="_blank" class="btn-modal-primary">Open Dashboard →</a>
-      <a href="https://drive.google.com/file/d/1Zt55saEonJgNHfnSwO3G-Fi8JlBrQKMW/view" target="_blank" class="btn-modal-secondary">Raw SQL Database</a>
     </div>
   </div>
 </div>
@@ -1313,48 +1258,6 @@ WHERE RIGHT(Games, CHARINDEX(' ', REVERSE(Games))-1) = 'Summer'</div>
   </div>
 </div>
 
-<!-- NETFLIX -->
-<div class="modal-overlay" id="modal-netflix" onclick="closeOnOverlay(event, this)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-netflix')">✕</button>
-    <div class="modal-header">
-      <div class="modal-tags">
-        <span class="card-tag tag-python">Python</span>
-        <span class="card-tag tag-analytics">Pandas</span>
-        <span class="card-tag tag-analytics">Matplotlib</span>
-      </div>
-      <h2 class="modal-title">Netflix Content Analysis</h2>
-      <p class="modal-subtitle">Python-driven content strategy analysis using the full Netflix dataset from Kaggle.</p>
-    </div>
-    <div class="modal-body">
-      <div class="modal-section">
-        <div class="modal-section-title">Analysis 1: Genre Trends</div>
-        <p>Identified which genres have trended upward since 2000 to understand viewer preferences and guide content investment decisions. Extracted and exploded multi-genre titles, counted by year, and plotted the top 12 genres over time.</p>
-        <p><strong>Finding:</strong> Drama and Comedy show consistently high and growing volume. Horror and Fantasy show moderate growth, a potential opportunity for targeted investment.</p>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-title">Analysis 2: Movies vs. TV Shows</div>
-        <p>Evaluated whether TV Shows or Movies perform better on Netflix using average IMDb ratings and vote counts. Built a dual-axis bar chart to surface both engagement and quality signals simultaneously.</p>
-        <p><strong>Finding:</strong> Movies have a broader IMDb rating distribution; TV Shows fall in a narrower range.</p>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-title">Code Sample</div>
-        <div class="code-block">genre_trends = netflix_data[['genres', 'releaseYear']].dropna()
-genre_trends = genre_trends.assign(
-    genres=genre_trends['genres'].str.split(', ')
-).explode('genres')
-
-recent = genre_trends[genre_trends['releaseYear'] >= 2000]
-counts = recent.groupby(['releaseYear', 'genres']).size().reset_index(name='count')
-top_genres = counts['genres'].value_counts().head(12).index</div>
-      </div>
-    </div>
-    <div class="modal-cta">
-      <a href="https://www.kaggle.com/datasets/octopusteam/full-netflix-dataset/data" target="_blank" class="btn-modal-secondary">Kaggle Dataset</a>
-    </div>
-  </div>
-</div>
-
 <!-- CERT AUTOMATION -->
 <div class="modal-overlay" id="modal-cert" onclick="closeOnOverlay(event, this)">
   <div class="modal">
@@ -1367,7 +1270,7 @@ top_genres = counts['genres'].value_counts().head(12).index</div>
         <span class="card-tag tag-api">Google Maps API</span>
       </div>
       <h2 class="modal-title">Certificate Automation Pipeline</h2>
-      <p class="modal-subtitle">Eliminated a manual, time-consuming certification process at a global certification organization, reducing per-certificate time from 30–45 minutes to under 1 minute.</p>
+      <p class="modal-subtitle">Replaced the manual process for producing certificates at WRAP with a one-click Python pipeline.</p>
     </div>
     <div class="modal-body">
       <div class="modal-section">
@@ -1398,9 +1301,9 @@ top_genres = counts['genres'].value_counts().head(12).index</div>
         <div class="modal-section-title">Outcome</div>
         <div class="impact-grid">
           <div class="impact-item"><strong>30–45 min → under 1 min</strong><span>Per-certificate processing time, including generation, formatting, and delivery</span></div>
-          <div class="impact-item"><strong>FedEx eliminated</strong><span>QR-based digital verification replaced international physical mailing for most certificates</span></div>
+          <div class="impact-item"><strong>Most FedEx mailing eliminated</strong><span>QR-based digital verification replaced international physical mailing for most certificates</span></div>
           <div class="impact-item"><strong>Address data standardized</strong><span>Unstructured international input parsed into clean structured fields via Google Maps API</span></div>
-          <div class="impact-item"><strong>Zero manual steps</strong><span>Entire pipeline runs from a single trigger with no staff intervention</span></div>
+          <div class="impact-item"><strong>One click</strong><span>A single trigger generates the certificate, converts it to PDF, and emails it</span></div>
         </div>
       </div>
     </div>

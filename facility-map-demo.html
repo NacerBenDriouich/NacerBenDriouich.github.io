@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <!-- TopoJSON for choropleth -->
-<script src="https://unpkg.com/topojson-client@3/dist/topojson-client.js"></script>
+<script src="world-countries.js"></script>
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
@@ -133,6 +133,7 @@
 #fc-map-app #wm-map {
   width: 100%;
   height: 100%;
+  background: #f5f8fc;
 }
 
 /* Choropleth legend */
@@ -501,6 +502,14 @@
 /* ── Kill Leaflet default divIcon box (must be global, not scoped) ── */
 </style>
 <style>
+@media (max-width: 768px) {
+  #fc-map-app .wm-header { padding: 0 14px; }
+  #fc-map-app .wm-header-kpi, #fc-map-app .wm-kpi { display: none; }
+  #fc-map-app .wm-body { flex-direction: column; height: auto; }
+  #fc-map-app .wm-map-box { flex: none; height: 360px; }
+  #fc-map-app .wm-sidebar { width: 100%; }
+  #fc-map-app .wm-legend { bottom: 22px; left: 8px; padding: 8px 10px; }
+}
 .wm-continent-label-icon {
   background: transparent !important;
   border: none !important;
@@ -698,15 +707,15 @@ const map = L.map('wm-map', {
   zoomControl: true,
   attributionControl: true,
   minZoom: 2,
-  maxZoom: 14,
+  maxZoom: 7,
 });
 
-// No-labels base tile throughout — no OSM local-language labels at any zoom
-// Our custom English continent labels are the only text on the map at world view
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-  attribution: '© <a href="https://carto.com/">CARTO</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  subdomains: 'abcd',
-  maxZoom: 19
+// Country shapes come from world-countries.js on this site, so no outside map service or key is needed
+L.geoJSON(WORLD, {
+  interactive: false,
+  renderer: L.canvas({ padding: 0.5 }),
+  style: { fillColor: '#dfe5ee', fillOpacity: 1, color: '#aebbd0', weight: 0.8 },
+  attribution: 'Natural Earth'
 }).addTo(map);
 
 // ── Continent labels (visible at zoom < threshold) ────
@@ -809,7 +818,13 @@ async function loadData() {
     console.log(`✓ Loaded ${ALL_DATA.length} facilities`);
   } catch(e) {
     console.warn('API unavailable, using synthetic fallback data:', e);
-    ALL_DATA = MOCK_FACILITIES;
+    // Demo dates are fictional: move any that have passed forward so the demo never shows lapsed certificates
+    const today = new Date().toISOString().slice(0, 10);
+    ALL_DATA = MOCK_FACILITIES.map(f => {
+      let d = f.certification_expiration;
+      while (d < today) d = (Number(d.slice(0, 4)) + 1) + d.slice(4);
+      return { ...f, certification_expiration: d };
+    });
   }
   populateFilters();
   applyFilters();
@@ -1014,7 +1029,7 @@ function renderTable() {
       const lat = parseFloat(tr.dataset.lat);
       const lon = parseFloat(tr.dataset.lon);
       if (!isNaN(lat) && !isNaN(lon)) {
-        map.flyTo([lat, lon], 10, { duration: 1.0 });
+        map.flyTo([lat, lon], 7, { duration: 1.0 });
         setTimeout(() => {
           const m = markerMap[id];
           if (m) {
@@ -1111,7 +1126,7 @@ document.querySelectorAll('#wm-table thead th').forEach(th => {
 function formatDate(str) {
   if (!str) return '—';
   const d = new Date(str);
-  return isNaN(d) ? str : d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+  return isNaN(d) ? str : d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' });
 }
 
 function isWithin90Days(str, inFuture) {
@@ -1141,7 +1156,7 @@ function zoomToCountry(countryName) {
   const pts = ALL_DATA.filter(f => f.country === countryName && f.lat != null && f.lon != null);
   if (!pts.length) return;
   if (pts.length === 1) {
-    map.flyTo([pts[0].lat, pts[0].lon], 8, { duration: 1.2 });
+    map.flyTo([pts[0].lat, pts[0].lon], 4, { duration: 1.2 });
     return;
   }
   const lats = pts.map(f => f.lat);
@@ -1150,7 +1165,7 @@ function zoomToCountry(countryName) {
     [Math.min(...lats) - 1, Math.min(...lons) - 1],
     [Math.max(...lats) + 1, Math.max(...lons) + 1]
   );
-  map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 8, duration: 1.2 });
+  map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 4, duration: 1.2 });
 }
 
 ['f-country','f-industry'].forEach(id => {
