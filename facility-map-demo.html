@@ -3,902 +3,294 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CertAtlas | Certified Facility Map</title>
-
-<!-- Leaflet -->
+<title>Certified Facility Map | Nacer Ben Driouich</title>
+<meta name="theme-color" content="#0f1f3d"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- Leaflet MarkerCluster -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<!-- TopoJSON for choropleth -->
-<script src="world-countries.js"></script>
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
-/* ── Reset & scope ─────────────────────────────────────── */
-#fc-map-app *,
-#fc-map-app *::before,
-#fc-map-app *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root {
+  --sea: #0f1f3d; --lit: #2c4678;
+  --gold: #c9a84c; --cream: #f5f0e8; --coral: #ff7d68; --red: #b93a26;
+  --text: #17213a; --text-2: #4d566b; --muted: #697186;
+  --card: #ffffff; --raised: #f5f5f3; --line: rgba(23,33,58,.1);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --spring: cubic-bezier(.22,1,.36,1);
+  --pop: cubic-bezier(.34,1.4,.64,1);
 }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .05, .164, .303, .443, .571, .681, .771, .841, .895, .934, .961, .98, .992, 1, 1.004, 1.006, 1.006, 1.006, 1.005, 1.004, 1.004, 1.003, 1.002, 1);
+    --pop: linear(0, 0.047, 0.159, 0.301, 0.45, 0.591, 0.713, 0.814, 0.893, 0.951, 0.991, 1.017, 1.031, 1.038, 1.038, 1.035, 1.03, 1.025, 1.019, 1.014, 1.009, 1.006, 1.003, 1.001, 1, 0.999, 1); }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 14px/20px 'DM Sans', system-ui, sans-serif; color: var(--text); background: var(--card); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* ── CSS Variables ─────────────────────────────────────── */
-#fc-map-app {
-  --navy:      #1B3A6B;
-  --navy-dark: #122850;
-  --navy-mid:  #2E5499;
-  --navy-lt:   #D4DDED;
-  --navy-pale: #EEF2F8;
-  --gold:      #C9922A;
-  --gold-lt:   #F5E8CC;
-  --white:     #FFFFFF;
-  --off-white: #F7F9FC;
-  --grey-100:  #EDF1F7;
-  --grey-200:  #DDE4EF;
-  --grey-300:  #BBC8DC;
-  --grey-500:  #7A90B0;
-  --grey-700:  #3D526E;
-  --text:      #1B3A6B;
-  --text-lt:   #6A82A0;
-  --radius:    6px;
-  --shadow-sm: 0 1px 4px rgba(27,58,107,0.08);
-  --shadow-md: 0 4px 20px rgba(27,58,107,0.12);
-  --shadow-lg: 0 8px 40px rgba(27,58,107,0.16);
-  --font:      'DM Sans', sans-serif;
-  --font-serif:'DM Serif Display', serif;
-  --transition:all 0.22s ease;
+/* Header */
+.top { height: 64px; padding: 0 24px; display: flex; align-items: center; gap: 24px; background: var(--sea); color: var(--cream); }
+.top h1 { font: 500 20px/1.2 'Playfair Display', serif; }
+.top p { margin-left: auto; font-size: 13px; color: rgba(245,240,232,.68); }
+.top a { font-size: 13px; color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(245,240,232,.32); transition: border-color .16s var(--ease); }
+.top a:hover { border-color: var(--gold); }
 
-  font-family: var(--font);
-  color: var(--text);
-  background: var(--white);
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-}
+/* Map and panel */
+.stage { background: var(--sea); display: grid; grid-template-columns: minmax(0,1fr) 280px; height: clamp(520px, calc(100vh - 128px), 860px); border-top: 1px solid rgba(245,240,232,.1); }
+.map-box { position: relative; min-width: 0; background: var(--sea); }
+#map { width: 100%; height: 100%; background: var(--sea); font-family: inherit; }
+/* Groups slide apart from their center on a soft spring when the map zooms in */
+.leaflet-cluster-anim .leaflet-marker-icon, .fanning .leaflet-marker-icon { transition: transform .56s var(--spring), opacity .26s ease-out; }
 
-/* ── Header ────────────────────────────────────────────── */
-#fc-map-app .wm-header {
-  background: var(--navy);
-  padding: 0 24px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-shrink: 0;
-}
-#fc-map-app .wm-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-}
-#fc-map-app .wm-logo-mark {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  color: var(--white);
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-#fc-map-app .wm-logo-sep {
-  width: 1px;
-  height: 28px;
-  background: rgba(255,255,255,0.2);
-}
-#fc-map-app .wm-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--white);
-  letter-spacing: 0.01em;
-}
-#fc-map-app .wm-header-kpi {
-  margin-left: auto;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-#fc-map-app .wm-header-kpi .kpi-num {
-  font-family: var(--font-serif);
-  font-size: 26px;
-  color: var(--gold);
-  line-height: 1;
-}
-#fc-map-app .wm-header-kpi .kpi-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.65);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
+/* Country names */
+.leaflet-regions-pane { z-index: 410; }
+.leaflet-names-pane { z-index: 450; }
+.leaflet-regions-pane, .leaflet-names-pane { pointer-events: none; transition: opacity .3s var(--ease); }
+.moving .leaflet-regions-pane, .moving .leaflet-names-pane { opacity: 0; transition-duration: .12s; }
+.name { font-size: 11px; line-height: 14px; color: rgba(245,240,232,.5); white-space: nowrap; text-align: center; }
+.name.region { color: rgba(245,240,232,.42); }
+.name.city { color: rgba(245,240,232,.78); }
+.name i { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: rgba(245,240,232,.7); }
+.name.has, .name.home { font-size: 12px; font-weight: 500; color: var(--cream); text-shadow: 0 0 3px var(--sea), 0 0 3px var(--sea); }
+.name svg { position: absolute; left: 50%; top: 50%; overflow: visible; }
+.name line { stroke: rgba(245,240,232,.5); stroke-width: 1; }
 
-/* ── Body layout ───────────────────────────────────────── */
-#fc-map-app .wm-body {
-  display: flex;
-  height: 520px;
-}
+/* Pins: a seal that gains a ring at 5, 10 and 20 years */
+.seal { display: block; overflow: visible; }
+.seal .core { fill: var(--cream); }
+.seal .ring { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+.seal.soon .core { fill: var(--coral); }
+.pin .body, .group .body { transition: transform .44s var(--pop); }
+.is-opening .body { animation: arrive .5s var(--spring) var(--d, 0ms) both; }
+@keyframes arrive { from { opacity: 0; transform: scale(.4); } }
+.pin:hover .body, .group:hover .body, .hot .body, .picked .body { transform: scale(1.16); }
+/* A press answers at once, the release springs back */
+.pin:active .body, .group:active .body { transform: scale(.92); transition: transform .08s ease-out; }
+.pin .body, .group .body { position: relative; z-index: 0; width: 100%; height: 100%; }
+/* The chosen pin sends out a signal until it is let go. Without motion it keeps a plain ring */
+.picked { z-index: 9000 !important; }
+.picked .body::before, .picked .body::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 2px solid var(--cream); border-radius: 50%; background: rgba(245,240,232,.16); pointer-events: none; animation: signal 2.4s cubic-bezier(.16,.6,.4,1) infinite both; }
+.picked .body::after { animation-delay: 1.2s; }
+@keyframes signal { from { opacity: 0; transform: scale(.4); } 12% { opacity: 1; } 45% { opacity: .6; } 85%, to { opacity: 0; transform: scale(2.3); } }
+.group svg { display: block; width: 100%; height: 100%; }
+.group .n { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--sea); font-variant-numeric: tabular-nums; }
 
-/* ── Map ───────────────────────────────────────────────── */
-#fc-map-app .wm-map-box {
-  flex: 1;
-  position: relative;
-  min-width: 0;
-}
-#fc-map-app #wm-map {
-  width: 100%;
-  height: 100%;
-  background: #f5f8fc;
-}
+/* Legend */
+.legend { position: absolute; left: 16px; bottom: 16px; z-index: 800; width: 212px; padding: 12px 16px; border-radius: 12px; background: rgba(10,22,48,.92); border: 1px solid rgba(245,240,232,.1); color: var(--cream); font-size: 13px; list-style: none; }
+.legend li { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; height: 32px; }
+.legend .seal { margin-left: -4px; }
+.legend b { font-weight: 400; color: rgba(245,240,232,.68); font-variant-numeric: tabular-nums; }
 
-/* Choropleth legend */
-#fc-map-app .wm-legend {
-  position: absolute;
-  bottom: 28px;
-  left: 12px;
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
-  padding: 10px 14px;
-  z-index: 1000;
-  font-size: 11px;
-  min-width: 130px;
-  transition: var(--transition);
-}
-#fc-map-app .wm-legend.hidden { opacity: 0; pointer-events: none; }
-#fc-map-app .wm-legend-title {
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-#fc-map-app .wm-legend-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 4px;
-}
-#fc-map-app .wm-legend-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-#fc-map-app .wm-legend-label {
-  color: var(--text-lt);
-  font-size: 10.5px;
-}
+/* Leaflet parts */
+.leaflet-container .leaflet-bar { border: 1px solid rgba(245,240,232,.12); border-radius: 8px; overflow: hidden; margin: 16px 0 0 16px; }
+.leaflet-container .leaflet-bar a { width: 32px; height: 32px; line-height: 32px; font: 400 18px/32px 'DM Sans', sans-serif; background: #0a1630; color: var(--cream); border-color: rgba(245,240,232,.12); transition: background-color .16s var(--ease); }
+.leaflet-container .leaflet-bar a:hover { background: var(--lit); color: var(--cream); }
+.leaflet-container .leaflet-bar a:active { background: #3b5a94; transition-duration: 0s; }
+.leaflet-container .leaflet-bar a.leaflet-disabled { background: #0a1630; color: rgba(245,240,232,.32); }
+.leaflet-container .leaflet-tooltip { padding: 4px 8px; border: 0; border-radius: 6px; background: var(--cream); color: var(--text); box-shadow: none; font-size: 13px; }
+.leaflet-container .leaflet-tooltip::before { display: none; }
+.leaflet-container .leaflet-popup-content-wrapper { border-radius: 12px; background: var(--card); color: var(--text); box-shadow: 0 8px 24px rgba(0,0,0,.24); }
+.leaflet-container .leaflet-popup-tip { background: var(--card); box-shadow: none; }
+.leaflet-container .leaflet-popup-content { width: 264px !important; margin: 20px; font: inherit; }
+.leaflet-container a.leaflet-popup-close-button { width: 32px; height: 32px; line-height: 32px; color: var(--muted); }
+/* The card grows out of its pin and leaves faster than it came */
+.leaflet-popup-content-wrapper { transform-origin: 50% calc(100% + 38px); animation: card-in .44s var(--pop) both; }
+.leaflet-popup-tip-container { animation: tip-in .2s .06s ease-out both; }
+.leaflet-fade-anim .leaflet-popup { transition: opacity .16s ease-in; }
+@keyframes card-in { from { opacity: 0; transform: scale(.88); } 40% { opacity: 1; } }
+@keyframes tip-in { from { opacity: 0; } }
+.card h2 { padding-right: 16px; font: 500 18px/24px 'Playfair Display', serif; }
+.card > p { color: var(--text-2); }
+.leaflet-container .card p { margin: 0; }
+.card dl { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 76px 1fr; gap: 8px 12px; font-size: 13px; }
+.card dt { color: var(--muted); }
+.card dd { font-variant-numeric: tabular-nums; }
+.soon-text { color: var(--red); }
 
-/* Zoom hint */
-#fc-map-app .wm-zoom-hint {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(27,58,107,0.88);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 5px 14px;
-  border-radius: 20px;
-  z-index: 1000;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  white-space: nowrap;
-}
-#fc-map-app .wm-zoom-hint.visible { opacity: 1; }
+/* Panel */
+.panel { padding: 24px 20px; overflow-y: auto; background: var(--card); display: flex; flex-direction: column; }
+.count { font: 500 48px/48px 'Playfair Display', serif; font-variant-numeric: lining-nums tabular-nums; }
+.count-label { margin: 4px 0 24px; color: var(--text-2); }
+.field { margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 4px; font-size: 13px; color: var(--text-2); }
+.field input, .field select { width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); appearance: none; -webkit-appearance: none; transition: border-color .16s var(--ease), background-color .16s var(--ease); }
+.field input::placeholder { color: var(--muted); }
+.field input:hover, .field select:hover { border-color: rgba(23,33,58,.28); }
+.field input:focus, .field select:focus { background: var(--card); }
+.field select { cursor: pointer; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23697186' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+#reset { height: 36px; margin-top: 4px; flex-shrink: 0; border: 0; border-radius: 8px; background: var(--sea); color: #fff; font-weight: 500; cursor: pointer; transition: background-color .16s var(--ease), color .16s var(--ease), transform .44s var(--pop); }
+#reset:hover { background: var(--lit); }
+#reset:active { transform: scale(.97); transition-duration: .08s; }
+#reset:disabled { background: var(--raised); color: var(--muted); cursor: default; transform: none; }
 
-/* ── Popup ─────────────────────────────────────────────── */
-#fc-map-app .wm-popup {
-  font-family: var(--font);
-  min-width: 220px;
-}
-#fc-map-app .wm-popup-name {
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--navy);
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-#fc-map-app .wm-popup-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
-  color: var(--text-lt);
-  margin-bottom: 3px;
-  gap: 8px;
-}
-#fc-map-app .wm-popup-row span:last-child {
-  font-weight: 600;
-  color: var(--text);
-  text-align: right;
-}
-#fc-map-app .wm-popup-tag {
-  display: inline-block;
-  background: var(--navy-pale);
-  color: var(--navy-mid);
-  border-radius: 4px;
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 7px;
-  margin-top: 6px;
-}
-#fc-map-app .wm-popup-expiry {
-  font-size: 10.5px;
-  color: var(--text-lt);
-  margin-top: 4px;
-}
+/* Table */
+.list { border-top: 1px solid var(--line); }
+.list-bar { height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; background: var(--raised); border-block: 1px solid var(--line); }
+th button { width: 100%; height: 36px; padding: 0 12px; border: 0; background: none; text-align: left; font-size: 13px; font-weight: 400; color: var(--text-2); white-space: nowrap; cursor: pointer; transition: color .16s var(--ease); }
+th button:hover, th[aria-sort] button { color: var(--text); }
+th button:focus-visible { outline-offset: -2px; }
+th[aria-sort=ascending] button::after { content: ' ↑'; }
+th[aria-sort=descending] button::after { content: ' ↓'; }
+td { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child button, td:first-child { padding-left: 24px; }
+td:last-child { padding-right: 24px; }
+td.id { font: 400 13px/20px 'DM Mono', monospace; color: var(--text-2); }
+td.dim { color: var(--text-2); }
+td .seal { display: inline-block; vertical-align: middle; margin: -8px 4px -8px -8px; }
+td .seal .core, .card .seal .core { fill: var(--sea); }
+td .seal.soon .core { fill: var(--red); }
+tbody tr { cursor: pointer; transition: background-color .14s var(--ease); }
+tbody tr:hover { background: var(--raised); }
+tbody tr:focus-visible { outline-offset: -2px; }
+tbody tr:active { background: rgba(23,33,58,.1); transition-duration: 0s; }
+tbody tr.sel { background: #f6eed9; }
+tbody.fresh { animation: settle .3s var(--ease); }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+.empty { height: 96px; text-align: center; color: var(--text-2); cursor: default; }
+.pages { display: flex; justify-content: center; gap: 4px; padding: 16px; }
+.pages span { align-self: center; color: var(--muted); }
+.pages button { min-width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color .16s var(--ease), transform .44s var(--pop); }
+.pages button:active:not(:disabled) { transform: scale(.94); transition-duration: .08s; }
+.pages button:hover:not(:disabled) { background: var(--raised); }
+.pages button[aria-current] { background: var(--sea); color: #fff; }
+.pages button:disabled { color: var(--muted); opacity: .5; cursor: default; }
 
-/* Leaflet popup override */
-#fc-map-app .leaflet-popup-content-wrapper {
-  border-radius: 8px;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--grey-200);
+@media (max-width: 1100px) { .c-products { display: none; } }
+@media (max-width: 800px) {
+  .top { padding: 0 16px; gap: 16px; }
+  .top p { display: none; }
+  .top a { margin-left: auto; white-space: nowrap; }
+  .top h1 { font-size: 18px; }
+  .stage { display: block; height: auto; }
+  #map { height: 380px; }
+  .leaflet-container .leaflet-popup-content { width: 232px !important; margin: 16px; }
+  .legend { position: static; width: auto; border-radius: 0; border-width: 1px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .field input, .field select { height: 44px; font-size: 16px; }
+  .field select { background-position: right 12px center; }
+  #reset { height: 44px; }
+  .list-bar { padding: 0 16px; }
+  .c-id, .c-city, .c-industry, .c-years { display: none; }
+  td { white-space: normal; padding: 12px 8px; }
+  th button { padding: 0 8px; }
+  th:first-child button, td:first-child, .c-name button, td.c-name { padding-left: 16px; }
+  .pages button { min-width: 40px; height: 40px; }
 }
-#fc-map-app .leaflet-popup-content {
-  margin: 14px 16px;
-}
-
-/* Custom marker cluster */
-.fc-cluster {
-  background: rgba(27,58,107,0.15);
-  border-radius: 50%;
-}
-.fc-cluster div {
-  background: var(--navy, #1B3A6B);
-  color: #fff;
-  border-radius: 50%;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ── Sidebar ───────────────────────────────────────────── */
-#fc-map-app .wm-sidebar {
-  width: 260px;
-  flex-shrink: 0;
-  background: var(--white);
-  border-left: 1px solid var(--grey-200);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* KPI block */
-#fc-map-app .wm-kpi {
-  background: var(--navy);
-  padding: 20px 20px 18px;
-  text-align: center;
-  flex-shrink: 0;
-}
-#fc-map-app .wm-kpi-number {
-  font-family: var(--font-serif);
-  font-size: 44px;
-  color: var(--gold);
-  line-height: 1;
-  display: block;
-}
-#fc-map-app .wm-kpi-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
-  margin-top: 4px;
-  display: block;
-}
-#fc-map-app .wm-kpi-sub {
-  font-size: 11px;
-  color: rgba(255,255,255,0.4);
-  margin-top: 3px;
-}
-
-/* Filter section */
-#fc-map-app .wm-filters {
-  padding: 16px;
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-#fc-map-app .wm-filter-hint {
-  font-size: 11px;
-  color: var(--text-lt);
-  font-style: italic;
-  line-height: 1.4;
-}
-#fc-map-app .wm-filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-#fc-map-app .wm-filter-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--text-lt);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-#fc-map-app .wm-filter-select,
-#fc-map-app .wm-filter-input {
-  width: 100%;
-  background: var(--off-white);
-  border: 1px solid var(--grey-200);
-  border-radius: var(--radius);
-  padding: 7px 10px;
-  font-family: var(--font);
-  font-size: 12.5px;
-  color: var(--text);
-  appearance: none;
-  -webkit-appearance: none;
-  outline: none;
-  transition: var(--transition);
-  cursor: pointer;
-}
-#fc-map-app .wm-filter-select-box {
-  position: relative;
-}
-#fc-map-app .wm-filter-select-box::after {
-  content: '›';
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  color: var(--grey-500);
-  font-size: 13px;
-  pointer-events: none;
-}
-#fc-map-app .wm-filter-select:focus,
-#fc-map-app .wm-filter-input:focus {
-  border-color: var(--navy-mid);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(27,58,107,0.08);
-}
-
-/* Reset btn */
-#fc-map-app .wm-reset-btn {
-  display: block;
-  width: 100%;
-  background: var(--navy);
-  color: var(--white);
-  border: none;
-  border-radius: var(--radius);
-  padding: 9px;
-  font-family: var(--font);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  letter-spacing: 0.04em;
-  transition: var(--transition);
-}
-#fc-map-app .wm-reset-btn:hover {
-  background: var(--navy-dark);
-}
-
-/* ── Table section ─────────────────────────────────────── */
-#fc-map-app .wm-table-section {
-  border-top: 2px solid var(--grey-100);
-  background: var(--white);
-}
-#fc-map-app .wm-table-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px 8px;
-  background: var(--off-white);
-  border-bottom: 1px solid var(--grey-200);
-}
-#fc-map-app .wm-table-count {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-lt);
-}
-#fc-map-app .wm-table-count strong {
-  color: var(--navy);
-}
-#fc-map-app .wm-table-box {
-  overflow-x: auto;
-}
-#fc-map-app table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-#fc-map-app thead tr {
-  background: var(--navy);
-}
-#fc-map-app thead th {
-  padding: 10px 14px;
-  text-align: left;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--white);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
-#fc-map-app thead th:hover { background: var(--navy-mid); }
-#fc-map-app thead th.sort-asc::after  { content: ' ↑'; opacity: 0.7; }
-#fc-map-app thead th.sort-desc::after { content: ' ↓'; opacity: 0.7; }
-#fc-map-app tbody tr {
-  border-bottom: 1px solid var(--grey-100);
-  cursor: pointer;
-  transition: background 0.12s;
-}
-#fc-map-app tbody tr:hover { background: var(--navy-pale); }
-#fc-map-app tbody tr.active-row { background: var(--gold-lt); }
-#fc-map-app tbody td {
-  padding: 9px 14px;
-  color: var(--text);
-  vertical-align: middle;
-}
-#fc-map-app .td-id {
-  font-weight: 700;
-  color: var(--gold);
-  white-space: nowrap;
-}
-#fc-map-app .td-expiry-soon { color: #c0392b; font-weight: 600; }
-#fc-map-app .td-products {
-  max-width: 200px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── Pagination ────────────────────────────────────────── */
-#fc-map-app .wm-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--grey-100);
-  flex-wrap: wrap;
-}
-#fc-map-app .wm-page-btn {
-  border: 1px solid var(--grey-200);
-  background: var(--white);
-  border-radius: 5px;
-  padding: 5px 10px;
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  transition: var(--transition);
-  min-width: 34px;
-  text-align: center;
-}
-#fc-map-app .wm-page-btn:hover { border-color: var(--navy); color: var(--navy); }
-#fc-map-app .wm-page-btn.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-}
-#fc-map-app .wm-page-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-/* ── Scrollbar ─────────────────────────────────────────── */
-#fc-map-app ::-webkit-scrollbar { width: 5px; height: 5px; }
-#fc-map-app ::-webkit-scrollbar-track { background: transparent; }
-#fc-map-app ::-webkit-scrollbar-thumb { background: var(--grey-300); border-radius: 3px; }
-
-/* ── Kill Leaflet default divIcon box (must be global, not scoped) ── */
-</style>
-<style>
-@media (max-width: 768px) {
-  #fc-map-app .wm-header { padding: 0 14px; }
-  #fc-map-app .wm-header-kpi, #fc-map-app .wm-kpi { display: none; }
-  #fc-map-app .wm-body { flex-direction: column; height: auto; }
-  #fc-map-app .wm-map-box { flex: none; height: 360px; }
-  #fc-map-app .wm-sidebar { width: 100%; }
-  #fc-map-app .wm-legend { bottom: 22px; left: 8px; padding: 8px 10px; }
-}
-.wm-continent-label-icon {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  width: auto !important;
-  height: auto !important;
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<header class="top">
+  <h1>Certified facility map</h1>
+  <p>Demo with fictional facilities</p>
+  <a href="index.html">Back to portfolio</a>
+</header>
 
-<div id="fc-map-app">
+<main>
+  <div class="stage">
+    <div class="map-box" id="map-box">
+      <div id="map" aria-label="Map of certified facilities"></div>
+      <ul class="legend" id="legend" aria-label="What the pins mean"></ul>
+    </div>
 
-  <!-- Header -->
-  <div class="wm-header">
-    <div class="wm-logo">
-      <span class="wm-logo-mark">CertAtlas</span>
-      <div class="wm-logo-sep"></div>
-      <span class="wm-title">Certified Facility Map</span>
-    </div>
-    <div class="wm-header-kpi">
-      <span class="kpi-num" id="hdr-kpi">—</span>
-      <span class="kpi-label">Certified Facilities</span>
-    </div>
+    <form class="panel" id="filters">
+      <div class="count" id="count" aria-hidden="true">0</div>
+      <p class="count-label" id="count-label">certified facilities</p>
+      <div class="field"><label for="f-id">Facility ID</label><input id="f-id" type="text" inputmode="numeric" placeholder="10032" autocomplete="off"/></div>
+      <div class="field"><label for="f-name">Facility name</label><input id="f-name" type="text" placeholder="Search" autocomplete="off"/></div>
+      <div class="field"><label for="f-country">Country or region</label><select id="f-country"><option value="">All countries</option></select></div>
+      <div class="field"><label for="f-industry">Industry</label><select id="f-industry"><option value="">All industries</option></select></div>
+      <div class="field"><label for="f-products">Products</label><input id="f-products" type="text" placeholder="Search" autocomplete="off"/></div>
+      <button id="reset" type="reset" disabled>Reset filters</button>
+    </form>
   </div>
 
-  <!-- Body: map + sidebar -->
-  <div class="wm-body">
-
-    <!-- Map -->
-    <div class="wm-map-box">
-      <div id="wm-map"></div>
-      <div class="wm-legend" id="wm-legend">
-        <div class="wm-legend-title">Certified Facility</div>
-        <div class="wm-legend-row"><div class="wm-legend-swatch" style="background:#1B3A6B;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div><span class="wm-legend-label">Active</span></div>
-        <div class="wm-legend-row"><div class="wm-legend-swatch" style="background:#E8B84B;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div><span class="wm-legend-label">✦ 5+ Years Certified</span></div>
-        <div class="wm-legend-row"><div class="wm-legend-swatch" style="background:#C9922A;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div><span class="wm-legend-label">⭐ 10+ Years Certified</span></div>
-        <div class="wm-legend-row"><div class="wm-legend-swatch" style="background:#8B6914;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div><span class="wm-legend-label">🏆 20+ Years Certified</span></div>
-        <div class="wm-legend-row"><div class="wm-legend-swatch" style="background:#E74C3C;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div><span class="wm-legend-label">⚠ Expiring within 90 days</span></div>
-      </div>
-      <div class="wm-zoom-hint" id="wm-zoom-hint">Click a cluster to zoom in</div>
-    </div>
-
-    <!-- Sidebar -->
-    <div class="wm-sidebar">
-      <div class="wm-kpi">
-        <span class="wm-kpi-number" id="sb-kpi">—</span>
-        <span class="wm-kpi-label">Certified Facilities</span>
-        <div class="wm-kpi-sub" id="sb-filter-note"></div>
-      </div>
-      <div class="wm-filters">
-        <p class="wm-filter-hint">Use filters to narrow your search.</p>
-
-        <div class="wm-filter-group">
-          <label class="wm-filter-label">Facility ID</label>
-          <input class="wm-filter-input" id="f-facilityid" type="text" placeholder="e.g. 10032"/>
-        </div>
-
-        <div class="wm-filter-group">
-          <label class="wm-filter-label">Facility Name</label>
-          <input class="wm-filter-input" id="f-name" type="text" placeholder="Search name…"/>
-        </div>
-
-        <div class="wm-filter-group">
-          <label class="wm-filter-label">Country / Region</label>
-          <div class="wm-filter-select-box">
-            <select class="wm-filter-select" id="f-country">
-              <option value="">All Countries</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="wm-filter-group">
-          <label class="wm-filter-label">Industry</label>
-          <div class="wm-filter-select-box">
-            <select class="wm-filter-select" id="f-industry">
-              <option value="">All Industries</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="wm-filter-group">
-          <label class="wm-filter-label">Products</label>
-          <input class="wm-filter-input" id="f-products" type="text" placeholder="Search products…"/>
-        </div>
-
-        <button class="wm-reset-btn" id="reset-btn">Reset Filters</button>
-      </div>
-    </div>
-
-  </div><!-- /wm-body -->
-
-  <!-- Table -->
-  <div class="wm-table-section">
-    <div class="wm-table-bar">
-      <span class="wm-table-count">Showing <strong id="tbl-count">0</strong> facilities</span>
-    </div>
-    <div class="wm-table-box">
-      <table id="wm-table">
-        <thead>
-          <tr>
-            <th data-col="facility_id">Facility ID</th>
-            <th data-col="facility_name">Facility Name</th>
-            <th data-col="city">City</th>
-            <th data-col="country">Country</th>
-            <th data-col="certification_expiration">Cert. Expiry</th>
-            <th data-col="industry">Industry</th>
-            <th data-col="products">Products</th>
-            <th data-col="years_certified">Years Certified</th>
-          </tr>
-        </thead>
-        <tbody id="wm-tbody"></tbody>
+  <section class="list" aria-label="Facility list">
+    <div class="list-bar"><span id="shown" role="status"></span></div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th class="c-id" data-col="facility_id"><button>Facility ID</button></th>
+          <th class="c-name" data-col="facility_name"><button>Name</button></th>
+          <th class="c-city" data-col="city"><button>City</button></th>
+          <th data-col="country"><button>Country</button></th>
+          <th data-col="certification_expiration"><button>Certificate expires</button></th>
+          <th class="c-industry" data-col="industry"><button>Industry</button></th>
+          <th class="c-products" data-col="products"><button>Products</button></th>
+          <th class="c-years" data-col="years_certified"><button>Certified for</button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
       </table>
     </div>
-    <div class="wm-pagination" id="wm-pagination"></div>
-  </div>
+    <nav class="pages" id="pages" aria-label="Pages"></nav>
+  </section>
+</main>
 
-</div><!-- /fc-map-app -->
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="world-countries.js"></script>
+<script src="country-names.js"></script>
 <script>
-// ═══════════════════════════════════════════════════════
-//  FALLBACK DATA (synthetic — used when the API is unreachable)
-// ═══════════════════════════════════════════════════════
-const FACILITIES_URL = '/api/certified-facilities'; // Live DB via Flask
+const FACILITIES_URL = '/api/certified-facilities'; // Live database through Flask
 
+// Fictional data, used when the API is not there
 const MOCK_FACILITIES = [
-  {facility_id:"95319", facility_name:"Star Textiles Corp.", city:"Dongguan", country:"China", lat:34.33, lon:102.79, certification_expiration:"2027-09-06", industry:"Accessories", products:"Bags, belts, headwear", years_certified:7},
-  {facility_id:"65642", facility_name:"Sunrise Garments Group", city:"Dongguan", country:"China", lat:37.24, lon:105.65, certification_expiration:"2028-03-31", industry:"Accessories", products:"Bags, belts, headwear", years_certified:9},
-  {facility_id:"16105", facility_name:"Royal Apparel Ltd.", city:"Semarang", country:"Indonesia", lat:-2.90, lon:118.20, certification_expiration:"2027-09-19", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:3},
-  {facility_id:"71027", facility_name:"Lotus Manufacturing Inc.", city:"Semarang", country:"Indonesia", lat:-3.50, lon:119.47, certification_expiration:"2026-08-22", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:10},
-  {facility_id:"47740", facility_name:"Star Industries Corp.", city:"Phnom Penh", country:"Cambodia", lat:12.66, lon:103.22, certification_expiration:"2027-08-06", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:9},
-  {facility_id:"97584", facility_name:"Northern Footwear Co., Ltd.", city:"Foshan", country:"China", lat:36.45, lon:106.59, certification_expiration:"2027-01-23", industry:"Accessories", products:"Bags, belts, headwear", years_certified:4},
-  {facility_id:"22267", facility_name:"Emerald Garments Manufacturing Co.", city:"Villanueva", country:"Honduras", lat:16.02, lon:-88.40, certification_expiration:"2027-04-11", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:1},
-  {facility_id:"60566", facility_name:"Horizon Outerwear Inc.", city:"Addis Ababa", country:"Ethiopia", lat:11.30, lon:39.78, certification_expiration:"2027-07-07", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:3},
-  {facility_id:"98630", facility_name:"Grand Home Textiles Industries Ltd.", city:"Biyagama", country:"Sri Lanka", lat:9.39, lon:80.26, certification_expiration:"2028-03-02", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:2},
-  {facility_id:"67753", facility_name:"Blue River Garments Ltd.", city:"Foshan", country:"China", lat:32.76, lon:102.50, certification_expiration:"2027-07-09", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
-  {facility_id:"19216", facility_name:"Crescent Home Textiles Co., Ltd.", city:"Tangier", country:"Morocco", lat:30.04, lon:-8.34, certification_expiration:"2027-12-26", industry:"Accessories", products:"Bags, belts, headwear", years_certified:2},
-  {facility_id:"36897", facility_name:"Silverline Denim Co., Ltd.", city:"Choloma", country:"Honduras", lat:13.43, lon:-85.98, certification_expiration:"2027-05-13", industry:"Accessories", products:"Bags, belts, headwear", years_certified:7},
-  {facility_id:"44224", facility_name:"Evergreen Industries Manufacturing Co.", city:"Noida", country:"India", lat:22.36, lon:78.16, certification_expiration:"2027-05-28", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:2},
-  {facility_id:"35578", facility_name:"Sunrise Home Textiles Manufacturing Co.", city:"Kuala Lumpur", country:"Malaysia", lat:5.72, lon:100.40, certification_expiration:"2027-03-19", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:6},
-  {facility_id:"60926", facility_name:"Evergreen Accessories Co., Ltd.", city:"Bago", country:"Myanmar", lat:23.85, lon:95.57, certification_expiration:"2027-06-08", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:7},
-  {facility_id:"30435", facility_name:"Northern Accessories Inc.", city:"Jakarta", country:"Indonesia", lat:-4.93, lon:120.35, certification_expiration:"2026-10-07", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:4},
-  {facility_id:"35533", facility_name:"Harmony Footwear Manufacturing Co.", city:"Istanbul", country:"Turkey", lat:37.76, lon:34.16, certification_expiration:"2026-09-01", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:7},
-  {facility_id:"56371", facility_name:"Harmony Apparel Industries Ltd.", city:"Aguascalientes", country:"Mexico", lat:25.24, lon:-100.61, certification_expiration:"2027-01-19", industry:"Accessories", products:"Bags, belts, headwear", years_certified:2},
-  {facility_id:"67688", facility_name:"Grand Denim Co., Ltd.", city:"Yangon", country:"Myanmar", lat:23.28, lon:94.15, certification_expiration:"2028-02-25", industry:"Accessories", products:"Bags, belts, headwear", years_certified:1},
-  {facility_id:"79563", facility_name:"Star Accessories Group", city:"Jakarta", country:"Indonesia", lat:-3.76, lon:116.88, certification_expiration:"2026-10-17", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:8},
-  {facility_id:"18305", facility_name:"Delta Apparel Manufacturing Co.", city:"Chattogram", country:"Bangladesh", lat:24.66, lon:90.16, certification_expiration:"2028-04-21", industry:"Accessories", products:"Bags, belts, headwear", years_certified:9},
-  {facility_id:"36553", facility_name:"Grand Fashion Group", city:"Denizli", country:"Turkey", lat:37.11, lon:34.91, certification_expiration:"2027-08-01", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:1},
-  {facility_id:"62200", facility_name:"Sunrise Industries Co., Ltd.", city:"Addis Ababa", country:"Ethiopia", lat:7.41, lon:40.16, certification_expiration:"2027-11-03", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:15},
-  {facility_id:"51749", facility_name:"Lotus Knitwear Inc.", city:"Dongguan", country:"China", lat:34.19, lon:104.79, certification_expiration:"2026-10-12", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:2},
-  {facility_id:"39957", facility_name:"Evergreen Garments Manufacturing Co.", city:"Managua", country:"Nicaragua", lat:11.73, lon:-87.50, certification_expiration:"2028-01-21", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:11},
-  {facility_id:"29577", facility_name:"Horizon Fashion Corp.", city:"Mumbai", country:"India", lat:20.97, lon:77.14, certification_expiration:"2027-09-11", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
-  {facility_id:"82491", facility_name:"Emerald Apparel Inc.", city:"Chattogram", country:"Bangladesh", lat:21.42, lon:91.45, certification_expiration:"2027-11-03", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
-  {facility_id:"12416", facility_name:"Prime Apparel Co., Ltd.", city:"Colombo", country:"Sri Lanka", lat:7.97, lon:79.53, certification_expiration:"2027-08-07", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
-  {facility_id:"61522", facility_name:"Northern Denim Manufacturing Co.", city:"Managua", country:"Nicaragua", lat:15.31, lon:-85.99, certification_expiration:"2026-11-29", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:12},
-  {facility_id:"27015", facility_name:"Crescent Apparel Manufacturing Co.", city:"Qingdao", country:"China", lat:33.32, lon:102.92, certification_expiration:"2028-01-25", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:12},
-  {facility_id:"14515", facility_name:"Delta Sportswear Ltd.", city:"Managua", country:"Nicaragua", lat:12.18, lon:-87.69, certification_expiration:"2027-03-28", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
-  {facility_id:"10648", facility_name:"Sunrise Denim Manufacturing Co.", city:"Suzhou", country:"China", lat:34.50, lon:102.71, certification_expiration:"2027-01-15", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:9},
-  {facility_id:"86753", facility_name:"Liberty Knitwear Co., Ltd.", city:"Soyapango", country:"El Salvador", lat:15.12, lon:-87.80, certification_expiration:"2027-10-10", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
-  {facility_id:"99508", facility_name:"Golden Accessories Group", city:"San Salvador", country:"El Salvador", lat:11.46, lon:-90.73, certification_expiration:"2027-07-21", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
-  {facility_id:"72109", facility_name:"Horizon Denim Co., Ltd.", city:"Da Nang", country:"Vietnam", lat:14.67, lon:109.28, certification_expiration:"2027-08-05", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:6},
-  {facility_id:"99613", facility_name:"Royal Garments Corp.", city:"Hanoi", country:"Vietnam", lat:13.89, lon:106.24, certification_expiration:"2026-12-31", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:1},
-  {facility_id:"27490", facility_name:"Unity Home Textiles Group", city:"Qingdao", country:"China", lat:33.84, lon:105.86, certification_expiration:"2027-03-05", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:5},
-  {facility_id:"25532", facility_name:"Emerald Outerwear Corp.", city:"Los Angeles", country:"USA", lat:38.86, lon:-100.67, certification_expiration:"2028-05-02", industry:"Accessories", products:"Bags, belts, headwear", years_certified:3},
-  {facility_id:"60704", facility_name:"Grand Outerwear Inc.", city:"Taichung", country:"Taiwan", lat:24.11, lon:119.21, certification_expiration:"2028-04-26", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:6},
-  {facility_id:"24768", facility_name:"Liberty Denim Inc.", city:"Samut Prakan", country:"Thailand", lat:17.89, lon:100.83, certification_expiration:"2027-05-20", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
-  {facility_id:"11536", facility_name:"Summit Knitwear Industries Ltd.", city:"Torreon", country:"Mexico", lat:22.96, lon:-103.04, certification_expiration:"2028-01-22", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:7},
-  {facility_id:"92692", facility_name:"Lotus Apparel Manufacturing Co.", city:"Chattogram", country:"Bangladesh", lat:24.80, lon:88.15, certification_expiration:"2026-11-15", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
-  {facility_id:"41282", facility_name:"Prime Footwear Industries Ltd.", city:"Hai Phong", country:"Vietnam", lat:14.10, lon:108.72, certification_expiration:"2027-12-09", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
-  {facility_id:"69373", facility_name:"Northern Denim Ltd.", city:"Aguascalientes", country:"Mexico", lat:21.80, lon:-104.04, certification_expiration:"2027-05-12", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:9},
-  {facility_id:"84660", facility_name:"Crescent Fashion Manufacturing Co.", city:"Qingdao", country:"China", lat:34.41, lon:106.23, certification_expiration:"2028-05-16", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:12},
-  {facility_id:"75292", facility_name:"Star Manufacturing Co., Ltd.", city:"Hanoi", country:"Vietnam", lat:16.93, lon:108.15, certification_expiration:"2028-05-18", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:15},
-  {facility_id:"94849", facility_name:"Summit Industries Industries Ltd.", city:"Cairo", country:"Egypt", lat:27.06, lon:28.50, certification_expiration:"2026-12-18", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:9},
-  {facility_id:"49817", facility_name:"Pacific Accessories Industries Ltd.", city:"Soyapango", country:"El Salvador", lat:14.79, lon:-90.84, certification_expiration:"2027-10-06", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:3},
-  {facility_id:"88782", facility_name:"Prime Knitwear Manufacturing Co.", city:"Ningbo", country:"China", lat:37.48, lon:103.89, certification_expiration:"2026-11-23", industry:"Accessories", products:"Bags, belts, headwear", years_certified:18},
+  {facility_id:"95319", facility_name:"Star Textiles Corp.", city:"Dongguan", country:"China", lat:23.00, lon:113.72, certification_expiration:"2027-09-06", industry:"Accessories", products:"Bags, belts, headwear", years_certified:7},
+  {facility_id:"65642", facility_name:"Sunrise Garments Group", city:"Dongguan", country:"China", lat:23.04, lon:113.71, certification_expiration:"2028-03-31", industry:"Accessories", products:"Bags, belts, headwear", years_certified:9},
+  {facility_id:"16105", facility_name:"Royal Apparel Ltd.", city:"Semarang", country:"Indonesia", lat:-7.05, lon:110.41, certification_expiration:"2027-09-19", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:3},
+  {facility_id:"71027", facility_name:"Lotus Manufacturing Inc.", city:"Semarang", country:"Indonesia", lat:-7.09, lon:110.42, certification_expiration:"2026-08-22", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:10},
+  {facility_id:"47740", facility_name:"Star Industries Corp.", city:"Phnom Penh", country:"Cambodia", lat:11.51, lon:104.91, certification_expiration:"2027-08-06", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:9},
+  {facility_id:"97584", facility_name:"Northern Footwear Co., Ltd.", city:"Foshan", country:"China", lat:22.98, lon:113.08, certification_expiration:"2027-01-23", industry:"Accessories", products:"Bags, belts, headwear", years_certified:4},
+  {facility_id:"22267", facility_name:"Emerald Garments Manufacturing Co.", city:"Villanueva", country:"Honduras", lat:15.31, lon:-87.97, certification_expiration:"2027-04-11", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:1},
+  {facility_id:"60566", facility_name:"Horizon Outerwear Inc.", city:"Addis Ababa", country:"Ethiopia", lat:8.99, lon:38.71, certification_expiration:"2027-07-07", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:3},
+  {facility_id:"98630", facility_name:"Grand Home Textiles Industries Ltd.", city:"Biyagama", country:"Sri Lanka", lat:6.95, lon:80.03, certification_expiration:"2028-03-02", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:2},
+  {facility_id:"67753", facility_name:"Blue River Garments Ltd.", city:"Foshan", country:"China", lat:23.03, lon:113.11, certification_expiration:"2027-07-09", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
+  {facility_id:"19216", facility_name:"Crescent Home Textiles Co., Ltd.", city:"Tangier", country:"Morocco", lat:35.77, lon:-5.85, certification_expiration:"2027-12-26", industry:"Accessories", products:"Bags, belts, headwear", years_certified:2},
+  {facility_id:"36897", facility_name:"Silverline Denim Co., Ltd.", city:"Choloma", country:"Honduras", lat:15.65, lon:-87.97, certification_expiration:"2027-05-13", industry:"Accessories", products:"Bags, belts, headwear", years_certified:7},
+  {facility_id:"44224", facility_name:"Evergreen Industries Manufacturing Co.", city:"Noida", country:"India", lat:28.53, lon:77.28, certification_expiration:"2027-05-28", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:2},
+  {facility_id:"35578", facility_name:"Sunrise Home Textiles Manufacturing Co.", city:"Kuala Lumpur", country:"Malaysia", lat:3.12, lon:101.72, certification_expiration:"2027-03-19", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:6},
+  {facility_id:"60926", facility_name:"Evergreen Accessories Co., Ltd.", city:"Bago", country:"Myanmar", lat:17.31, lon:96.49, certification_expiration:"2027-06-08", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:7},
+  {facility_id:"30435", facility_name:"Northern Accessories Inc.", city:"Jakarta", country:"Indonesia", lat:-6.24, lon:106.84, certification_expiration:"2026-10-07", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:4},
+  {facility_id:"35533", facility_name:"Harmony Footwear Manufacturing Co.", city:"Istanbul", country:"Turkey", lat:41.05, lon:28.86, certification_expiration:"2026-09-01", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:7},
+  {facility_id:"56371", facility_name:"Harmony Apparel Industries Ltd.", city:"Aguascalientes", country:"Mexico", lat:21.84, lon:-102.32, certification_expiration:"2027-01-19", industry:"Accessories", products:"Bags, belts, headwear", years_certified:2},
+  {facility_id:"67688", facility_name:"Grand Denim Co., Ltd.", city:"Yangon", country:"Myanmar", lat:16.86, lon:96.16, certification_expiration:"2028-02-25", industry:"Accessories", products:"Bags, belts, headwear", years_certified:1},
+  {facility_id:"79563", facility_name:"Star Accessories Group", city:"Jakarta", country:"Indonesia", lat:-6.27, lon:106.86, certification_expiration:"2026-10-17", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:8},
+  {facility_id:"18305", facility_name:"Delta Apparel Manufacturing Co.", city:"Chattogram", country:"Bangladesh", lat:22.40, lon:91.83, certification_expiration:"2028-04-21", industry:"Accessories", products:"Bags, belts, headwear", years_certified:9},
+  {facility_id:"36553", facility_name:"Grand Fashion Group", city:"Denizli", country:"Turkey", lat:37.81, lon:29.11, certification_expiration:"2027-08-01", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:1},
+  {facility_id:"62200", facility_name:"Sunrise Industries Co., Ltd.", city:"Addis Ababa", country:"Ethiopia", lat:9.00, lon:38.75, certification_expiration:"2027-11-03", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:20},
+  {facility_id:"51749", facility_name:"Lotus Knitwear Inc.", city:"Dongguan", country:"China", lat:23.02, lon:113.79, certification_expiration:"2026-10-12", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:2},
+  {facility_id:"39957", facility_name:"Evergreen Garments Manufacturing Co.", city:"Managua", country:"Nicaragua", lat:12.12, lon:-86.27, certification_expiration:"2028-01-21", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:11},
+  {facility_id:"29577", facility_name:"Horizon Fashion Corp.", city:"Mumbai", country:"India", lat:19.15, lon:72.91, certification_expiration:"2027-09-11", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
+  {facility_id:"82491", facility_name:"Emerald Apparel Inc.", city:"Chattogram", country:"Bangladesh", lat:22.39, lon:91.88, certification_expiration:"2027-11-03", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
+  {facility_id:"12416", facility_name:"Prime Apparel Co., Ltd.", city:"Colombo", country:"Sri Lanka", lat:6.90, lon:79.90, certification_expiration:"2027-08-07", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
+  {facility_id:"61522", facility_name:"Northern Denim Manufacturing Co.", city:"Managua", country:"Nicaragua", lat:12.05, lon:-86.23, certification_expiration:"2026-11-29", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:12},
+  {facility_id:"27015", facility_name:"Crescent Apparel Manufacturing Co.", city:"Qingdao", country:"China", lat:36.18, lon:120.36, certification_expiration:"2028-01-25", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:12},
+  {facility_id:"14515", facility_name:"Delta Sportswear Ltd.", city:"Managua", country:"Nicaragua", lat:12.14, lon:-86.27, certification_expiration:"2027-03-28", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:10},
+  {facility_id:"10648", facility_name:"Sunrise Denim Manufacturing Co.", city:"Suzhou", country:"China", lat:31.32, lon:120.60, certification_expiration:"2027-01-15", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:9},
+  {facility_id:"86753", facility_name:"Liberty Knitwear Co., Ltd.", city:"Soyapango", country:"El Salvador", lat:13.74, lon:-89.15, certification_expiration:"2027-10-10", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
+  {facility_id:"99508", facility_name:"Golden Accessories Group", city:"San Salvador", country:"El Salvador", lat:13.72, lon:-89.18, certification_expiration:"2027-07-21", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
+  {facility_id:"72109", facility_name:"Horizon Denim Co., Ltd.", city:"Da Nang", country:"Vietnam", lat:16.03, lon:108.17, certification_expiration:"2027-08-05", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:6},
+  {facility_id:"99613", facility_name:"Royal Garments Corp.", city:"Hanoi", country:"Vietnam", lat:20.99, lon:105.87, certification_expiration:"2026-12-31", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:1},
+  {facility_id:"27490", facility_name:"Unity Home Textiles Group", city:"Qingdao", country:"China", lat:36.16, lon:120.40, certification_expiration:"2027-03-05", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:5},
+  {facility_id:"25532", facility_name:"Emerald Outerwear Corp.", city:"Los Angeles", country:"USA", lat:34.08, lon:-118.26, certification_expiration:"2028-05-02", industry:"Accessories", products:"Bags, belts, headwear", years_certified:3},
+  {facility_id:"60704", facility_name:"Grand Outerwear Inc.", city:"Taichung", country:"Taiwan", lat:24.14, lon:120.72, certification_expiration:"2028-04-26", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:6},
+  {facility_id:"24768", facility_name:"Liberty Denim Inc.", city:"Samut Prakan", country:"Thailand", lat:13.57, lon:100.65, certification_expiration:"2027-05-20", industry:"Footwear", products:"Athletic shoes, casual footwear", years_certified:11},
+  {facility_id:"11536", facility_name:"Summit Knitwear Industries Ltd.", city:"Torreon", country:"Mexico", lat:25.51, lon:-103.45, certification_expiration:"2028-01-22", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:7},
+  {facility_id:"92692", facility_name:"Lotus Apparel Manufacturing Co.", city:"Chattogram", country:"Bangladesh", lat:22.36, lon:91.88, certification_expiration:"2026-11-15", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
+  {facility_id:"41282", facility_name:"Prime Footwear Industries Ltd.", city:"Hai Phong", country:"Vietnam", lat:20.82, lon:106.62, certification_expiration:"2027-12-09", industry:"Accessories", products:"Bags, belts, headwear", years_certified:14},
+  {facility_id:"69373", facility_name:"Northern Denim Ltd.", city:"Aguascalientes", country:"Mexico", lat:21.87, lon:-102.25, certification_expiration:"2027-05-12", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:9},
+  {facility_id:"84660", facility_name:"Crescent Fashion Manufacturing Co.", city:"Qingdao", country:"China", lat:36.11, lon:120.34, certification_expiration:"2028-05-16", industry:"Apparel", products:"T-shirts, polo shirts, knitwear", years_certified:12},
+  {facility_id:"75292", facility_name:"Star Manufacturing Co., Ltd.", city:"Hanoi", country:"Vietnam", lat:21.03, lon:105.89, certification_expiration:"2028-05-18", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:15},
+  {facility_id:"94849", facility_name:"Summit Industries Industries Ltd.", city:"Cairo", country:"Egypt", lat:30.07, lon:31.28, certification_expiration:"2026-12-18", industry:"Home Goods", products:"Towels, bedding, curtains", years_certified:9},
+  {facility_id:"49817", facility_name:"Pacific Accessories Industries Ltd.", city:"Soyapango", country:"El Salvador", lat:13.71, lon:-89.16, certification_expiration:"2027-10-06", industry:"Textiles", products:"Woven fabric, dyed yarn", years_certified:3},
+  {facility_id:"88782", facility_name:"Prime Knitwear Manufacturing Co.", city:"Ningbo", country:"China", lat:29.86, lon:121.54, certification_expiration:"2026-11-23", industry:"Accessories", products:"Bags, belts, headwear", years_certified:22},
 ];
 
-// ═══════════════════════════════════════════════════════
-//  APP STATE
-// ═══════════════════════════════════════════════════════
-let ALL_DATA = [];
-let FILTERED  = [];
-let sortCol   = null;
-let sortDir   = 1;
-let currentPage = 1;
-const PAGE_SIZE = 10;
-let markerLayer = null;
-
-// ═══════════════════════════════════════════════════════
-//  MAP INIT
-// ═══════════════════════════════════════════════════════
-const map = L.map('wm-map', {
-  center: [20, 20],
-  zoom: 2,
-  zoomControl: true,
-  attributionControl: true,
-  minZoom: 2,
-  maxZoom: 7,
-});
-
-// Country shapes come from world-countries.js on this site, so no outside map service or key is needed
-L.geoJSON(WORLD, {
-  interactive: false,
-  renderer: L.canvas({ padding: 0.5 }),
-  style: { fillColor: '#dfe5ee', fillOpacity: 1, color: '#aebbd0', weight: 0.8 },
-  attribution: 'Natural Earth'
-}).addTo(map);
-
-// ── Continent labels (visible at zoom < threshold) ────
-const CONTINENTS = [
-  { name: 'NORTH AMERICA', lat: 54,  lon: -105 },
-  { name: 'SOUTH AMERICA', lat: -14, lon:  -58 },
-  { name: 'EUROPE',        lat: 56,  lon:   15 },
-  { name: 'AFRICA',        lat:  3,  lon:   22 },
-  { name: 'ASIA',          lat: 47,  lon:   90 },
-  { name: 'MIDDLE EAST',   lat: 27,  lon:   46 },
-  { name: 'OCEANIA',       lat: -25, lon:  135 },
-];
-
-const continentLabelGroup = L.layerGroup();
-CONTINENTS.forEach(c => {
-  L.marker([c.lat, c.lon], {
-    icon: L.divIcon({
-      html: `<span style="
-        font-family:'DM Sans',sans-serif;
-        font-size:11px;
-        font-weight:700;
-        letter-spacing:0.18em;
-        color:rgba(27,58,107,0.42);
-        text-transform:uppercase;
-        white-space:nowrap;
-        pointer-events:none;
-        text-shadow:1px 1px 2px rgba(255,255,255,0.95),-1px -1px 2px rgba(255,255,255,0.95);
-        user-select:none;
-        display:inline-block;
-      ">${c.name}</span>`,
-      className: 'wm-continent-label-icon',
-      iconAnchor: [0, 8],
-    }),
-    interactive: false,
-    zIndexOffset: -1000,
-  }).addTo(continentLabelGroup);
-});
-continentLabelGroup.addTo(map);
-
-// ── Custom droplet marker icon ─────────────────────────
-function makeDropletIcon(color = '#1B3A6B', size = 28) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 32" width="${size}" height="${Math.round(size*32/24)}">
-    <path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z"
-      fill="${color}" stroke="white" stroke-width="1.5"/>
-    <circle cx="12" cy="8" r="3.5" fill="rgba(255,255,255,0.45)"/>
-  </svg>`;
-  return L.divIcon({
-    html: svg,
-    className: '',
-    iconSize: [size, Math.round(size*32/24)],
-    iconAnchor: [size/2, Math.round(size*32/24)],
-    popupAnchor: [0, -Math.round(size*32/24)]
-  });
-}
-
-const navyIcon = makeDropletIcon('#1B3A6B', 28);
-const goldIcon = makeDropletIcon('#C9922A', 32);
-
-// ── Cluster group ──────────────────────────────────────
-markerLayer = L.markerClusterGroup({
-  showCoverageOnHover: false,
-  maxClusterRadius: 50,
-  iconCreateFunction: function(cluster) {
-    const cnt = cluster.getChildCount();
-    const size = cnt > 100 ? 44 : cnt > 20 ? 36 : 30;
-    const inner = size - 10;
-    return L.divIcon({
-      html: `<div class="fc-cluster" style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;">
-               <div style="width:${inner}px;height:${inner}px;background:#1B3A6B;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:DM Sans,sans-serif;font-weight:700;font-size:${cnt>99?10:12}px;">${cnt}</div>
-             </div>`,
-      className: '',
-      iconSize: [size, size],
-      iconAnchor: [size/2, size/2]
-    });
-  }
-});
-
-// ── Markers always on — no choropleth ─────────────────
-map.addLayer(markerLayer);
-map.addLayer(continentLabelGroup);
-
-// Hide continent labels when zoomed in enough
-map.on('zoomend', () => {
-  const z = map.getZoom();
-  if (z >= 5) {
-    if (map.hasLayer(continentLabelGroup)) map.removeLayer(continentLabelGroup);
-  } else {
-    if (!map.hasLayer(continentLabelGroup)) map.addLayer(continentLabelGroup);
-  }
-});
-
-// ═══════════════════════════════════════════════════════
-//  DATA LOAD
-// ═══════════════════════════════════════════════════════
-async function loadData() {
-  try {
-    const r = await fetch(FACILITIES_URL);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    ALL_DATA = await r.json();
-    console.log(`✓ Loaded ${ALL_DATA.length} facilities`);
-  } catch(e) {
-    console.warn('API unavailable, using synthetic fallback data:', e);
-    // Demo dates are fictional: move any that have passed forward so the demo never shows lapsed certificates
-    const today = new Date().toISOString().slice(0, 10);
-    ALL_DATA = MOCK_FACILITIES.map(f => {
-      let d = f.certification_expiration;
-      while (d < today) d = (Number(d.slice(0, 4)) + 1) + d.slice(4);
-      return { ...f, certification_expiration: d };
-    });
-  }
-  populateFilters();
-  applyFilters();
-}
-
-// ═══════════════════════════════════════════════════════
-//  FILTERS
-// ═══════════════════════════════════════════════════════
-function populateFilters() {
-  const countries = [...new Set(ALL_DATA.map(f => f.country))].sort();
-  const industries = [...new Set(ALL_DATA.map(f => f.industry))].sort();
-
-  const fc = document.getElementById('f-country');
-  countries.forEach(c => {
-    const o = document.createElement('option');
-    o.value = c; o.textContent = c;
-    fc.appendChild(o);
-  });
-
-  const fi = document.getElementById('f-industry');
-  industries.forEach(i => {
-    const o = document.createElement('option');
-    o.value = i; o.textContent = i;
-    fi.appendChild(o);
-  });
-}
-
-function applyFilters() {
-  const facilityid   = document.getElementById('f-facilityid').value.trim().toLowerCase();
-  const name     = document.getElementById('f-name').value.trim().toLowerCase();
-  const country  = document.getElementById('f-country').value;
-  const industry = document.getElementById('f-industry').value;
-  const products = document.getElementById('f-products').value.trim().toLowerCase();
-
-  FILTERED = ALL_DATA.filter(f => {
-    if (facilityid   && !f.facility_id.toLowerCase().includes(facilityid))          return false;
-    if (name     && !f.facility_name.toLowerCase().includes(name))       return false;
-    if (country  && f.country !== country)                               return false;
-    if (industry && f.industry !== industry)                             return false;
-    if (products && !f.products.toLowerCase().includes(products))        return false;
-    return true;
-  });
-
-  if (sortCol) {
-    FILTERED.sort((a, b) => {
-      const av = (a[sortCol] || '').toString().toLowerCase();
-      const bv = (b[sortCol] || '').toString().toLowerCase();
-      return av < bv ? -sortDir : av > bv ? sortDir : 0;
-    });
-  }
-
-  currentPage = 1;
-  updateKPI();
-  renderMarkers();
-  renderTable();
-  renderPagination();
-}
-
-// ═══════════════════════════════════════════════════════
-//  KPI
-// ═══════════════════════════════════════════════════════
-function updateKPI() {
-  const n = FILTERED.length;
-  const total = ALL_DATA.length;
-  document.getElementById('hdr-kpi').textContent = n.toLocaleString();
-  document.getElementById('sb-kpi').textContent  = n.toLocaleString();
-  document.getElementById('tbl-count').textContent = n.toLocaleString();
-  const note = document.getElementById('sb-filter-note');
-  note.textContent = n < total ? `of ${total.toLocaleString()} total` : '';
-}
-
-// ═══════════════════════════════════════════════════════
-//  ISO COUNTRY CODE → FULL NAME
-// ═══════════════════════════════════════════════════════
+// The API sends two-letter codes
 const COUNTRY_NAMES = {
   AF:'Afghanistan',AL:'Albania',DZ:'Algeria',AR:'Argentina',AM:'Armenia',
   AU:'Australia',AT:'Austria',AZ:'Azerbaijan',BD:'Bangladesh',BY:'Belarus',
@@ -924,272 +316,439 @@ const COUNTRY_NAMES = {
   KG:'Kyrgyzstan',TJ:'Tajikistan',TM:'Turkmenistan',LA:'Laos',
 };
 
-function countryName(code) {
-  return COUNTRY_NAMES[code] || code;
+const $ = id => document.getElementById(id);
+const PAGE_SIZE = 10;
+const HOME = [[-14, -120], [46, 128]];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+let all = [], shown = [], page = 1, sortCol = null, sortDir = 1, selected = null;
+const markers = new Map();   // facility_id -> marker
+const lands = new Map();     // country name -> map shape
+
+// ── Facts about one facility ──
+const daysLeft = f => f.certification_expiration ? Math.round((new Date(f.certification_expiration) - Date.now()) / 864e5) : null;
+const isSoon = f => { const d = daysLeft(f); return d !== null && d <= 90; };
+const years = f => parseInt(f.years_certified) || 0;
+const rings = y => y >= 20 ? 3 : y >= 10 ? 2 : y >= 5 ? 1 : 0;
+const country = f => COUNTRY_NAMES[f.country] || f.country;
+const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const date = s => new Date(s).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+function seal(ringCount, soon, size = 36) {
+  const r = [8, 12, 16].slice(0, ringCount).map(r => `<circle class="ring" r="${r}"/>`).join('');
+  return `<svg class="seal${soon ? ' soon' : ''}" width="${size}" height="${size}" viewBox="-18 -18 36 36" aria-hidden="true">${r}<circle class="core" r="4.5"/></svg>`;
 }
 
-// ═══════════════════════════════════════════════════════
-//  PIN COLOR by status + years certified
-//  Priority: expiring (red) > 20yr (diamond) > 10yr (deep gold) > 5yr (gold) > default (navy)
-// ═══════════════════════════════════════════════════════
-function getPinColor(f) {
-  const days = daysUntilExpiry(f.certification_expiration);
-  if (days !== null && days <= 90)  return '#E74C3C'; // red  — expiring
-  const yrs = parseInt(f.years_certified) || 0;
-  if (yrs >= 20) return '#8B6914'; // deep bronze — 20+ years
-  if (yrs >= 10) return '#C9922A'; // gold        — 10+ years
-  if (yrs >= 5)  return '#E8B84B'; // light gold  — 5+ years
-  return '#1B3A6B';                // navy        — standard
-}
+// ── Map ──
+// minZoom must be a whole number, or the cluster plugin never draws pins that stand alone
+const map = L.map('map', {
+  minZoom: innerWidth < 1100 ? 1 : 2, maxZoom: 9, zoomAnimationThreshold: 6, zoomSnap: 0.25, zoomDelta: 1, wheelPxPerZoomLevel: 100,
+  maxBounds: [[-62, -200], [82, 200]], maxBoundsViscosity: 0.8, attributionControl: false,
+});
+map.fitBounds(HOME);
 
-function daysUntilExpiry(str) {
-  if (!str) return null;
-  return Math.round((new Date(str) - new Date()) / 86400000);
-}
-
-function yearsLabel(yrs) {
-  yrs = parseInt(yrs) || 0;
-  if (yrs >= 20) return `🏆 ${yrs} Years Certified`;
-  if (yrs >= 10) return `⭐ ${yrs} Years Certified`;
-  if (yrs >= 5)  return `✦ ${yrs} Years Certified`;
-  return `${yrs} Year${yrs !== 1 ? 's' : ''} Certified`;
-}
-
-// ═══════════════════════════════════════════════════════
-//  MARKERS — one pin per facility from geocoordinates
-// ═══════════════════════════════════════════════════════
-let markerMap = {}; // facility_id → marker, for table→map interaction
-
-function renderMarkers() {
-  markerLayer.clearLayers();
-  markerMap = {};
-  FILTERED.forEach(f => {
-    const lat = parseFloat(f.lat ?? f.latitude);
-    const lon = parseFloat(f.lon ?? f.longitude);
-    if (isNaN(lat) || isNaN(lon)) return;
-    const color = getPinColor(f);
-    const icon  = makeDropletIcon(color, 28);
-    const marker = L.marker([lat, lon], { icon, title: f.facility_name });
-    marker.bindPopup(buildPopup(f), { maxWidth: 270 });
-    marker.on('click', () => {
-      highlightTableRow(f.facility_id);
-      scrollTableToRow(f.facility_id);
-    });
-    markerLayer.addLayer(marker);
-    markerMap[f.facility_id] = marker;
-  });
-}
-
-function buildPopup(f) {
-  const days = daysUntilExpiry(f.certification_expiration);
-  const soon = days !== null && days <= 90;
-  const yrs  = parseInt(f.years_certified) || 0;
-  return `<div class="wm-popup">
-    <div class="wm-popup-name">${f.facility_name}</div>
-    <div class="wm-popup-row"><span>Facility ID</span><span>${f.facility_id}</span></div>
-    <div class="wm-popup-row"><span>Location</span><span>${f.city}, ${countryName(f.country)}</span></div>
-    <div class="wm-popup-row"><span>Expires</span><span style="${soon?'color:#E74C3C;font-weight:700':''}">${formatDate(f.certification_expiration)}${soon?' ⚠':''}</span></div>
-    <div class="wm-popup-row"><span>Years Certified</span><span style="font-weight:700;color:${getPinColor(f)}">${yearsLabel(yrs)}</span></div>
-    <div style="margin-top:6px">
-      <span class="wm-popup-tag">${f.industry||'—'}</span>
-    </div>
-    <div class="wm-popup-expiry">${f.products||'—'}</div>
-  </div>`;
-}
-
-// ═══════════════════════════════════════════════════════
-//  TABLE
-// ═══════════════════════════════════════════════════════
-function renderTable() {
-  const tbody = document.getElementById('wm-tbody');
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const page  = FILTERED.slice(start, start + PAGE_SIZE);
-
-  tbody.innerHTML = page.map(f => {
-    const days = daysUntilExpiry(f.certification_expiration);
-    const soon = days !== null && days <= 90;
-    const yrs  = parseInt(f.years_certified) || 0;
-    const pinColor = getPinColor(f);
-    return `<tr data-id="${f.facility_id}" data-lat="${f.lat??f.latitude}" data-lon="${f.lon??f.longitude}">
-      <td class="td-id">${f.facility_id}</td>
-      <td>${f.facility_name}</td>
-      <td>${f.city}</td>
-      <td>${countryName(f.country)}</td>
-      <td class="${soon?'td-expiry-soon':''}">${formatDate(f.certification_expiration)}</td>
-      <td>${f.industry||'—'}</td>
-      <td class="td-products" title="${f.products||''}">${f.products||'—'}</td>
-      <td style="font-weight:600;color:${pinColor};white-space:nowrap">${yearsLabel(yrs)}</td>
-    </tr>`;
-  }).join('');
-
-  // Row click → fly to facility on map + open popup
-  tbody.querySelectorAll('tr').forEach(tr => {
-    tr.addEventListener('click', () => {
-      const id  = tr.dataset.id;
-      const lat = parseFloat(tr.dataset.lat);
-      const lon = parseFloat(tr.dataset.lon);
-      if (!isNaN(lat) && !isNaN(lon)) {
-        map.flyTo([lat, lon], 7, { duration: 1.0 });
-        setTimeout(() => {
-          const m = markerMap[id];
-          if (m) {
-            markerLayer.zoomToShowLayer(m, () => m.openPopup());
-          }
-        }, 1100);
-      }
-      highlightTableRow(id);
-    });
-  });
-}
-
-function highlightTableRow(id) {
-  document.querySelectorAll('#wm-tbody tr').forEach(tr => {
-    tr.classList.toggle('active-row', tr.dataset.id === id);
-  });
-}
-
-function scrollTableToRow(id) {
-  // If facility is not on current page, find its page and navigate there
-  const idx = FILTERED.findIndex(f => f.facility_id === id);
-  if (idx === -1) return;
-  const page = Math.floor(idx / PAGE_SIZE) + 1;
-  if (page !== currentPage) {
-    currentPage = page;
-    renderTable();
-    renderPagination();
-  }
-  setTimeout(() => {
-    const tr = document.querySelector(`#wm-tbody tr[data-id="${id}"]`);
-    if (tr) {
-      tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      highlightTableRow(id);
-    }
-  }, 100);
-}
-
-// ═══════════════════════════════════════════════════════
-//  PAGINATION
-// ═══════════════════════════════════════════════════════
-function renderPagination() {
-  const total = Math.ceil(FILTERED.length / PAGE_SIZE);
-  const pag = document.getElementById('wm-pagination');
-  if (total <= 1) { pag.innerHTML = ''; return; }
-
-  let html = `<button class="wm-page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
-
-  const pages = paginationRange(currentPage, total);
-  pages.forEach(p => {
-    if (p === '…') {
-      html += `<span class="wm-page-btn" style="cursor:default;border:none">…</span>`;
-    } else {
-      html += `<button class="wm-page-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
-    }
-  });
-
-  html += `<button class="wm-page-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}>›</button>`;
-  pag.innerHTML = html;
-}
-
-function paginationRange(cur, total) {
-  if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
-  if (cur <= 4)   return [1,2,3,4,5,'…',total];
-  if (cur >= total-3) return [1,'…',total-4,total-3,total-2,total-1,total];
-  return [1,'…',cur-1,cur,cur+1,'…',total];
-}
-
-window.goPage = function(p) {
-  const total = Math.ceil(FILTERED.length / PAGE_SIZE);
-  if (p < 1 || p > total) return;
-  currentPage = p;
-  renderTable();
-  renderPagination();
-  document.getElementById('wm-table').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+const LOOK = {
+  plain: { fill: [26, 45, 82], line: '#0f1f3d', weight: 0.75 },
+  lit:   { fill: [44, 70, 120], line: '#0f1f3d', weight: 0.75 },
+  hover: { fill: [59, 90, 148], line: '#0f1f3d', weight: 0.75 },
+  on:    { fill: [59, 90, 148], line: '#c9a84c', weight: 1.25 },
 };
+const paper = L.canvas({ padding: 0.4 });
+const world = L.geoJSON(WORLD, {
+  renderer: paper, smoothFactor: 1.2,
+  style: { fillColor: `rgb(${LOOK.plain.fill})`, fillOpacity: 1, color: LOOK.plain.line, weight: LOOK.plain.weight },
+}).addTo(map);
 
-// ═══════════════════════════════════════════════════════
-//  SORT
-// ═══════════════════════════════════════════════════════
-document.querySelectorAll('#wm-table thead th').forEach(th => {
-  th.addEventListener('click', () => {
-    const col = th.dataset.col;
-    if (sortCol === col) sortDir *= -1;
-    else { sortCol = col; sortDir = 1; }
-    document.querySelectorAll('#wm-table thead th').forEach(t => t.className = '');
-    th.className = sortDir === 1 ? 'sort-asc' : 'sort-desc';
-    applyFilters();
-  });
+// Fade a country to a new look
+const looks = new Map();
+function paint(shape, name, ms = 400) {
+  const old = looks.get(shape) || { name: 'plain', fill: LOOK.plain.fill };
+  if (old.name === name) return;
+  const to = LOOK[name], now = { name, fill: old.fill }, t0 = performance.now();
+  looks.set(shape, now);
+  (function step() {
+    if (looks.get(shape) !== now) return;
+    const p = still || document.hidden ? 1 : Math.min(1, (performance.now() - t0) / ms), k = 1 - (1 - p) ** 3;
+    now.fill = old.fill.map((c, i) => Math.round(c + (to.fill[i] - c) * k));
+    shape.setStyle({ fillColor: `rgb(${now.fill})`, color: to.line, weight: to.weight });
+    if (p < 1) requestAnimationFrame(step);
+  })();
+}
+
+
+// Leaflet only stretches the drawing while it flies, which turns coastlines to blur.
+// Redraw at every full zoom step instead. (Private calls, Leaflet is pinned to 1.9.4)
+map.on('zoom', () => { if (map._flyToFrame && Math.abs(map.getZoom() - paper._zoom) >= 1) { paper._onZoomEnd(); paper._reset(); paper._updatePaths(); } });
+
+const pins = L.markerClusterGroup({
+  showCoverageOnHover: false, maxClusterRadius: 44, zoomToBoundsOnClick: false, spiderfyOnMaxZoom: false,
+  spiderLegPolylineOptions: { weight: 1, color: '#f5f0e8', opacity: 0.4 },
+  iconCreateFunction(cluster) {
+    const kids = cluster.getAllChildMarkers();
+    const size = kids.length >= 20 ? 48 : kids.length >= 8 ? 42 : 36;
+    // The ring is the group's own status: the red part is the share that expires within 90 days
+    const soon = kids.filter(m => isSoon(m.facility)).length / kids.length * 100;
+    return L.divIcon({
+      className: 'group', iconSize: [size, size],
+      html: `<div class="body" style="${delay(cluster.getLatLng().lng)}"><svg viewBox="-20 -20 40 40" aria-hidden="true">
+        <circle r="18" fill="#0f1f3d"/><circle r="17" fill="none" stroke="#c9a84c" stroke-width="2"/>
+        ${soon ? `<circle r="17" fill="none" stroke="#ff7d68" stroke-width="3" pathLength="100" stroke-dasharray="${soon} 100" transform="rotate(-90)"/>` : ''}
+        <circle r="13" fill="#f5f0e8"/></svg><span class="n">${kids.length}</span></div>`,
+    });
+  },
+}).addTo(map);
+
+// The plugin allows its slide 300 ms; the spring needs a little longer
+pins._enqueue = function (fn) {
+  this._queue.push(fn);
+  this._queueTimeout ||= setTimeout(() => this._processQueue(), 580);
+};
+const whenSettled = fn => pins._inZoomAnimation ? pins.once('animationend', () => setTimeout(fn)) : fn();
+function fanOut(group, then) {
+  $('map').classList.add('fanning');
+  setTimeout(() => $('map').classList.remove('fanning'), 600);
+  if (then) pins.once('spiderfied', then);
+  group.spiderfy();
+}
+
+// Zoom in just far enough for the group to come apart. Pins that share a city fan out instead
+pins.on('clusterclick', e => {
+  const b = e.layer.getBounds(), now = map.getZoom(), splitsAt = e.layer._zoom + 1, one = e.layer.getAllChildMarkers()[0];
+  if (splitsAt <= 7) return map.setView(b.getCenter(), Math.max(splitsAt, Math.min(now + 2, map.getBoundsZoom(b.pad(0.4)))), { animate: !still });
+  if (now >= 5.5) return fanOut(e.layer);
+  map.once('moveend', () => whenSettled(() => { const top = pins.getVisibleParent(one); if (top && top !== one) fanOut(top); }));
+  map.setView(b.getCenter(), 6, { animate: !still });
 });
 
-// ═══════════════════════════════════════════════════════
-//  HELPERS
-// ═══════════════════════════════════════════════════════
-function formatDate(str) {
-  if (!str) return '—';
-  const d = new Date(str);
-  return isNaN(d) ? str : d.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric', timeZone:'UTC' });
-}
+// Pins arrive in a wave from west to east when the page opens
+function delay(lon) { return `--d:${Math.round((lon + 125) / 250 * 700)}ms`; }
 
-function isWithin90Days(str, inFuture) {
-  if (!str) return false;
-  const d = new Date(str);
-  const now = new Date();
-  const diff = (d - now) / (1000*60*60*24);
-  return inFuture ? (diff > 0 && diff <= 90) : (diff >= 0 && diff <= 90) || diff < 0;
-}
-
-// ═══════════════════════════════════════════════════════
-//  EVENT LISTENERS
-// ═══════════════════════════════════════════════════════
-let debounceTimer;
-['f-facilityid','f-name','f-products'].forEach(id => {
-  document.getElementById(id).addEventListener('input', () => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(applyFilters, 280);
+function addMarker(f) {
+  const lat = parseFloat(f.lat ?? f.latitude), lon = parseFloat(f.lon ?? f.longitude);
+  if (isNaN(lat) || isNaN(lon)) return;
+  const m = L.marker([lat, lon], {
+    alt: f.facility_name,
+    icon: L.divIcon({ className: 'pin', iconSize: [36, 36], popupAnchor: [0, -26],
+      html: `<div class="body" style="${delay(lon)}">${seal(rings(years(f)), isSoon(f))}</div>` }),
   });
-});
-// ── Zoom to country bounds when country filter changes ──
-function zoomToCountry(countryName) {
-  if (!countryName) {
-    map.flyTo([20, 20], 2, { duration: 1.2 });
-    return;
-  }
-  const pts = ALL_DATA.filter(f => f.country === countryName && f.lat != null && f.lon != null);
-  if (!pts.length) return;
-  if (pts.length === 1) {
-    map.flyTo([pts[0].lat, pts[0].lon], 4, { duration: 1.2 });
-    return;
-  }
-  const lats = pts.map(f => f.lat);
-  const lons = pts.map(f => f.lon);
-  const bounds = L.latLngBounds(
-    [Math.min(...lats) - 1, Math.min(...lons) - 1],
-    [Math.max(...lats) + 1, Math.max(...lons) + 1]
-  );
-  map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 4, duration: 1.2 });
+  m.facility = f;
+  m.bindPopup(() => card(f), { maxWidth: 304, autoPanPaddingTopLeft: [60, 16], autoPanPaddingBottomRight: [16, 16] });
+  m.on('popupopen', () => select(f.facility_id));
+  m.on('click', () => { if (!m.isPopupOpen()) select(null); });
+  markers.set(f.facility_id, m);
 }
 
-['f-country','f-industry'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => {
-    applyFilters();
-    if (id === 'f-country') {
-      zoomToCountry(document.getElementById('f-country').value);
+function card(f) {
+  const d = daysLeft(f), soon = isSoon(f);
+  return `<div class="card"><h2>${esc(f.facility_name)}</h2><p>${esc(f.city)}, ${esc(country(f))}</p><dl>
+    <dt>Facility ID</dt><dd>${esc(f.facility_id)}</dd>
+    <dt>Certified for</dt><dd>${plural(years(f), 'year', 'years')}</dd>
+    <dt>Expires</dt><dd class="${soon ? 'soon-text' : ''}">${expiry(f)}${soon ? `, ${d < 0 ? 'expired' : 'in ' + plural(d, 'day', 'days')}` : ''}</dd>
+    <dt>Industry</dt><dd>${esc(f.industry || 'Not listed')}</dd>
+    <dt>Products</dt><dd>${esc(f.products || 'Not listed')}</dd></dl></div>`;
+}
+const expiry = f => f.certification_expiration ? date(f.certification_expiration) : 'Not listed';
+
+// ── Countries: find the shape under each facility, so the land can light up and be clicked ──
+function inside([x, y], ring) {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+function linkCountries() {
+  all.forEach(f => {
+    if (lands.has(country(f))) return;
+    const pt = [parseFloat(f.lon ?? f.longitude), parseFloat(f.lat ?? f.latitude)];
+    const shape = world.getLayers().find(l => {
+      const g = l.feature.geometry;
+      return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(p => inside(pt, p[0]));
+    });
+    if (!shape) return;
+    const name = country(f);
+    lands.set(name, shape);
+    shape.bindTooltip(() => `${esc(name)}, ${plural(shown.filter(x => country(x) === name).length, 'facility', 'facilities')}`, { sticky: true, direction: 'top', offset: [0, -8] });
+    shape.on('mouseover', () => looks.get(shape)?.name === 'lit' && paint(shape, 'hover', 140));
+    shape.on('mouseout', () => looks.get(shape)?.name === 'hover' && paint(shape, 'lit', 200));
+    shape.on('click', () => {
+      if (looks.get(shape)?.name === 'plain') return;
+      $('f-country').value = $('f-country').value === name ? '' : name;
+      $('f-country').dispatchEvent(new Event('change'));
+    });
+  });
+}
+
+// ── Regions and cities, fetched the first time someone zooms in ──
+const CLOSE = 4.5;
+map.createPane('regions');
+let regionLines, places = [], fetching;
+function loadPlaces() {
+  fetching ||= fetch('places.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+    // Lines are stored as steps of 0.01 degrees from their first point
+    const unpack = l => { let a = 0, b = 0; const pts = []; for (let i = 0; i < l.length; i += 2) pts.push([(a += l[i]) / 100, (b += l[i + 1]) / 100]); return pts; };
+    const ink = L.canvas({ pane: 'regions', padding: 0.2 });
+    regionLines = L.layerGroup(d.lines.map(c => L.polyline(c.map(unpack), { renderer: ink, pane: 'regions', interactive: false, color: '#f5f0e8', opacity: 0.2, weight: 0.75, smoothFactor: 1.5 })));
+    places = [...d.regions.map(r => ['region', ...r]), ...d.cities.map(c => ['city', ...c])].sort((a, b) => a[4] - b[4]);
+    refreshNames();
+  }).catch(() => { fetching = null; }); // the map works without them, and the next zoom tries again
+}
+function showRegions() {
+  const close = map.getZoom() >= CLOSE;
+  if (close) loadPlaces();
+  if (regionLines) close ? regionLines.addTo(map) : regionLines.remove();
+}
+
+// ── Names: each takes the nearest free spot. Countries and cities with facilities go first ──
+map.createPane('names');
+const placed = new Map();
+const pen = document.createElement('canvas').getContext('2d');
+const FONTS = { has: "500 12px 'DM Sans'", home: "500 12px 'DM Sans'" };
+function drawNames() {
+  const zoom = map.getZoom(), taken = [], keep = new Set(), used = new Map();
+  const size = map.getSize(), hits = r => taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]);
+  pins._featureGroup.eachLayer(l => {
+    if (!l._icon || !l.getLatLng) return;
+    const p = map.latLngToContainerPoint(l.getLatLng()), h = l.getChildCount ? l.options.icon?.options.iconSize?.[0] / 2 || 22 : 6 + 4 * rings(years(l.facility));
+    taken.push([p.x - h, p.y - h, p.x + h, p.y + h]);
+  });
+  // The zoom buttons and the pin guide cover part of the map
+  document.querySelectorAll('.leaflet-control-zoom, .legend').forEach(el => {
+    const r = el.getBoundingClientRect(), m = $('map').getBoundingClientRect();
+    if (r.top < m.bottom) taken.push([r.left - m.left - 4, r.top - m.top - 4, r.right - m.left + 4, r.bottom - m.top + 4]);
+  });
+  // Straight on the point, then in wider and wider circles
+  const around = (w, radii) => [[0, 0], ...radii.flatMap(r => Array.from({ length: 16 }, (_, i) => [Math.round(Math.cos(i * Math.PI / 8) * (r + w * 0.7)), Math.round(Math.sin(i * Math.PI / 8) * r)]))];
+  function put(kind, text, at, spotsFor) {
+    // One name once: a region called like its capital, or a city that already has pins
+    if (used.has(text) && used.get(text) !== kind) return;
+    const p = map.latLngToContainerPoint(at);
+    if (p.x < 0 || p.y < 0 || p.x > size.x || p.y > size.y) return;
+    pen.font = FONTS[kind] || "11px 'DM Sans'";
+    const w = pen.measureText(text).width / 2 + 3, h = 8, dot = kind === 'city';
+    if (dot && hits([p.x - 3, p.y - 3, p.x + 3, p.y + 3])) return;
+    const spot = spotsFor(w).find(([x, y]) => p.x + x - w > 0 && p.x + x + w < size.x && p.y + y - h > 0 && p.y + y + h < size.y
+      && !hits([p.x + x - w, p.y + y - h, p.x + x + w, p.y + y + h]));
+    if (!spot) return;
+    const [x, y] = spot, id = `${kind}|${text}|${at}`, key = `${zoom}|${spot}`;
+    taken.push([p.x + x - w, p.y + y - h, p.x + x + w, p.y + y + h]);
+    if (dot) taken.push([p.x - 3, p.y - 3, p.x + 3, p.y + 3]);
+    used.set(text, kind);
+    keep.add(id);
+    if (placed.get(id)?.key === key) return;
+    placed.get(id)?.marker.remove();
+    // A thin line ties a country's name to its place when it had to move away
+    const edge = Math.min(Math.abs(x) > 1 ? w / Math.abs(x) : 9, Math.abs(y) > 1 ? h / Math.abs(y) : 9);
+    const line = kind === 'has' && (Math.abs(y) > 24 || Math.abs(x) > w + 16) ? `<svg width="1" height="1"><line x1="${-x * edge}" y1="${-y * edge}" x2="${-x}" y2="${-y}"/></svg>` : '';
+    const marker = L.marker(at, { pane: 'names', interactive: false, keyboard: false, icon: L.divIcon({
+      className: `name ${kind}`, html: esc(text) + line + (dot ? `<i style="left:${w - x}px;top:${7 - y}px"></i>` : ''), iconSize: [w * 2, 14], iconAnchor: [w - x, 7 - y],
+    }) }).addTo(map);
+    placed.set(id, { marker, key, text });
+  }
+  const isLit = name => (looks.get(lands.get(name))?.name ?? 'plain') !== 'plain';
+  const lit = labels.filter(l => isLit(l.name)), rest = labels.filter(l => !isLit(l.name) && zoom >= l.from);
+  lit.forEach(l => put('has', l.name, l.at, w => around(w, size.x < 600 ? [16, 24] : [16, 26, 38, 52, 68, 86])));
+  // Cities that have pins, once the pins of one city stand together on their own
+  if (zoom >= CLOSE) pins._featureGroup.eachLayer(l => {
+    if (!l._icon || !l.getLatLng) return;
+    const kids = l.getChildCount ? l.getAllChildMarkers() : [l], city = kids[0].facility.city;
+    if (!used.has(city) && kids.every(m => m.facility.city === city)) put('home', city, l.getLatLng(), w => around(w, [18, 24, 32]).slice(1));
+  });
+  rest.forEach(l => put('plain', l.name, l.at, () => [[0, 0]]));
+  if (zoom >= CLOSE) {
+    const view = map.getBounds();
+    for (const [kind, text, lat, lon, from] of places) {
+      if (from > zoom + 0.2) break;
+      if (view.contains([lat, lon])) put(kind, text, [lat, lon], w => kind === 'city' ? [[w + 5, 0], [-w - 5, 0], [0, -12], [0, 12]] : [[0, 0], [0, 14], [0, -14]]);
     }
+  }
+  placed.forEach((v, id) => { if (!keep.has(id)) { v.marker.remove(); placed.delete(id); } });
+}
+let labels = [], nameTimer;
+function buildLabels() {
+  const own = [...lands];
+  labels = COUNTRY_LABELS.map(([name, lat, lon, from]) => {
+    const mine = own.find(([, s]) => (s.feature.geometry.type === 'Polygon' ? [s.feature.geometry.coordinates] : s.feature.geometry.coordinates).some(p => inside([lon, lat], p[0])));
+    return { name: mine ? mine[0] : name, at: [lat, lon], from, first: !!mine };
+  }).sort((a, b) => b.first - a.first || a.from - b.from);
+}
+// Names step aside while the map zooms and return once the pins have settled
+const refreshNames = (wait = 0) => { clearTimeout(nameTimer); nameTimer = setTimeout(() => whenSettled(() => { showRegions(); drawNames(); signal(); $('map').classList.remove('moving'); }), wait); };
+map.on('zoomstart', () => $('map').classList.add('moving'));
+map.on('moveend', () => refreshNames(60));
+pins.on('spiderfied unspiderfied', () => refreshNames(60));
+
+// ── Moving the map ──
+function go(target, zoom) {
+  if (zoom) still ? map.setView(target, zoom) : map.flyTo(target, zoom, { duration: 1.1 });
+  else still ? map.fitBounds(target) : map.flyToBounds(target, { duration: 1.1 });
+}
+function showCountry(name) {
+  if (!name) return go(HOME);
+  const pts = all.filter(f => country(f) === name).map(f => markers.get(f.facility_id)).filter(Boolean).map(m => m.getLatLng());
+  if (pts.length) go(L.latLngBounds(pts).getCenter(), Math.min(5, map.getBoundsZoom(L.latLngBounds(pts).pad(0.6))));
+}
+const onScreen = id => { const m = markers.get(id); return m && pins.hasLayer(m) ? pins.getVisibleParent(m)?.getElement() : null; };
+
+function select(id) {
+  selected = id;
+  const i = shown.findIndex(f => f.facility_id === id);
+  if (i >= 0 && Math.floor(i / PAGE_SIZE) + 1 !== page) { page = Math.floor(i / PAGE_SIZE) + 1; drawTable(); }
+  document.querySelectorAll('#rows tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.id === id));
+  signal();
+}
+// The signal sits on the chosen pin, or on the group that holds it
+function signal() {
+  const on = selected && onScreen(selected);
+  document.querySelectorAll('.picked').forEach(el => { if (el !== on) el.classList.remove('picked'); });
+  on?.classList.add('picked');
+}
+// Pins are drawn again whenever groups split or join
+pins._featureGroup.on('layeradd', e => {
+  if (selected && e.layer._icon && (e.layer.facility ? [e.layer] : e.layer.getAllChildMarkers?.() ?? []).some(m => m.facility.facility_id === selected)) e.layer._icon.classList.add('picked');
+});
+map.on('click', () => select(null));
+map.getContainer().addEventListener('click', e => { if (e.target.closest('.leaflet-popup-close-button')) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) { map.closePopup(); select(null); } });
+function flyToFacility(id) {
+  const m = markers.get(id);
+  select(id);
+  if (!m) return;
+  $('map-box').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  const open = () => { if (selected === id && onScreen(id)) { m.openPopup(); select(id); } };
+  map.once('moveend', () => whenSettled(() => {
+    const top = selected === id && pins.hasLayer(m) ? pins.getVisibleParent(m) : null;
+    !top || top === m ? open() : fanOut(top, open);
+  }));
+  go(m.getLatLng(), 7);
+}
+
+// ── Filters ──
+function apply() {
+  const v = id => $(id).value.trim().toLowerCase();
+  const has = (field, q) => !q || String(field ?? '').toLowerCase().includes(q);
+  shown = all.filter(f => has(f.facility_id, v('f-id')) && has(f.facility_name, v('f-name')) && has(f.products, v('f-products'))
+    && (!$('f-country').value || country(f) === $('f-country').value) && (!$('f-industry').value || f.industry === $('f-industry').value));
+  if (sortCol) {
+    const val = f => String((sortCol === 'country' ? country(f) : f[sortCol]) ?? '');
+    shown.sort((a, b) => sortDir * val(a).localeCompare(val(b), 'en', { numeric: true }));
+  }
+  page = 1;
+  $('reset').disabled = !['f-id', 'f-name', 'f-country', 'f-industry', 'f-products'].some(id => $(id).value);
+  drawPins(); drawCounts(); drawTable();
+}
+
+function drawPins() {
+  const keep = new Set(shown.map(f => f.facility_id));
+  const gone = [], fresh = [];
+  markers.forEach((m, id) => { if (keep.has(id) !== pins.hasLayer(m)) (keep.has(id) ? fresh : gone).push(m); });
+  if (gone.some(m => m.isPopupOpen())) map.closePopup();
+  pins.removeLayers(gone); pins.addLayers(fresh);
+  const lit = new Set(shown.map(country));
+  lands.forEach((shape, name) => {
+    const on = $('f-country').value === name && lit.has(name);
+    paint(shape, on ? 'on' : lit.has(name) ? 'lit' : 'plain');
+    if (on) shape.bringToFront();
   });
-});
+  if (labels.length && !$('map').classList.contains('is-opening')) refreshNames(60);
+}
 
-document.getElementById('reset-btn').addEventListener('click', () => {
-  ['f-facilityid','f-name','f-products'].forEach(id => document.getElementById(id).value = '');
-  ['f-country','f-industry'].forEach(id => document.getElementById(id).value = '');
-  sortCol = null; sortDir = 1;
-  document.querySelectorAll('#wm-table thead th').forEach(t => t.className = '');
-  applyFilters();
-  map.flyTo([20, 20], 2);
-});
+let ticket = 0;
+function countTo(el, to) {
+  const from = parseInt(el.textContent.replace(/\D/g, '')) || 0, t0 = performance.now(), mine = ++ticket;
+  if (still || document.hidden || from === to) { el.textContent = to.toLocaleString(); return; }
+  (function step() {
+    if (mine !== ticket) return;
+    const p = Math.min(1, (performance.now() - t0) / 600);
+    el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  })();
+}
 
-// ═══════════════════════════════════════════════════════
-//  START
-// ═══════════════════════════════════════════════════════
-loadData();
+function drawCounts() {
+  const n = shown.length;
+  countTo($('count'), n);
+  $('count-label').textContent = n < all.length ? `of ${all.length.toLocaleString()} certified facilities` : 'certified facilities';
+  const tiers = ['Under 5 years', '5 to 9 years', '10 to 19 years', '20 years or more'];
+  $('legend').innerHTML = tiers.map((t, i) => `<li>${seal(i, false, 32)}<span>${t}</span><b>${shown.filter(f => rings(years(f)) === i).length}</b></li>`).join('')
+    + `<li>${seal(0, true, 32)}<span>Expires in 90 days</span><b>${shown.filter(isSoon).length}</b></li>`;
+}
+
+// ── Table ──
+function drawTable() {
+  const n = shown.length, start = (page - 1) * PAGE_SIZE, total = Math.ceil(n / PAGE_SIZE);
+  $('shown').textContent = n ? `${start + 1} to ${Math.min(start + PAGE_SIZE, n)} of ${plural(n, 'facility', 'facilities')}` : 'No facilities match';
+  $('rows').innerHTML = shown.slice(start, start + PAGE_SIZE).map(f => `<tr data-id="${esc(f.facility_id)}" tabindex="0" class="${f.facility_id === selected ? 'sel' : ''}">
+    <td class="c-id id">${esc(f.facility_id)}</td><td class="c-name">${esc(f.facility_name)}</td><td class="c-city dim">${esc(f.city)}</td>
+    <td class="dim">${esc(country(f))}</td><td class="${isSoon(f) ? 'soon-text' : 'dim'}">${expiry(f)}</td>
+    <td class="c-industry dim">${esc(f.industry)}</td><td class="c-products dim">${esc(f.products)}</td>
+    <td class="c-years">${seal(rings(years(f)), isSoon(f), 32)}${plural(years(f), 'year', 'years')}</td></tr>`).join('')
+    || '<tr><td class="empty" colspan="8">Try a shorter search or reset the filters</td></tr>';
+  $('rows').classList.remove('fresh'); void $('rows').offsetWidth; $('rows').classList.add('fresh');
+  $('pages').innerHTML = total < 2 ? '' : `<button data-p="${page - 1}" aria-label="Previous page" ${page === 1 ? 'disabled' : ''}>‹</button>`
+    + Array.from({ length: total }, (_, i) => i + 1).filter(p => total < 8 || p === 1 || p === total || Math.abs(p - page) < 3)
+      .map((p, i, list) => `${i && p - list[i - 1] > 1 ? '<span>…</span>' : ''}<button data-p="${p}" ${p === page ? 'aria-current="page"' : ''}>${p}</button>`).join('')
+    + `<button data-p="${page + 1}" aria-label="Next page" ${page === total ? 'disabled' : ''}>›</button>`;
+}
+
+// ── Events ──
+let typing;
+['f-id', 'f-name', 'f-products'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(apply, 200); }));
+$('f-industry').addEventListener('change', apply);
+$('f-country').addEventListener('change', () => { apply(); showCountry($('f-country').value); });
+$('filters').addEventListener('submit', e => e.preventDefault());
+$('filters').addEventListener('reset', () => setTimeout(() => {
+  sortCol = null; sortDir = 1; select(null);
+  document.querySelectorAll('th').forEach(th => th.removeAttribute('aria-sort'));
+  map.closePopup(); apply(); go(HOME);
+}));
+document.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+  sortDir = sortCol === th.dataset.col ? -sortDir : 1;
+  sortCol = th.dataset.col;
+  document.querySelectorAll('th').forEach(t => t.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+  apply();
+}));
+$('pages').addEventListener('click', e => { const p = +e.target.dataset.p; if (p) { page = p; drawTable(); } });
+const rowId = e => e.target.closest('tr')?.dataset.id;
+$('rows').addEventListener('click', e => rowId(e) && flyToFacility(rowId(e)));
+$('rows').addEventListener('keydown', e => e.key === 'Enter' && rowId(e) && flyToFacility(rowId(e)));
+$('rows').addEventListener('mouseover', e => {
+  document.querySelectorAll('.hot').forEach(el => el.classList.remove('hot'));
+  if (rowId(e)) onScreen(rowId(e))?.classList.add('hot');
+});
+$('rows').addEventListener('mouseleave', () => document.querySelectorAll('.hot').forEach(el => el.classList.remove('hot')));
+
+// ── Start ──
+async function load() {
+  try {
+    const r = await fetch(FACILITIES_URL);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    all = await r.json();
+  } catch {
+    // Fictional dates: move any that have passed forward, so the demo never shows lapsed certificates
+    const today = new Date().toISOString().slice(0, 10);
+    all = MOCK_FACILITIES.map(f => {
+      let d = f.certification_expiration;
+      while (d < today) d = (Number(d.slice(0, 4)) + 1) + d.slice(4);
+      return { ...f, certification_expiration: d };
+    });
+  }
+  const options = (id, values) => [...new Set(values)].filter(Boolean).sort().forEach(v => $(id).add(new Option(v, v)));
+  options('f-country', all.map(country));
+  options('f-industry', all.map(f => f.industry));
+  all.forEach(addMarker);
+  linkCountries();
+  buildLabels();
+  $('map').classList.add('is-opening');
+  $('map').classList.add('moving');
+  setTimeout(() => $('map').classList.remove('is-opening'), 1400);
+  apply();
+  document.fonts.ready.then(() => refreshNames(still ? 0 : 900));
+}
+load();
 </script>
 </body>
 </html>

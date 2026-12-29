@@ -680,7 +680,7 @@
       <article class="work-card lg" data-modal="modal-certatlas" tabindex="0" role="button" aria-label="Global Certified Facility Map case study">
         <div class="work-kicker">Live demo · Case study</div>
         <h3>Global Certified Facility Map</h3>
-        <p>Interactive world map of certified production facilities: clustered pins colored by certification tenure, 90-day expiry warnings, live search and filters, and a synced, sortable facility table. Served by a Flask and PostgreSQL API on Azure.</p>
+        <p>Interactive world map of certified production facilities: clustered pins with a gold ring for each certification milestone, 90-day expiry warnings, live search and filters, and a synced, sortable facility table. Served by a Flask and PostgreSQL API on Azure.</p>
         <div class="flow" aria-label="Data flow: Excel import into Azure PostgreSQL, served by a Flask API to a Leaflet map and table">
           <span class="flow-label">How it works</span>
           <span class="flow-step">Excel import<small>openpyxl</small></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Azure PostgreSQL</span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step">Flask REST API<small>App Service</small></span></span><span class="flow-pair"><span class="flow-arrow">→</span><span class="flow-step out">Map + table<small>Leaflet</small></span></span>
@@ -973,7 +973,7 @@
         <div class="modal-section-title">What I Built</div>
         <ul>
           <li><strong>Interactive world map:</strong> Leaflet with marker clustering from region down to individual facility</li>
-          <li><strong>Tenure-coded pins:</strong> marker colors mark 5, 10, and 20+ year certification milestones, with facilities expiring within 90 days flagged in red</li>
+          <li><strong>Tenure-coded pins:</strong> gold rings mark 5, 10, and 20+ year certification milestones, with facilities expiring within 90 days flagged in red</li>
           <li><strong>Live search and filters:</strong> facility ID, name, country/region, industry, and products, with the map and table kept in sync</li>
           <li><strong>Sortable facility table:</strong> paginated table view with certification expiry dates for list-style workflows</li>
           <li><strong>Flask + PostgreSQL API:</strong> a single endpoint serves both map and table, with a synthetic-data fallback so the page also runs fully static</li>
@@ -992,7 +992,7 @@
         <div class="modal-section-title">Outcome</div>
         <div class="impact-grid">
           <div class="impact-item"><strong>Self-service map</strong><span>Staff can look up certified facilities without writing a query</span></div>
-          <div class="impact-item"><strong>Certification tenure</strong><span>Pin colors show 5, 10, and 20-year certification milestones without opening a record</span></div>
+          <div class="impact-item"><strong>Certification tenure</strong><span>Rings on each pin show 5, 10, and 20-year certification milestones without opening a record</span></div>
           <div class="impact-item"><strong>Expiry visibility</strong><span>Facilities within 90 days of certification expiry are flagged in red before they lapse</span></div>
         </div>
       </div>
